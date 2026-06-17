@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta25.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 792.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    257,
+    108,
+    738,
+    249
+  ],
+  "full_box": [
+    374,
+    157,
+    1073,
+    362
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 2,
+  "words": 18,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.056,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "praittan-00 isting aeance de los ninos. Ingenit. En casy yy 28 cansutar al Servicio Mé 0.de Informacin Foy",
+  "orientation_details": "{\"0\": {\"score\": 619.49, \"mode\": \"clahe\", \"n\": 91, \"mean\": 63.541863549450554, \"anchor\": 1, \"ing\": 5, \"sep\": 8, \"txt\": \"to anes dos animais domésticos ae PRECAUCIOMES PRECAY) COE 1-(1,2345 8-Octahidro- 1-ona, 1,2 2388. ong provocer Una lérgica de los nifios. ingerit. En CASO de al Servicio Mé ode ht Informacién 7, Ti: 915 620 420. contém 1,2 23 89 benzisotiazol-3, ied provocar uma reacao alérgica. Manter fora do alee ig Nao ingerir. Em caso de ma Centro de Informacao Antivenenos Tif: 800 250: COMPOSICION COMPosicAg\"}, \"90\": {\"score\": 87.72, \"mode\": \"clahe\", \"n\": 25, \"mean\": 50.83357508, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"Bs Fo i? HLL ii >m agli i: ay ys 22 af es Bg \\\\\\\\ fe FF By S. te; aT af iy fa #5\"}, \"180\": {\"score\": 133.06, \"mode\": \"clahe\", \"n\": 46, \"mean\": 41.43421276086956, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"me) SOUDI-OBU %S ZUag ON SOANIEOISUA) ap %5 jap JISOdWO9 NOIDISOdWOD W057, Steg 008 “HL Souauaanuy 9p cujua) ap Osea wy oN ba 9P B10} “eoibigje ewin Psy, ‘Oz 02951"
+}

@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta18.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 1756.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    0,
+    221,
+    227
+  ],
+  "full_box": [
+    0,
+    0,
+    221,
+    227
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 23,
+  "words": 36,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.036,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "INGREDIENTS Aqua Cyclomethicone Mica Polybutene Triisostearin Prunus Persica Flower Extract. Betula Alba Oil. Lavandula Officinalis Oil. Paraffinum Liquidum Propylene Carbonate. Methylparaben Phenoxyethanol. Propylparaben. Lecithin Alcohol Denat.. BHT Parfum Aroma Cinnamy Alcohol Citronellol. CL 155",
+  "orientation_details": "{\"0\": {\"score\": 714.54, \"mode\": \"clahe\", \"n\": 37, \"mean\": 75.21820078378379, \"anchor\": 1, \"ing\": 21, \"sep\": 21, \"txt\": \"INGREDIENTS ‘Aqua, Cyclomethicone, Mica, Polybutene, Tritsostearin, Prunus Persica Flower Extract, Betula Alba Oil, Lavandula OMT lis Oil, Paraffinum Liquidam, Propylene Carbonate, Methylparaben, Phenoxyethanol, Propylparaben, Lecithin, Alcohol Denat., BHT, Parfum, Aroma, Cinnamyl Alcohol, Citronellol, [+ C1 15580, C145430)\"}, \"90\": {\"score\": 39.88, \"mode\": \"raw\", \"n\": 14, \"mean\": 42.72591214285715, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ed wy IF ar zs Fra as yee ft of ae 2S eB BE\"}, \"180\": {\"score\": 43.44, \"mode\": \"raw\", \"n\": 18, \"mean\": 36.20296122222222, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"loerst 19 ‘ossst 19-4] IO “LHe JoyooTy doug wun oy Ho TO wary STUN “2U2INgSTOg “POHL \\\"enby SLNAIGAYONT\"}, \"270\": {\"score\": 46.82, \"mode\": \"clahe\", \"n\": 16, \"mean\": 43.8935746875, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"56 fg eee 35 338 fee 38235 2. ga oa ges 23 ae 22 S22"
+}

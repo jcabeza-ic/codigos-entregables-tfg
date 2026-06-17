@@ -1,0 +1,14 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[1] Config.pm:331> INFO - Logfile is 'TFG.blg'
+[691] biber-MSWIN64:342> INFO - === 
+[934] Biber.pm:421> INFO - Reading 'TFG.bcf'
+[1332] Biber.pm:1002> INFO - Found 28 citekeys in bib section 0
+[1436] Biber.pm:4487> INFO - Processing section 0
+[1509] Biber.pm:4678> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
+[1667] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1769] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliografia.bib'
+[2333] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[2333] UCollate.pm:68> INFO - Overriding locale 'es-ES' defaults 'variable = shifted' with 'variable = non-ignorable'
+[2352] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'es-ES'
+[2523] bbl.pm:676> INFO - Writing 'TFG.bbl' with encoding 'UTF-8'
+[2565] bbl.pm:779> INFO - Output to TFG.bbl

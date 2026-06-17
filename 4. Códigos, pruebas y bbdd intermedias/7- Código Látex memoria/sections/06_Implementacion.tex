@@ -1,0 +1,1055 @@
+\chapter{Implementación}\label{implementaciuxf3n}
+
+En el capítulo anterior lo que explicamos fue el diseño del sistema: qué
+partes lo forman, cómo se comunican y qué papel tiene cada una. En este
+capítulo bajamos ya al terreno de la implementación. Es decir, dejamos
+de hablar solo de cómo debía organizarse el sistema y pasamos a explicar
+cómo se construyó realmente.
+
+Aquí aparecen los módulos finales del backend, los ficheros principales
+del frontend, la construcción de las bases de datos, el motor de
+ingredientes, el OCR, la caché por código de barras, la integración con
+Gemini y también algunas decisiones que se descartaron por el camino. No
+se trata de copiar todo el código, porque eso haría la memoria muy
+pesada, sino de explicar las partes más importantes para entender cómo
+funciona el prototipo.
+
+También es un capítulo donde podremos darnos cuenta con facilidad la
+evolución que ha ido teniendo proyecto. Algunas piezas se mantuvieron
+casi desde el principio, como el trabajo con bases de datos de
+ingredientes. Otras cambiaron bastante, como el enfoque RAG o el recorte
+automático. Al final, la implementación se fue orientando hacia una idea
+bastante clara: primero identificar ingredientes de forma controlada,
+después revisar dudas si hace falta y solo al final usar IA para generar
+una valoración comprensible.
+
+\section{Estructura del código
+final}\label{estructura-del-cuxf3digo-final}
+
+El código final se organizó separando responsabilidades. Esto fue
+importante porque el prototipo no hace una sola cosa, sino varias
+encadenadas: recibe acciones desde el frontend, consulta productos por
+código de barras, procesa imágenes, ejecuta OCR, resuelve ingredientes,
+guarda resultados y finalmente genera una valoración con IA.
+
+Para entender mejor la estructura, no basta con decir qué contiene cada
+fichero. También hay que explicar \textbf{cuándo interviene} y
+\textbf{con qué otros módulos se relaciona}. De forma simplificada, el
+flujo principal del backend funciona así:
+
+\begin{figure}[H]
+\centering
+\resizebox{0.82\textwidth}{!}{%
+\begin{tikzpicture}[node distance=9mm and 14mm]
+\tikzset{
+  raiz/.style={draw, rounded corners=4pt, fill=blue!8, align=center, minimum height=9mm, text width=38mm, font=\small},
+  mod/.style={draw, rounded corners=3pt, fill=gray!8, align=center, minimum height=8mm, text width=36mm, font=\scriptsize},
+  flecha/.style={-Latex, thick, draw=gray!75}
+}
+\node[raiz] (front) {Frontend móvil};
+\node[raiz, below=of front] (api) {backend\_api.py};
+\node[mod, below left=10mm and 12mm of api] (cache) {product\_cache\_db.py};
+\node[mod, below=10mm of api] (pipeline) {analysis\_pipeline.py};
+\node[mod, below right=10mm and 12mm of api] (ai) {ai\_scorer.py};
+\node[mod, below left=8mm and 2mm of pipeline] (pre) {image\_preprocessor.py};
+\node[mod, below=8mm of pipeline] (ocr) {ocr\_engine.py};
+\node[mod, below right=8mm and 2mm of pipeline] (ing) {ingredient\_engine.py};
+\draw[flecha] (front) -- (api);
+\foreach \x in {cache,pipeline,ai}{\draw[flecha] (api) -- (\x);}
+\foreach \x in {pre,ocr,ing}{\draw[flecha] (pipeline) -- (\x);}
+\end{tikzpicture}%
+}
+\caption{Relación entre el frontend, la API y los módulos principales del backend.}
+\label{fig:modulos-backend}
+\end{figure}
+
+El fichero que recibe las peticiones es
+\passthrough{\lstinline!backend\_api.py!}. A partir de ahí, según lo que
+pida el frontend, se llama a unos módulos u otros.
+
+La siguiente tabla resume la función real de cada fichero dentro del
+sistema:
+\begin{filegroup}
+
+\begin{filebox}{backend\_api.py}
+\filecontent
+{Es la puerta de entrada del backend. Define los endpoints de FastAPI y recibe las peticiones del frontend: código de barras, imágenes, confirmaciones de ingredientes y solicitudes de scoring. También gestiona los análisis pendientes cuando hay ingredientes dudosos.}
+{Es el orquestador externo del backend. Llama a \texttt{product\_cache\_db.py} para productos, a \texttt{analysis\_pipeline.py} para analizar ingredientes y a \texttt{ai\_scorer.py} para generar la valoración final.}
+\end{filebox}
+
+\begin{filebox}{analysis\_pipeline.py}
+\filecontent
+{Coordina el análisis de ingredientes. No hace todo por sí mismo, sino que va llamando a los módulos necesarios según el caso: OCR, preprocesado, resolución de ingredientes, revisión humana y construcción del JSON compacto.}
+{Actúa como núcleo interno del análisis. Usa \texttt{image\_preprocessor.py}, \texttt{ocr\_engine.py} e \texttt{ingredient\_engine.py}, y prepara la información que después puede usar \texttt{ai\_scorer.py}.}
+\end{filebox}
+
+\begin{filebox}{ingredient\_engine.py}
+\filecontent
+{Se encarga de convertir texto en ingredientes resueltos. Limpia el texto, separa posibles ingredientes, normaliza nombres y compara cada candidato contra el catálogo local mediante coincidencias exactas, alias y búsqueda aproximada.}
+{Lo llama \texttt{analysis\_pipeline.py} cuando hay que resolver ingredientes. También se apoya en \texttt{ingredient\_catalogue.json}, que es la base contra la que se comparan los nombres.}
+\end{filebox}
+
+\begin{filebox}{ocr\_engine.py}
+\filecontent
+{Ejecuta el OCR con Tesseract sobre imágenes de etiquetas. Prueba configuraciones, limpia el texto obtenido y puede generar información de posición para ayudar a resaltar ingredientes dudosos en la imagen.}
+{Lo llama \texttt{analysis\_pipeline.py} cuando el análisis viene de una fotografía. Trabaja junto con \texttt{image\_preprocessor.py}, porque el OCR depende mucho de la calidad de la imagen recibida.}
+\end{filebox}
+
+\begin{filebox}{image\_preprocessor.py}
+\filecontent
+{Prepara la imagen antes del OCR. Genera variantes visuales, mejora contraste, ajusta polaridad y busca una versión más legible para Tesseract.}
+{Se ejecuta antes de \texttt{ocr\_engine.py}. Su objetivo es aumentar las posibilidades de que el OCR lea correctamente la etiqueta.}
+\end{filebox}
+
+\begin{filebox}{product\_cache\_db.py}
+\filecontent
+{Gestiona la caché SQLite de productos. Busca productos ya guardados, consulta Open Beauty Facts cuando no hay datos locales y guarda ingredientes resueltos asociados a un código de barras.}
+{Lo llama \texttt{backend\_api.py} durante el flujo por código de barras. También permite reutilizar productos completados mediante OCR en futuras consultas.}
+\end{filebox}
+
+\begin{filebox}{ai\_scorer.py}
+\filecontent
+{Genera la valoración final con Gemini. Recibe un JSON compacto con ingredientes ya validados, prepara el payload, llama al modelo generativo y comprueba que la respuesta tenga una estructura válida.}
+{Se usa al final del flujo, cuando los ingredientes ya están resueltos. No identifica ingredientes; solo interpreta la información ya preparada.}
+\end{filebox}
+
+\begin{filebox}{ingredient\_catalogue.json}
+\filecontent
+{Es el catálogo local principal. Contiene los ingredientes normalizados y sus registros asociados procedentes del glosario, CosIng ampliado y anexos regulatorios.}
+{Lo consulta \texttt{ingredient\_engine.py} para resolver nombres y recuperar información completa de cada ingrediente.}
+\end{filebox}
+
+\begin{filebox}{ai\_ingredient\_catalogue.jsonl}
+\filecontent
+{Es una versión compacta del catálogo pensada para construir el contexto que se envía a la IA. No sustituye al catálogo principal, sino que reduce la información para el scoring.}
+{Lo utiliza el pipeline cuando prepara el JSON compacto para Gemini.}
+\end{filebox}
+
+\begin{filebox}{www/index.html}
+\filecontent
+{Contiene el frontend móvil: pantallas, estilos y lógica de interacción. Desde aquí el usuario escanea el código, introduce datos manualmente, recorta imágenes, revisa ingredientes y consulta el resultado.}
+{Se comunica con \texttt{backend\_api.py} mediante peticiones HTTP. No ejecuta OCR ni resuelve ingredientes por sí mismo.}
+\end{filebox}
+
+\begin{filebox}{capacitor.config.json}
+\filecontent
+{Configura el empaquetado de la aplicación con Capacitor para poder probar el frontend como aplicación móvil.}
+{Se relaciona con la parte móvil del proyecto, no con el análisis de ingredientes como tal.}
+\end{filebox}
+\end{filegroup}
+\vspace{-0.4em}
+\captionof{table}{Estructura de ficheros principales del sistema.}
+\label{tab:ficheros-principales}
+\vspace{1em}
+
+Esta separación hace que cada fichero tenga un papel bastante definido.
+El frontend no necesita saber cómo funciona RapidFuzz ni cómo se
+consulta CosIng. El scorer no necesita saber cómo se recorta una imagen.
+Y el motor de ingredientes no tiene que preocuparse de si el producto
+vino de Open Beauty Facts o de una fotografía. Cada parte hace lo suyo y
+el backend las va conectando según el estado del análisis.
+
+\section{Implementación de las bases de
+datos}\label{implementaciuxf3n-de-las-bases-de-datos}
+
+La implementación de las bases de datos fue una de las partes más largas
+del proyecto. Al principio puede parecer que basta con descargar una
+lista de ingredientes y usarla, pero en la práctica no fue tan simple.
+Las fuentes tenían formatos distintos, campos incompletos, nombres
+repetidos, identificadores separados de formas diferentes y estructuras
+que no siempre encajaban bien entre sí.
+
+El trabajo partió de tres bloques principales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Anexos regulatorios cosméticos II, III, IV, V y VI},
+  utilizados como fuente de información normativa.
+\item
+  \textbf{Glosario de ingredientes}, empleado como referencia principal
+  de nombres INCI.
+\item
+  \textbf{Base ampliada CosIng}, obtenida mediante extracción
+  automatizada registro a registro, ya que no existía una descarga
+  directa única con el formato necesario para este proyecto.
+\end{enumerate}
+
+La base ampliada se construyó mediante scripts que recorrían registros,
+guardaban resultados individuales y después unificaban la información
+eliminando duplicados. Este proceso permitió obtener una base cercana a
+36.000 registros, que más adelante se cruzó con el glosario y con los
+anexos regulatorios.
+
+Los principales volúmenes obtenidos fueron los siguientes:
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2308}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1300}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3500}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Elemento} & {\color{tableHeaderText}\bfseries Archivo o procedencia} & {\color{tableHeaderText}\bfseries Volumen} & {\color{tableHeaderText}\bfseries Qué representa} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Base CosIng ampliada limpia &
+\passthrough{\lstinline!cosing\_XL\_LIMPIO1!} /
+\passthrough{\lstinline!bd\_xl!} & 36.090 & Registros CosIng
+obtenidos mediante extracción automatizada y limpieza. \\
+\hline
+Anexos limpios & \passthrough{\lstinline!anexos\_unificados!} &
+2.262 & Base de datos con los cinco anexos limpios y unificados \\
+\hline
+\rowcolor{tableRow}
+Documentos ampliados para recuperación &
+\passthrough{\lstinline!rag\_documents\_xl!} & 36.066 & Versión
+documental de la base ampliada, preparada para pruebas de
+recuperación/RAG. \\
+\hline
+Documentos regulatorios preparados &
+\passthrough{\lstinline!rag\_documents\_!}
+\passthrough{\lstinline!regulatory!} & 2.392 &
+Documentos generados a partir de anexos regulatorios. \\
+\hline
+\rowcolor{tableRow}
+Catálogo principal inicial &
+\passthrough{\lstinline!anexos\_unificados\_!}
+\passthrough{\lstinline!con\_XL!} & 38.506 &
+Base de datos que une Anexos limpios con Base CosIng ampliada limpia. \\
+\hline
+Catálogo principal final &
+\passthrough{\lstinline!ingredient\_catalogue!} & 35.986 & Entradas
+normalizadas del catálogo local usado por el motor de ingredientes. \\
+\hline
+\rowcolor{tableRow}
+Catálogo compacto para IA &
+\passthrough{\lstinline!ai\_ingredient\_!}
+\passthrough{\lstinline!catalogue!} & 35.972 &
+Versión reducida del catálogo para construir contexto enviado a
+Gemini. \\
+\hline
+Entradas del catálogo con registro CosIng & Campo
+\passthrough{\lstinline!has\_cosing!} en
+\passthrough{\lstinline!ingredient\_catalogue.json!} & 35.875 &
+Ingredientes del catálogo final que tienen información CosIng
+asociada. \\
+\hline
+\rowcolor{tableRow}
+Entradas del catálogo procedentes del glosario & Campo
+\passthrough{\lstinline!in\_glossary!} en
+\passthrough{\lstinline!ingredient\_catalogue.json!} & 30.394 &
+Ingredientes del catálogo final que aparecen en el glosario
+normalizado. \\
+\hline
+\caption{Bases de datos y ficheros generados durante la implementación.}
+\label{tab:bds-ficheros}\\
+\end{longtable}
+
+Me gustaría pasara a explicar la diferencia entre estos volúmenes,
+principalmente:
+\passthrough{\lstinline!anexos\_unificados\_con\_XL.jsonl!},
+\passthrough{\lstinline!ingredient\_catalogue.json!} y
+\passthrough{\lstinline!ai\_ingredient\_catalogue.jsonl!} (porque,
+aparentemente, tendrían que tener el mismo número de registos cada uno).
+Esta diferencia se debe a que no todos los ficheros representan lo
+mismo:
+
+El fichero \passthrough{\lstinline!anexos\_unificado\_con\_XL.jsonl!},
+con 38.506 registros, es una base intermedia. En ella todavía están
+juntos muchos datos tal y como venían de las fuentes: registros de la
+base ampliada CosIng y registros de los anexos. Por eso el número es más
+alto. Un mismo ingrediente puede aparecer más de una vez, por ejemplo
+porque aparece en CosIng y también en un anexo, o porque una misma
+sustancia tiene varias condiciones o restricciones.
+
+\newpage
+
+En cambio, \passthrough{\lstinline!ingredient\_catalogue.json!}, con
+35.986 entradas, ya es el catálogo final que usa el motor de
+ingredientes. Aquí no interesa guardar cada fila original por separado.
+Lo importante es tener una entrada por ingrediente normalizado. Si un
+ingrediente aparece en varias fuentes, el sistema intenta reunir toda
+esa información en una sola entrada, en vez de dejarla repetida.
+
+Por último, \passthrough{\lstinline!ai\_ingredient\_catalogue.jsonl!},
+con 35.972 registros, es una versión muy parecida pero más compacta,
+pensada para preparar el contexto que se envía a la IA. Por eso tiene un
+número ligeramente menor: en esa fase se eliminan o se dejan fuera
+algunas entradas sin información útil para el scoring y se reducen
+campos que no aportan al modelo generativo. Así, la diferencia de
+tamaños no indica una pérdida importante de información, sino distintas
+fases del mismo proceso: primero se juntan datos en bruto, después se
+unifican por ingrediente y finalmente se prepara una versión más ligera
+para la IA.
+\newline
+\begin{figure}[H]
+  \centering
+  \makebox[\textwidth][c]{%
+    \includegraphics[width=1.18\textwidth]{figures/diagrama_uml_datos.png}%
+  }
+  \caption{Modelo de datos simplificado de las estructuras persistentes del sistema.}
+  \label{fig:modelo-datos}
+
+\end{figure}
+
+\newpage
+Una parte delicada del procesamiento apareció al trabajar con los anexos
+regulatorios. Algunas filas no describían una sola sustancia, sino
+varias sustancias dentro del mismo registro. En esos casos podían
+aparecer referencias como \passthrough{\lstinline![1]!},
+\passthrough{\lstinline![2]!}, \passthrough{\lstinline!(a)!},
+\passthrough{\lstinline!(b)!}, \passthrough{\lstinline!(i)!} o
+\passthrough{\lstinline!(ii)!}, usadas para relacionar nombres químicos,
+números CAS, números EC, condiciones de uso y advertencias.
+
+El problema era que no bastaba con separar el texto por comas, saltos de
+línea o símbolos. Si se hacía así, se podía romper la relación entre los
+campos. Por ejemplo, un número CAS podía acabar asociado a una sustancia
+equivocada, o una condición de uso podía quedar ligada al ingrediente
+que no era. En ese caso el error no sería solo de formato: también
+cambiaría el significado del registro.
+
+Para evitarlo se creó una estructura intermedia llamada
+\passthrough{\lstinline!substances\_indexed!}. La idea fue conservar la
+relación entre cada referencia interna y sus datos asociados. Es decir,
+si una fila contenía varias sustancias numeradas, el sistema intentaba
+separar cada una manteniendo unidos su nombre químico, su CAS, su EC y
+el resto de campos relacionados.
+
+En la Figura~\ref{fig:substances-indexed} se muestra de forma simplificada este problema. A la
+izquierda aparece una fila original con varias referencias mezcladas en
+distintos campos. A la derecha se representa el resultado esperado:
+varias sustancias separadas, pero manteniendo cada referencia con los
+datos que le corresponden.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{
+  caja/.style={
+    draw,
+    rounded corners=3pt,
+    fill=blue!5,
+    align=left,
+    inner sep=6pt,
+    text width=66mm,
+    font=\footnotesize
+  },
+  sust/.style={
+    draw,
+    rounded corners=3pt,
+    fill=green!8,
+    align=left,
+    inner sep=6pt,
+    text width=50mm,
+    font=\footnotesize
+  },
+  proceso/.style={
+    draw,
+    rounded corners=3pt,
+    fill=gray!10,
+    align=center,
+    inner sep=5pt,
+    text width=25mm,
+    font=\scriptsize\bfseries
+  },
+  flecha/.style={-Latex, thick, draw=gray!75},
+  linea/.style={thick, draw=gray!75}
+}
+
+% Caja original
+\node[caja] (fila) at (0,0) {\textbf{Fila regulatoria original}\\[0.5pt]
+{\color{gray!60}\rule{\linewidth}{0.1pt}}\\[1pt]
+\textbf{Nombre químico:} [1] Sustancia A;\\
+\hspace*{31.6mm}[2] Sustancia B\\
+\textbf{CAS:} [1] CAS-A; [2] CAS-B\\
+\textbf{EC:} [1] EC-A; [2] EC-B};
+
+% Cajas resultantes
+\node[sust] (s1) at (13.4,1.75) {\textbf{substances\_indexed}\\[0.5pt]
+{\color{gray!60}\rule{\linewidth}{0.1pt}}\\[1pt]
+\textbf{ref:} 1\\
+\textbf{N. químico:} Sustancia A\\
+\textbf{CAS:} CAS-A\\
+\textbf{EC:} EC-A};
+
+\node[sust] (s2) at (13.4,-1.75) {\textbf{substances\_indexed}\\[0.5pt]
+{\color{gray!60}\rule{\linewidth}{0.1pt}}\\[1pt]
+\textbf{ref:} 2\\
+\textbf{N. químico:} Sustancia B\\
+\textbf{CAS:} CAS-B\\
+\textbf{EC:} EC-B};
+
+% Ramificación
+\coordinate (split) at (10.2,0);
+\coordinate (splitTop) at (10.2,1.75);
+\coordinate (splitBot) at (10.2,-1.75);
+
+% Caja de proceso, centrada de verdad
+\node[proceso] (proc) at ($(fila.east)!0.48!(split)$) {se convierte en};
+
+% Flechas
+\draw[flecha] (fila.east) -- (proc.west);
+\draw[flecha] (proc.east) -- (split);
+\draw[linea] (splitTop) -- (splitBot);
+\draw[flecha] (splitTop) -- (s1.west);
+\draw[flecha] (splitBot) -- (s2.west);
+
+\end{tikzpicture}%
+}
+\caption{Ejemplo simplificado de separación de una fila regulatoria compleja en varias sustancias indexadas.}
+\label{fig:substances-indexed}
+\end{figure}
+
+Esta transformación permitió que los anexos se integraran mejor en el
+catálogo final. No se trataba solo de limpiar texto, sino de no perder
+relaciones importantes entre campos. Por eso esta fase fue necesaria
+antes de unir la información regulatoria con el resto de fuentes del
+proyecto.
+
+\newpage
+
+\section{\texorpdfstring{Tratamiento de
+\texttt{otherRestrictions}}{Tratamiento de otherRestrictions}}\label{tratamiento-de-otherrestrictions}
+
+Otro caso problemático fue el campo
+\passthrough{\lstinline!otherRestrictions!}. Este campo podía contener
+restricciones separadas mediante saltos HTML como
+\passthrough{\lstinline!<br/>!}. Al procesar los datos, esos saltos
+podían convertirse en fragmentos vacíos o en bloques mal separados.
+
+La solución consistió en recorrer la lista de valores, eliminar ruido,
+agrupar fragmentos consecutivos y devolver una lista limpia de
+restricciones. La intención era conservar información útil sin llenar el
+catálogo de marcas técnicas o trozos vacíos.
+
+\begin{lstlisting}[language=Python, caption={Tratamiento de otherRestrictions}, label={lst:auto-8923518}]
+def clean_other_restrictions(values):
+    if values is None or not isinstance(values, list):
+        return []
+
+    blocks = []
+    current_block = []
+
+    for value in values:
+        value = value.strip() if isinstance(value, str) else value
+
+        if value in LIST_JUNK:
+            continue
+
+        if value == "<empty>":
+            if current_block:
+                blocks.append(" ".join(current_block).strip())
+                current_block = []
+            continue
+
+        current_block.append(value)
+
+    if current_block:
+        blocks.append(" ".join(current_block).strip())
+
+    return dedupe_json_list(blocks)
+\end{lstlisting}
+
+Este tipo de limpieza puede parecer menor, pero luego afecta al
+resultado final. Si una restricción aparece mal formada, la IA puede
+recibir una información confusa. Por eso se intentó que el catálogo
+llegara lo más limpio posible a las fases posteriores.
+
+\newpage
+\section{\texorpdfstring{Ejemplo real del registro
+\texttt{GLYCERIN}}{Ejemplo real del registro GLYCERIN}}\label{ejemplo-real-del-registro-glycerin}
+
+Para entender cómo queda finalmente una entrada del catálogo, se muestra
+a continuación un ejemplo real con \passthrough{\lstinline!GLYCERIN!}.
+Se ha elegido este ingrediente porque es habitual en cosmética y permite
+ver bastante bien la unión entre glosario, CosIng, funciones e
+identificadores.
+
+\begin{lstlisting}[caption={Registro real de GLYCERIN}, label={lst:auto-3607917}]
+{
+  "canonical_inci": "GLYCERIN",
+  "normalised_name": "GLYCERIN",
+  "glossary_names": [
+    "GLYCERIN"
+  ],
+  "in_glossary": true,
+  "cosing_records": [
+    {
+      "substanceId": "34040",
+      "inciName": "GLYCERIN",
+      "casNo": [
+        "56-81-5"
+      ],
+      "ecNo": [
+        "200-289-5"
+      ],
+      "functionName": [
+        "DENATURANT",
+        "HAIR CONDITIONING",
+        "HUMECTANT",
+        "ORAL CARE",
+        "SKIN PROTECTING",
+        "SOLVENT",
+        "VISCOSITY CONTROLLING",
+        "PERFUMING",
+        "FRAGRANCE",
+        "SKIN CONDITIONING - HUMECTANT"
+      ],
+      "annexNo": [],
+      "otherRestrictions": [],
+      "chemicalDescription": "Glycerin is the polyhydric alcohol that conforms generally to the formula",
+      "status": "Active",
+      "commonGlossaryName": "GLYCERIN",
+      "maxConcentration": [],
+      "wordingConditions": [],
+      "sccsOpinion": [],
+      "sccsOpinionUrls": [],
+      "classification": [],
+      "phEurName": "glycerolum",
+      "link": "https://ec.europa.eu/growth/tools-databases/cosing/details/34040"
+    }
+  ],
+  "regulatory_records": [],
+  "has_cosing": true,
+  "has_regulatory": false,
+  "functions": [
+    "DENATURANT",
+    "FRAGRANCE",
+    "HAIR CONDITIONING",
+    "HUMECTANT",
+    "ORAL CARE",
+    "PERFUMING",
+    "SKIN CONDITIONING - HUMECTANT",
+    "SKIN PROTECTING",
+    "SOLVENT",
+    "VISCOSITY CONTROLLING"
+  ],
+  "annexes": [],
+  "cas_numbers": [
+    "56-81-5"
+  ],
+  "ec_numbers": [
+    "200-289-5"
+  ],
+  "classifications": []
+}
+\end{lstlisting}
+
+Este ejemplo muestra la idea principal del catálogo: a partir de una
+clave estable, el sistema puede recuperar el nombre canónico, saber si
+el ingrediente aparece en el glosario, consultar sus registros CosIng,
+obtener funciones cosméticas e identificar números CAS o EC. En este
+caso no aparecen registros regulatorios asociados, por eso
+\passthrough{\lstinline!has\_regulatory!} aparece como
+\passthrough{\lstinline!false!}.
+
+\newpage
+
+\section{Implementación del motor de
+ingredientes}\label{implementaciuxf3n-del-motor-de-ingredientes}
+
+El motor de ingredientes se implementa en
+\passthrough{\lstinline!ingredient\_engine.py!}. Su objetivo es
+convertir texto procedente de una etiqueta, ya sea de OCR o de una lista
+recuperada por código de barras, en ingredientes resueltos contra el
+catálogo local.
+
+El primer paso es normalizar el texto, es decir, dejar los nombres en
+una forma común antes de compararlos. Por ejemplo, se unifican
+mayúsculas, espacios y símbolos para que pequeñas diferencias de
+escritura no impidan encontrar el ingrediente correcto.
+
+\vspace{0.5em}
+
+\begin{lstlisting}[language=Python, caption={Normalización de texto para búsqueda de ingredientes}, label={lst:auto-6008252}]
+def normalise_text(value):
+    text = str(value).strip()
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.replace("\u00a0", " ")
+    text = text.upper()
+    text = re.sub(r"[^A-Z0-9]+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+\end{lstlisting}
+
+\vspace{0.5em}
+
+Después viene la segmentación. Esta parte tiene más importancia de la
+que parece. Una lista INCI suele separar ingredientes por comas, pero no
+todas las comas significan ``nuevo ingrediente''. Puede haber comas en
+números decimales o separadores dentro de expresiones más complejas. Por
+eso la segmentación evita dividir cuando detecta ciertos casos
+especiales.
+
+\vspace{0.5em}
+
+El siguiente fragmento de código, mostrado en la página siguiente, 
+muestra cómo se realiza esta segmentación. 
+La función recorre el texto carácter a carácter y solo corta cuando encuentra 
+un separador válido. Además, controla si el separador aparece dentro de 
+paréntesis o corchetes, o si forma parte de un número decimal, para evitar 
+dividir la lista en puntos incorrectos.
+
+
+\newpage
+
+\begin{lstlisting}[language=Python, caption={Segmentación de ingredientes}, label={lst:auto-4689871}]
+def split_ingredients(ocr_text: str) -> list[str]:
+    text = clean_ocr_text(ocr_text)
+    parts = []
+    current = []
+    depth_parentheses = 0
+    depth_brackets = 0
+
+    for index, char in enumerate(text):
+        previous_char = text[index - 1] if index > 0 else ""
+        next_char = text[index + 1] if index + 1 < len(text) else ""
+
+        if char == "(":
+            depth_parentheses += 1
+        elif char == ")" and depth_parentheses > 0:
+            depth_parentheses -= 1
+        elif char == "[":
+            depth_brackets += 1
+        elif char == "]" and depth_brackets > 0:
+            depth_brackets -= 1
+
+        is_separator = char in {",", ";", "."}
+        is_numeric_comma = char == "," and previous_char.isdigit() and next_char.isdigit()
+        inside_group = depth_parentheses > 0 or depth_brackets > 0
+
+        if is_separator and not is_numeric_comma and not inside_group:
+            item = clean_candidate("".join(current))
+            if item:
+                parts.append(item)
+            current = []
+        else:
+            current.append(char)
+
+    last_item = clean_candidate("".join(current))
+    if last_item:
+        parts.append(last_item)
+
+    return remove_duplicates_preserving_order(parts)
+\end{lstlisting}
+
+Una vez separados los candidatos, el motor intenta resolverlos. Primero
+busca coincidencias exactas o alias conocidos. Si eso no funciona,
+aplica búsqueda aproximada (RapidFuzz). Y si aun así no hay suficiente
+seguridad, el ingrediente pasa a revisión humana. Esta última parte es
+clave, porque el sistema no debe hacer como si supiera algo cuando
+realmente tiene dudas.
+
+\newpage
+
+\section{Umbrales de RapidFuzz}\label{umbrales-de-rapidfuzz}
+
+La búsqueda aproximada se implementó con RapidFuzz. Su función es
+comparar el texto leído con los nombres del catálogo y calcular una
+puntuación de similitud. Esto ayuda a corregir errores típicos de OCR,
+como una letra confundida, un guion perdido o una palabra ligeramente
+deformada.
+
+Para ingredientes generales se definieron dos umbrales principales. Las
+puntuaciones son siempre sobre \passthrough{\lstinline!100.0!}. Si la
+puntuación es igual o superior a \passthrough{\lstinline!96.0!}, el
+ingrediente se acepta automáticamente. Si queda entre
+\passthrough{\lstinline!85.0!} y \passthrough{\lstinline!96.0!}, se
+envía a revisión. Por debajo de \passthrough{\lstinline!85.0!}, se
+considera que no hay una coincidencia suficiente.
+
+\begin{lstlisting}[language=Python, caption={Umbrales de RapidFuzz}, label={lst:auto-8697006}]
+FUZZY_ACCEPT_THRESHOLD = 96.0
+FUZZY_REVIEW_THRESHOLD = 85.0
+AMBIGUITY_MARGIN = 4.0
+
+
+def _thresholds_for_name(normalised: str) -> tuple[float, float]:
+    if len(normalised) <= 4 or re.match(r"^CI\s+\d+$", normalised):
+        return 98.0, 94.0
+    return FUZZY_ACCEPT_THRESHOLD, FUZZY_REVIEW_THRESHOLD
+\end{lstlisting}
+
+Para nombres cortos o colorantes \passthrough{\lstinline!CI!}, los
+umbrales son más estrictos. Esto se hizo porque en cadenas pequeñas
+cualquier parecido puede ser engañoso. No es lo mismo comparar dos
+nombres largos, donde una letra cambia poco, que comparar un código
+corto donde una sola letra puede cambiarlo todo.
+
+Además, se añadió una corrección específica para colorantes. En las
+etiquetas cosméticas es frecuente encontrar códigos como
+\passthrough{\lstinline!CI 19140!}, pero el OCR puede leer la
+\passthrough{\lstinline!I!} como una \passthrough{\lstinline!l!}
+minúscula y devolver \passthrough{\lstinline!Cl 19140!}. Para evitar que
+un error tan repetido pasara innecesariamente al fuzzy, el sistema
+corrige ese caso antes de comparar: cuando detecta una estructura del
+tipo \passthrough{\lstinline!C!} seguida de una letra o símbolo dudoso y
+después un número, la normaliza como
+\passthrough{\lstinline!CI número!}. La corrección se aplica solo a ese
+patrón de colorante, no a cualquier palabra que contenga esas letras,
+para no modificar ingredientes que no correspondan.
+
+También se añadió un margen de ambigüedad de
+\passthrough{\lstinline!4.0!} puntos. Si la mejor coincidencia y la
+segunda mejor están demasiado cerca, el sistema no acepta
+automáticamente la primera. La manda a revisión. Es una decisión algo
+conservadora, pero encaja con el objetivo del proyecto: mejor pedir
+confirmación que guardar un ingrediente equivocado.
+
+\newpage
+
+\section{Implementación del OCR y preprocesado de
+imagen}\label{implementaciuxf3n-del-ocr-y-preprocesado-de-imagen}
+
+El OCR se implementó con Tesseract, pero no se aplicó directamente sobre
+la imagen original. Esto fue una decisión importante, porque las
+etiquetas cosméticas suelen tener letra pequeña, fondos con color,
+reflejos, curvatura, poco contraste o texto blanco sobre fondo oscuro.
+Si se enviaba la foto tal cual, el resultado podía ser muy irregular.
+
+Por eso, antes del OCR se ejecuta una fase de preprocesado en
+\passthrough{\lstinline!image\_preprocessor.py!}. Esta fase intenta
+preparar la imagen para que Tesseract la lea mejor. No busca hacer una
+imagen bonita para una persona, sino una imagen más útil para el OCR. Y
+eso no siempre es lo mismo.
+
+El preprocesado aplicado incluye varias operaciones:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Reescalado de la imagen.} Si la imagen es pequeña, se aumenta
+  su tamaño. Esto ayuda especialmente con letras finas, comas y puntos,
+  que en una foto pequeña pueden ocupar muy pocos píxeles.
+\item
+  \textbf{Detección de polaridad.} El sistema intenta detectar si el
+  texto está oscuro sobre fondo claro o claro sobre fondo oscuro. Cuando
+  detecta texto claro sobre fondo oscuro, invierte la imagen para
+  dejarla en un formato más cómodo para Tesseract.
+\item
+  \textbf{Paso a escala de grises.} Después se trabaja principalmente en
+  gris. Esto simplifica la imagen y evita que el color de la etiqueta
+  moleste más de la cuenta.
+\item
+  \textbf{Mejora de contraste.} Se aumenta la diferencia entre el texto
+  y el fondo, pero de forma suave. No se fuerza una binarización
+  agresiva desde el principio, porque eso podía borrar comas, puntos o
+  trazos pequeños.
+\item
+  \textbf{Normalización de iluminación.} Se corrigen sombras o zonas con
+  iluminación desigual. Esto es útil en fotos reales, donde una parte de
+  la etiqueta puede quedar más oscura que otra.
+\item
+  \textbf{Ligera mejora de nitidez.} Se aplica un realce suave para que
+  las letras sean más claras, pero sin deformarlas demasiado.
+\end{enumerate}
+
+Una idea que condicionó mucho esta parte fue la conservación de las
+comas. En una lista INCI, las comas son fundamentales porque separan
+ingredientes. Algunas técnicas de preprocesado mejoraban el contraste,
+sí, pero a cambio eliminaban comas o las pegaban a la palabra anterior.
+Eso después rompía la segmentación. Por eso se priorizó una cadena de
+preprocesado bastante conservadora, pensada para mejorar la lectura sin
+destruir signos pequeños.
+
+Una vez obtenida la imagen preprocesada,
+\passthrough{\lstinline!ocr\_engine.py!} ejecuta Tesseract probando
+distintas variantes y configuraciones. En concreto, se prueban modos
+como \passthrough{\lstinline!PSM 6!}, pensado para bloques de texto, y
+\passthrough{\lstinline!PSM 11!}, más orientado a texto disperso. El
+sistema no acepta sin más la primera lectura, sino que compara varias
+salidas.
+
+Para elegir la mejor salida OCR se usa una puntuación textual. Esta
+puntuación tiene en cuenta cuántas letras aparecen, cuántos números,
+cuántas comas, si se detectan palabras habituales en ingredientes y si
+hay demasiados símbolos raros. La función utilizada es la siguiente:
+
+\newpage
+
+\begin{lstlisting}[language=Python, caption={Puntuación de calidad del texto OCR}, label={lst:auto-2196514}]
+def text_quality_score(text: str) -> float:
+    cleaned = clean_ocr_text(text)
+    letters = len(re.findall(r"[A-Za-z]", cleaned))
+    digits = len(re.findall(r"\d", cleaned))
+    commas = cleaned.count(",")
+    useful_words = len(re.findall(
+        r"\b(ingredients?|aqua|water|glycerin|parfum|extract|oil|acid|glycol|sodium|ci)\b",
+        cleaned,
+        flags=re.IGNORECASE,
+    ))
+    weird = len(re.findall(r"[^A-Za-z0-9,.;:/+\-()\[\]\s]", cleaned))
+    return letters + 0.5 * digits + 5 * commas + 20 * useful_words - 3 * weird
+\end{lstlisting}
+
+Además, no solo se premia que aparezca mucho texto. También se penalizan
+algunas salidas que pueden parecer buenas pero estar desordenadas. Esto
+pasaba sobre todo con ciertos modos de Tesseract que detectaban más
+palabras, pero podían romper el orden real de una lista de ingredientes.
+En una etiqueta INCI, el orden importa menos que en una frase normal,
+pero aun así una lectura demasiado desordenada complica mucho la
+resolución posterior.
+
+Después del OCR se aplican pequeñas correcciones controladas. Un caso
+claro es el de los colorantes \passthrough{\lstinline!CI!}. Tesseract
+podía leer \passthrough{\lstinline!CI 19140!} como
+\passthrough{\lstinline!Cl 19140!}, confundiendo la
+\passthrough{\lstinline!I!} con una \passthrough{\lstinline!l!}. Para
+evitar que este error tan repetido llegara al motor fuzzy, se normaliza
+ese patrón cuando aparece como código de colorante.
+
+Por último, el OCR también se utiliza para apoyar la revisión humana.
+Además del texto, Tesseract puede devolver posiciones aproximadas de
+palabras en la imagen. Esa información se aprovecha para generar una
+imagen resaltada cuando hay ingredientes dudosos. Así el usuario no
+revisa solo una palabra aislada, sino que puede ver de qué zona de la
+etiqueta procede la duda.
+
+Este sistema no convierte el OCR en perfecto. De hecho, esa fue una de
+las conclusiones claras del proyecto: con etiquetas reales siempre puede
+haber errores. Pero el preprocesado, la selección de variantes, las
+correcciones controladas y la revisión visual hacen que el OCR sea lo
+bastante útil para integrarlo dentro del flujo completo.
+
+\newpage
+
+\section{Implementación de la caché y el flujo por código de
+barras}\label{implementaciuxf3n-de-la-cachuxe9-y-el-flujo-por-cuxf3digo-de-barras}
+
+El módulo \passthrough{\lstinline!product\_cache\_db.py!} implementa una
+caché local en SQLite. El flujo es sencillo (como ya hemos explicado
+varias veces en esta memoria): cuando llega un código de barras, el
+backend consulta primero esta caché. Si el producto está guardado y
+tiene ingredientes, puede continuar el análisis sin depender de una
+fuente externa. Si no está, entonces consulta Open Beauty Facts.
+
+Cuando tampoco se obtienen ingredientes desde Open Beauty Facts, el
+backend devuelve un estado \passthrough{\lstinline!needs\_ocr!} al
+frontend. Ese estado permite al frontend mostrar la pantalla de fallback
+y pedir al usuario una imagen de la etiqueta INCI.
+
+La intención era que, cuando un usuario completara un producto mediante
+OCR, todos los ingredientes confirmados quedaran guardados correctamente
+asociados al código de barras. Así, si el mismo producto se escaneaba
+más adelante, no sería necesario repetir la fotografía ni la revisión.
+
+En el prototipo final esta parte quedó implementada solo de forma
+parcial. Los ingredientes que el sistema resolvía automáticamente con
+suficiente confianza sí podían guardarse y reutilizarse. Sin embargo,
+los ingredientes que habían necesitado revisión humana no siempre
+quedaban consolidados correctamente en la caché, por lo que podían
+volver a aparecer como dudosos en una consulta posterior.
+
+Esta limitación se detectó al final del desarrollo, cuando ya no había
+tiempo suficiente para rediseñar y probar bien ese guardado. Por ello,
+se deja como trabajo futuro completar la persistencia de las
+correcciones realizadas por el usuario, para que la revisión humana
+también se aproveche en futuros análisis del mismo producto.
+
+\newpage
+
+\section{Implementación del frontend y
+ngrok}\label{implementaciuxf3n-del-frontend-y-ngrok}
+
+El frontend final se concentra en
+\passthrough{\lstinline!www/index.html!}. Aunque es un único fichero,
+dentro se agrupan las pantallas principales de la aplicación: inicio,
+escaneo, entrada manual, fallback OCR, selección de imagen, recorte,
+revisión y resultado.
+
+Como ya mencionamos varias veces en la memoria, la pantalla inicial se
+diseñó con una idea clara: empezar por el código de barras. El usuario
+puede escanearlo con la cámara o introducirlo manualmente. La fotografía
+no aparece como camino principal, sino solo cuando el producto no tiene
+ingredientes disponibles. Esta decisión hace que el flujo sea más limpio
+y permite asociar mejor los ingredientes corregidos a un producto
+concreto.
+
+Durante las pruebas en móvil apareció un problema práctico. Cuando el
+teléfono y el ordenador estaban conectados a la misma red, el frontend
+podía comunicarse con el backend usando la IP local del portátil y el
+puerto de FastAPI. Sin embargo, esa solución dejaba de funcionar si el
+móvil estaba en otra red, por ejemplo usando datos móviles o una WiFi
+distinta.
+
+Para resolverlo se utilizó ngrok, que permite exponer temporalmente el
+backend local mediante una URL HTTPS accesible desde fuera de la red
+local. En el código se configuró una dirección fija de ngrok para las
+pruebas, aunque en la memoria se muestra anonimizada por no tratarse de
+una URL estable ni de producción.
+
+\begin{lstlisting}[caption={Configuración de URL de backend con ngrok}, label={lst:auto-923660}]
+const FIXED_BACKEND_URL = "https://<subdominio-ngrok>.ngrok-free.dev";
+\end{lstlisting}
+
+Esta solución fue útil para validar el prototipo en un dispositivo móvil
+real sin depender de que el teléfono y el ordenador estuvieran siempre
+en la misma red. En una versión pública, esta URL temporal debería
+sustituirse por un backend desplegado de forma estable.
+
+
+\newpage
+
+\section{Implementación del scorer con
+Gemini}\label{implementaciuxf3n-del-scorer-con-gemini}
+
+El módulo \passthrough{\lstinline!ai\_scorer.py!} se encarga de generar
+la valoración final. Recibe el JSON compacto construido por el pipeline
+y lo envía a Gemini con un prompt diseñado específicamente para este
+proyecto. La idea no era pedirle a la IA una opinión libre sobre el
+cosmético, sino darle una entrada muy controlada y exigir una salida
+también controlada.
+
+El prompt se divide en dos partes. Por un lado, un mensaje de sistema
+que fija el comportamiento general del modelo: responder en castellano
+de España, mantener un tono prudente, no diagnosticar enfermedades, no
+dar consejo médico personalizado, no inventar propiedades que no
+aparezcan en los datos y devolver exclusivamente JSON válido. Por otro
+lado, un mensaje de usuario que incluye el JSON compacto del producto y
+recuerda que solo deben utilizarse los ingredientes y registros
+recibidos.
+
+En el cuerpo de la memoria no se incluye el prompt completo para no
+hacer el apartado demasiado pesado. Sin embargo, por su importancia en
+el funcionamiento del scorer, se recoge íntegramente en el Anexo C. En
+este capítulo se resumen sus reglas principales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  La IA no debe añadir ingredientes que no estén en el JSON de entrada.
+\item
+  La IA no debe afirmar riesgos sin apoyo en los campos recibidos.
+\item
+  Los ingredientes marcados como dudosos deben tratarse como inciertos.
+\item
+  La etiqueta INCI no permite conocer concentraciones exactas.
+\item
+  La información regulatoria debe interpretarse con prudencia.
+\item
+  La respuesta debe tener siempre una estructura JSON válida.
+\item
+  Las puntuaciones deben mantenerse entre 0 y 100.
+\item
+  El resultado debe ser orientativo, no una evaluación clínica
+  definitiva.
+\end{enumerate}
+
+La estructura esperada de salida es la siguiente:
+
+\begin{lstlisting}[caption={Esquema de salida JSON del scorer}, label={lst:auto-251468}]
+{
+  "overall_score": 0,
+  "safety_score": 0,
+  "irritation_risk_score": 0,
+  "allergen_risk_score": 0,
+  "regulatory_risk_score": 0,
+  "confidence_score": 0,
+  "risk_level": "low | medium | high | unknown",
+  "summary": "...",
+  "detected_ingredients_count": 0,
+  "review_required": false,
+  "ingredient_comments": [],
+  "positive_points": [],
+  "warnings": [],
+  "limitations": []
+}
+\end{lstlisting}
+
+La IA, por tanto, no decide qué ingredientes existen. Esa parte ya viene
+resuelta antes. Su papel es organizar la información, resumirla y
+convertirla en una valoración entendible. Esto reduce bastante el riesgo
+de que una respuesta final se base en una lectura dudosa o en
+ingredientes que no pertenecen al producto.
+
+\newpage
+
+\section{Alternativas descartadas}\label{alternativas-descartadas}
+
+Durante el desarrollo se probaron algunas ideas que finalmente no
+quedaron como núcleo del sistema. No fueron trabajo perdido, porque
+ayudaron a entender mejor el problema. Pero sí hubo que descartarlas o
+dejarlas como futuras líneas, porque no encajaban bien con las
+necesidades reales del prototipo.
+
+\subsection{Descarte del RAG como núcleo del
+sistema}\label{descarte-del-rag-como-nuxfacleo-del-sistema}
+
+Una de las primeras ideas fuertes del proyecto fue usar RAG como núcleo
+del análisis. Para ello se prepararon documentos, embeddings y
+colecciones vectoriales. Se llegaron a generar dos colecciones
+principales: \passthrough{\lstinline!cosmetics\_xl!}, con 36.066
+documentos, y \passthrough{\lstinline!cosmetics\_regulatory!}, con 2.392
+documentos. Los documentos se vectorizaron con embeddings de 1024
+dimensiones y se almacenaron en Qdrant.
+
+El enfoque funcionaba para consultas documentales limpias. Si se
+preguntaba por un ingrediente bien escrito, la recuperación podía
+encontrar información relacionada. El problema aparecía con la entrada
+real de la aplicación: texto procedente de OCR. Si el OCR leía
+\passthrough{\lstinline!Cl 19140!} en lugar de
+\passthrough{\lstinline!CI 19140!}, \passthrough{\lstinline!Glycerln!}
+en lugar de \passthrough{\lstinline!Glycerin!} o
+\passthrough{\lstinline!Alpha Isomethyl lonone!} en lugar de
+\passthrough{\lstinline!Alpha-Isomethyl Ionone!}, el sistema podía
+recuperar documentos cercanos, pero no necesariamente el ingrediente
+correcto.
+
+El problema no era que Qdrant o los embeddings fueran inútiles. El
+problema era el orden. Antes de buscar contexto, el sistema tenía que
+saber qué ingrediente estaba analizando. Por eso se cambió el enfoque
+hacia una capa más controlada: catálogo local, coincidencias exactas,
+RapidFuzz y revisión humana. El RAG quedó como una alternativa
+explorada, interesante para consultas limpias, pero no como núcleo del
+prototipo final.
+
+\subsection{Descarte del recorte automático como mecanismo
+principal}\label{descarte-del-recorte-automuxe1tico-como-mecanismo-principal}
+
+También se exploró la detección automática de la zona de ingredientes.
+La idea era cómoda: que el sistema encontrara por sí mismo la lista INCI
+dentro de la etiqueta. Pero con imágenes reales la cosa se complicaba
+bastante. Había reflejos, curvatura, textos en varios idiomas, fondos
+raros, letras pequeñas y etiquetas con diseños muy diferentes.
+
+En algunos casos el recorte automático funcionaba, pero no con la
+robustez necesaria. Por eso se optó por un recorte manual desde el
+frontend. Esta decisión reduce automatización, sí, pero aumenta el
+control del usuario y mejora la calidad del OCR. En este caso se
+prefirió una solución menos ``inteligente'', pero más fiable.
+
+\newpage
+
+\subsection{Personalización no
+implementada}\label{personalizaciuxf3n-no-implementada}
+
+La personalización del análisis fue una idea importante desde el
+principio. La intención era que el usuario pudiera indicar
+preocupaciones concretas, como alergias, sensibilidad, irritación o
+interés por ciertos ingredientes, y que la respuesta final se adaptara a
+ese perfil.
+
+No se implementó en el prototipo final. Para hacerlo bien habría sido
+necesario añadir registro de usuarios, almacenamiento de preferencias,
+gestión de privacidad y una validación más cuidadosa de las respuestas.
+
+Aun así, el trabajo realizado deja una base muy útil para poder hacerlo
+más adelante. Antes de personalizar una respuesta, el sistema necesita
+saber bien qué ingredientes tiene delante, de dónde sale la información
+y qué se puede decir de cada uno. Esa parte ya queda bastante
+encaminada: el prototipo identifica ingredientes, recupera información
+asociada y genera una explicación final a partir de datos ordenados.
+
+Por eso, la personalización no queda como una idea suelta, sino como un
+siguiente paso bastante natural. A partir de esta base, en una versión
+futura se podría ajustar la explicación según el perfil del usuario, por
+ejemplo dando más importancia a alergias, piel sensible, irritación o
+ingredientes que una persona quiera vigilar especialmente.

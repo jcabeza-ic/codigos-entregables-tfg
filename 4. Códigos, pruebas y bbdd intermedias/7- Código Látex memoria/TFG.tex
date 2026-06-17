@@ -1,0 +1,75 @@
+% Proyecto LaTeX generado desde el Markdown proporcionado, usando la plantilla ETSII US.
+% No se incluye el Markdown original en el proyecto final.
+% Citas presentes en Markdown sin entrada en bibliografia.bib: hays_it_2026, manfred_salary_tech_2026, michaelpage_tech_salary_2025, tecnoempleo_salary_it
+\documentclass[12pt]{report}
+\input{etc/pkgs}
+\input{etc/style}
+
+\AtEveryBibitem{%
+    \clearfield{urlyear}%
+    \clearfield{urlmonth}%
+    \clearfield{urlday}%
+}
+
+\setTitle{Desarrollo de aplicación móvil para interpretar ingredientes cosméticos con OCR e IA}
+\setAuthor{José Cabeza Martín}
+\setDegree{Grado en Ingeniería de la Salud - Mención en Informática Clínica}
+\setSupervisor{Belén Vega Márquez}
+\setDepartment{}
+\setUniversity{Universidad de Sevilla}
+\setMonth{}
+\setYear{2025/2026}
+
+\begin{document}
+    \input{sections/00_portada.tex}
+    \input{sections/00_agradecimientos.tex}
+    \input{sections/00_resumen.tex}
+    \input{sections/00_abstract.tex}
+
+    \begingroup
+        \hypersetup{linkcolor=black}
+
+        \tableofcontents
+        \clearpage
+
+        \begingroup
+            \makeatletter
+            \let\addvspace\@gobble
+            \makeatother
+            \listoffigures
+        \endgroup
+        \clearpage
+
+        \begingroup
+            \makeatletter
+            \let\addvspace\@gobble
+            \makeatother
+            \listoftables
+        \endgroup
+        \clearpage
+
+        \lstlistoflistings
+        \clearpage
+    \endgroup
+
+    \clearpage\pagenumbering{arabic}
+    \input{sections/01_Introduccion.tex}
+    \input{sections/02_Planificacion_y_gestion_del_proyecto.tex}
+    \input{sections/03_Contexto_y_estado_del_arte.tex}
+    \input{sections/04_Analisis_de_requisitos.tex}
+    \input{sections/05_Diseno_del_sistema.tex}
+    \input{sections/06_Implementacion.tex}
+    \input{sections/07_Pruebas_y_validacion.tex}
+    \input{sections/08_Resultados_finales.tex}
+    \input{sections/09_Conclusiones_y_trabajo_futuro.tex}
+    \input{sections/90_glosario.tex}
+
+    \clearpage
+    \printbibliography[heading=bibintoc,title={Bibliografía}]
+
+    \appendix
+    \input{sections/A01_Estructura_del_codigo_final.tex}
+    \input{sections/A03_Ejemplos_de_bases_de_datos.tex}
+    \input{sections/C_Prompts.tex}
+
+\end{document}

@@ -1,0 +1,26 @@
+{
+  "detected": true,
+  "header_text": "Ay INGREDIENTS: Aqua, Glyceryl Stearate, Cotearyl Alcohol, Distearoylethy! ©",
+  "header_score": 1.0,
+  "typical_gap_px": 20,
+  "end_reason": "fin de imagen",
+  "crop_scaled": [
+    0,
+    291,
+    3826,
+    1883
+  ],
+  "crop_original": [
+    0,
+    97,
+    1275,
+    627
+  ],
+  "image_orig_size": [
+    1280,
+    628
+  ],
+  "scale": 3.0,
+  "debug_image": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\debug_ingredients.jpg",
+  "crop_output": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\crop_ingredients.jpg"
+}

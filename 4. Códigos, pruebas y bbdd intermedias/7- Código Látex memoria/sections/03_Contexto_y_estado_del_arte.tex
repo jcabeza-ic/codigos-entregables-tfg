@@ -1,0 +1,405 @@
+\chapter{Contexto y estado del arte}\label{contexto-y-estado-del-arte}
+
+Después de haber explicado la idea del proyecto y cómo se planificó su
+desarrollo, en este capítulo abrimos el foco hacia el contexto que lo
+rodea. Antes de entender por qué se han tomado ciertas decisiones
+técnicas, conviene conocer qué son los ingredientes INCI, qué papel
+tienen las bases oficiales, por qué el OCR no es trivial en etiquetas
+reales y qué herramientas similares existen actualmente.
+
+En este capítulo no explicaremos aún cómo se ha implementado el
+prototipo. Esa parte se desarrolla más adelante. Aquí presentamos el
+marco necesario para entender el problema desde fuera: la cosmética, las
+bases de datos, las técnicas de recuperación de información, la búsqueda
+aproximada, las aplicaciones móviles existentes y el uso de salidas
+estructuradas con modelos generativos.
+
+\section{Ingredientes cosméticos e
+INCI}\label{ingredientes-cosmuxe9ticos-e-inci}
+
+Los productos cosméticos deben declarar sus ingredientes mediante
+nombres INCI (International Nomenclature Cosmetic Ingredient). Esta
+nomenclatura se utiliza para identificar ingredientes cosméticos de
+forma normalizada y reconocible en distintos países y fabricantes
+\autocite{pcpc_inci}. Gracias a ello, un mismo ingrediente puede
+aparecer con un nombre común en el etiquetado, aunque el producto sea de
+una marca u otra.
+
+Esta normalización es muy útil para la industria, pero no siempre lo es
+para el usuario final. Para una persona sin conocimientos técnicos, una
+lista INCI puede parecer una sucesión de nombres químicos, extractos
+vegetales, colorantes, conservantes y fragancias difíciles de
+interpretar. Anteriormente ya lo comentamos; términos como Aqua pueden
+resultar fáciles de reconocer, pero otros nombres más largos o técnicos
+no permiten saber de forma inmediata qué función tienen dentro del
+cosmético.
+
+Desde el punto de vista informático, los nombres INCI también tienen
+cierta dificultad. Pueden contener números, guiones, barras, paréntesis,
+nombres botánicos en latín, códigos de colorantes y expresiones químicas
+largas. Por tanto, un sistema automático no puede tratar una lista INCI
+como si fuera una frase normal. Tiene que respetar la estructura de los
+ingredientes y evitar partir nombres de forma incorrecta.
+
+A modo de ejemplo, la siguiente tabla muestra algunos nombres INCI
+habituales y la dificultad que pueden presentar para un usuario o para
+un sistema automático.
+
+\newpage
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2065}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2400}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.5335}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Nombre INCI} & {\color{tableHeaderText}\bfseries Tipo de ingrediente} & {\color{tableHeaderText}\bfseries Dificultad principal} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Aqua & Disolvente & Es fácil de reconocer, pero no todos los nombres
+INCI son tan intuitivos. \\
+\hline
+Glycerin & Humectante & Es relativamente común, aunque puede aparecer
+mal leído por OCR como \passthrough{\lstinline!Glycerln!}. \\
+\hline
+\rowcolor{tableRow}
+Alpha-Isomethyl Ionone & Fragancia / alérgeno de fragancia & Contiene
+guion y varias palabras, por lo que puede fragmentarse o leerse mal. \\
+\hline
+CI 19140 & Colorante & Combina letras y números; el OCR puede confundir
+\passthrough{\lstinline!CI!} con \passthrough{\lstinline!Cl!}. \\
+\hline
+\rowcolor{tableRow}
+Iodopropynyl Butylcarbamate & Conservante & Es largo y técnico, lo que
+dificulta su lectura y comparación automática. \\
+\hline
+Bambusa Arundinacea Leaf Extract & Extracto vegetal & Incluye nombre
+botánico y varias palabras, por lo que puede separarse de forma
+incorrecta. \\
+\hline
+\caption{Ejemplos de ingredientes INCI y dificultades asociadas a su identificación.}
+\label{tab:ejemplo-dificultades-id}\\
+\end{longtable}
+
+\section{Regulación cosmética europea y bases
+oficiales}\label{regulaciuxf3n-cosmuxe9tica-europea-y-bases-oficiales}
+
+En la Unión Europea, el marco normativo principal para los productos
+cosméticos es el Reglamento (CE) n.º 1223/2009
+\autocite{reglamento_cosmeticos_1223_2009}. Este reglamento define la
+normativa para la comercialización de productos cosméticos y recoge
+anexos con sustancias prohibidas (Anexo II), sustancias restringidas
+(Anexo III), colorantes autorizados (Anexo IV), conservantes autorizados
+(Anexo V) y filtros ultravioleta autorizados (Anexo VI).
+
+Estos anexos son muy importantes para conocer el marco regulatorio, pero
+no deben confundirse con una lista completa de ingredientes cosméticos.
+En ellos aparecen principalmente sustancias que tienen algún tipo de
+prohibición, restricción o autorización específica. Por tanto, si un
+sistema se apoyara solo en los anexos, dejaría fuera una gran parte de
+ingredientes habituales que no tienen una restricción concreta.
+
+Para ampliar esa cobertura es necesario utilizar también CosIng, la base
+de datos de la Comisión Europea sobre sustancias e ingredientes
+cosméticos \autocite{ec_cosing_database}. Esta base recoge un conjunto
+mucho más amplio de ingredientes, e incluye nombres INCI, funciones
+cosméticas, identificadores y referencias regulatorias cuando existen.
+En este proyecto, además de los anexos, se utilizó una base ampliada de
+registros CosIng obtenida mediante extracción automatizada, lo que nos
+permitió disponer de una base general sobre la que identificar
+ingredientes.
+
+Aun así, para construir una herramienta práctica no basta con reunir
+anexos regulatorios y registros amplios de CosIng. Estas fuentes aportan
+mucha información, pero por sí solas no resuelven el problema de
+reconocer de forma sencilla qué nombres INCI pueden aparecer en una
+etiqueta. Para que el sistema pueda comparar ingredientes leídos por OCR
+con nombres de referencia, hace falta una base que actúe como punto de
+partida común: el glosario.
+
+\section{Glosario y normalización
+terminológica}\label{glosario-y-normalizaciuxf3n-terminoluxf3gica}
+
+El glosario de ingredientes \autocite{ec_cosing_glossary} permite
+disponer de una lista de nombres de referencia. En nuestro proyecto, su
+utilidad principal es servir como punto de apoyo para saber si una
+cadena de texto puede corresponder a un ingrediente real. Esto es
+especialmente importante cuando el texto procede de OCR y puede contener
+errores.
+
+A partir de ese glosario aparece la necesidad de normalizar los nombres.
+No basta con guardar los ingredientes tal y como llegan, porque una
+misma sustancia puede aparecer con pequeñas diferencias de escritura
+(por ejemplo, mayúsculas o guiones raros), o puede llegar alterada
+después del OCR. Por eso, antes de comparar un nombre con la base de
+datos, conviene llevarlo a una forma más estable: unificar mayúsculas y
+minúsculas, limpiar espacios, tratar guiones y reducir variaciones que
+no cambian realmente el ingrediente.
+
+Esta idea es sencilla, pero en la práctica tiene mucho peso. Si la base
+de datos no está bien normalizada, cualquier búsqueda posterior será
+menos fiable. Por eso, antes de aplicar inteligencia artificial o
+generar una valoración, es necesario construir una base ordenada y
+coherente.
+
+\section{OCR aplicado a etiquetas
+cosméticas}\label{ocr-aplicado-a-etiquetas-cosmuxe9ticas}
+
+El OCR, u reconocimiento óptico de caracteres, permite convertir texto
+presente en una imagen en texto digital. En el caso de las etiquetas
+cosméticas, esta tarea es más difícil de lo que puede parecer. Los
+envases pueden ser curvos, brillantes o pequeños; la letra puede tener
+poco contraste; y las listas INCI suelen estar escritas en bloques
+densos, con muchos ingredientes separados por comas.
+
+Tesseract es un motor OCR de código abierto ampliamente utilizado para
+reconocer texto en imágenes \autocite{tesseract_docs}. Su rendimiento
+depende mucho de la calidad de la imagen, del preprocesado aplicado, del
+idioma configurado y del modo de segmentación elegido. En documentos
+planos y bien escaneados puede funcionar correctamente, pero una
+etiqueta real fotografiada con un móvil introduce muchos más problemas.
+
+Por ello, en este tipo de aplicaciones no basta con ``pasar OCR'' a una
+imagen. También hay que pensar en el recorte de la zona útil, la mejora
+visual de la imagen, la separación posterior de ingredientes y la
+detección de posibles errores. Un ingrediente mal leído puede cambiar
+por completo la interpretación del producto. En capítulos posteriores se
+explicará cómo se abordó este problema en el prototipo mediante recorte
+manual, preprocesado de imagen y revisión de resultados dudosos.
+
+\newpage
+
+\section{Búsqueda aproximada de
+cadenas}\label{buxfasqueda-aproximada-de-cadenas}
+
+La búsqueda aproximada de cadenas, conocida habitualmente como
+\emph{fuzzy matching}, permite comparar textos que no son exactamente
+iguales pero se parecen entre sí. Este tipo de técnica es útil cuando
+aparecen errores tipográficos, letras confundidas, guiones omitidos o
+pequeñas diferencias de escritura.
+
+RapidFuzz es una librería orientada a comparación aproximada de cadenas
+y cálculo de similitud entre textos \autocite{rapidfuzz_docs}. En el
+contexto de ingredientes cosméticos, puede ayudar a relacionar una
+lectura imperfecta del OCR con el nombre correcto de un ingrediente. Por
+ejemplo, si una letra se ha confundido o falta un guion, el sistema
+puede proponer una coincidencia probable.
+
+Aun así, esta técnica debe utilizarse con prudencia. Un umbral demasiado
+bajo puede aceptar ingredientes incorrectos, mientras que un umbral
+demasiado alto puede rechazar errores pequeños que sí deberían
+corregirse. En ingredientes cortos o códigos de colorante, una
+diferencia mínima puede cambiar mucho el resultado. Por eso, la búsqueda
+aproximada funciona mejor cuando se combina con reglas, umbrales
+conservadores y revisión humana en los casos dudosos.
+
+A modo de ejemplo, la siguiente tabla muestra algunos casos en los que
+una búsqueda aproximada puede ayudar a corregir lecturas imperfectas
+procedentes de OCR. Los porcentajes son orientativos y representan la
+similitud esperada entre la cadena leída y el nombre INCI correcto.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2464}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2464}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3333}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1739}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Texto leído por OCR} & {\color{tableHeaderText}\bfseries Nombre INCI esperado} & {\color{tableHeaderText}\bfseries Tipo de error} & {\color{tableHeaderText}\bfseries Similitud fuzzy esperada} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+\passthrough{\lstinline!Glycerln!} & \passthrough{\lstinline!Glycerin!}
+& Confusión entre \passthrough{\lstinline!i!} y
+\passthrough{\lstinline!l!}. & 88-96 \% \\
+\hline
+\passthrough{\lstinline!Cl 19140!} & \passthrough{\lstinline!CI 19140!}
+& Confusión entre \passthrough{\lstinline!I!} mayúscula y
+\passthrough{\lstinline!l!} minúscula. & 85-95 \% \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Alpha Isomethyl lonone!} &
+\passthrough{\lstinline!Alpha-Isomethyl Ionone!} & Falta de guion y
+confusión entre \passthrough{\lstinline!I!} y
+\passthrough{\lstinline!l!}. & 85-95 \% \\
+\hline
+\passthrough{\lstinline!Sodium Hydroxyde!} &
+\passthrough{\lstinline!Sodium Hydroxide!} & Error ortográfico leve. &
+90-98 \% \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Bambusa Arundinacea Leaf Extrect!} &
+\passthrough{\lstinline!Bambusa Arundinacea Leaf Extract!} & Sustitución
+de una letra en una palabra larga. & 95-99 \% \\
+\hline
+\caption{Ejemplos de errores de OCR y similitud aproximada esperada.}
+\label{tab:ejemplos-similitud}\\
+\end{longtable}
+
+Este tipo de comparación es diferente a una búsqueda semántica. El fuzzy
+matching intenta responder a la pregunta ``¿a qué nombre se parece esta
+cadena?'', mientras que una búsqueda semántica intenta recuperar
+documentos relacionados por significado. Por eso, para corregir errores
+concretos de OCR en nombres INCI, la búsqueda aproximada resulta
+especialmente útil antes de aplicar técnicas de recuperación documental
+o generación de respuesta.
+
+\section{Recuperación aumentada por generación y
+embeddings}\label{recuperaciuxf3n-aumentada-por-generaciuxf3n-y-embeddings}
+
+La recuperación aumentada por generación, o RAG
+(\emph{Retrieval-Augmented Generation}), combina dos ideas: primero se
+recuperan documentos (aquí, con documentos nos referimos a registros
+comunes en bdd. En una bdd vectorizada, a cada registro se le conoce
+como documento) relacionados con una consulta y después un modelo
+generativo utiliza esa información para construir una respuesta
+\autocite{lewis_rag_2020}. Es una técnica útil cuando se quiere que un
+modelo de lenguaje responda apoyándose en información externa, en lugar
+de depender solo de lo que ya conoce.
+
+Una forma habitual de aplicar RAG es construir una base de datos
+vectorial. Para ello, los documentos no se guardan solo como texto, sino
+que se transforman en embeddings. Los embeddings son representaciones
+vectoriales de textos. De forma simplificada, convierten fragmentos de
+texto en vectores numéricos para poder buscar textos parecidos. Modelos
+como BGE-M3 se han diseñado para tareas de recuperación multilingüe y
+distintos tipos de búsqueda \autocite{bge_m3_2024}. Bases vectoriales
+como Qdrant permiten almacenar estos vectores y realizar búsquedas de
+similitud \autocite{qdrant_docs}.
+
+Este enfoque encaja muy bien en sistemas conversacionales o chatbots que
+necesitan responder preguntas amplias a partir de una colección grande
+de documentos. Sin embargo, no encaja igual de bien cuando el primer
+paso debe ser reconocer con precisión una entidad concreta. En este
+proyecto, una falta ortográfica o un error del OCR en el nombre de un
+ingrediente puede cambiar la consulta y hacer que el embedding generado
+no apunte al registro correcto. Por eso, antes de recuperar contexto
+documental o generar una respuesta, es necesario identificar y validar
+el ingrediente con métodos más controlados.
+
+\newpage
+
+\section{Aplicaciones y herramientas
+similares}\label{aplicaciones-y-herramientas-similares}
+
+Existen varias aplicaciones y herramientas orientadas a ayudar al
+usuario a interpretar productos cosméticos o ingredientes. Algunas
+trabajan mediante escaneo de código de barras, otras permiten buscar
+ingredientes o analizar listas INCI, y otras combinan cosmética con
+alimentación u otros productos de consumo.
+
+\newcommand{\applogo}[1]{%
+  \raisebox{-0.35\height}{\includegraphics[height=0.75cm]{#1}}%
+}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.33}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.67}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Herramienta} & {\color{tableHeaderText}\bfseries Descripción} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+\applogo{figures/logos/INCIbeautyLogo.png}\hspace{0.6em} INCI Beauty \autocite{inci_beauty_app}
+&
+Aplicación centrada en el análisis de composición cosmética. Permite consultar productos cosméticos y obtener información sobre ingredientes y valoraciones. \\
+\hline
+
+\applogo{figures/logos/YukaLogo.jpg}\hspace{0.6em} Yuka \autocite{yuka_app}
+&
+Aplicación orientada al escaneo de alimentos y cosméticos. Ofrece puntuaciones y fichas explicativas para ayudar al usuario a interpretar productos de consumo. \\
+\hline
+
+\rowcolor{tableRow}
+\applogo{figures/logos/INCIDecoderLogo.png}\hspace{0.6em} INCIDecoder \autocite{incidecoder}
+&
+Herramienta especializada en la explicación de ingredientes cosméticos. Está especialmente orientada a entender ingredientes concretos y listas INCI de productos de cuidado de la piel. \\
+\hline
+
+\applogo{figures/logos/CodeCheckLogo.png}\hspace{0.6em} CodeCheck \autocite{codecheck_app}
+&
+Aplicación de escaneo de productos e información de ingredientes. Combina cosmética, alimentación y otros productos, con consulta mediante código de barras. \\
+\hline
+
+\rowcolor{tableRow}
+\applogo{figures/logos/OpenBeautyFactsLogo.png}\hspace{0.6em} Open Beauty Facts \autocite{openbeautyfacts_database}
+&
+Base abierta colaborativa de productos cosméticos. Resulta útil como fuente abierta para consultas por código de barras, aunque su cobertura depende de las aportaciones disponibles. \\
+\hline
+
+\caption{Comparativa de aplicaciones y herramientas relacionadas con el análisis cosmético.}
+\label{tab:comparativa-apps}\\
+\end{longtable}
+
+Estas herramientas muestran que existe un interés real por traducir
+etiquetas técnicas a información comprensible. También muestran que el
+problema no es nuevo: muchos usuarios quieren saber qué contiene un
+producto antes de comprarlo o utilizarlo.
+
+Al mismo tiempo, estas herramientas dejan espacio para una idea que fue
+importante desde el inicio del proyecto: usar inteligencia artificial
+para que la respuesta no fuera totalmente genérica. En cosmética, como
+en muchos temas relacionados con la salud y el cuidado personal, casi
+todo depende de la persona. No es lo mismo un usuario con alergias, con
+piel sensible, con preocupación por ciertos ingredientes o simplemente
+con interés por entender mejor lo que está comprando.
+
+Esta personalización no se ha llegado a implementar en el prototipo
+final, pero el camino desarrollado apunta claramente hacia ella. Si el
+sistema ya es capaz de identificar ingredientes, recuperar sus
+registros, construir un JSON ordenado y generar una respuesta con IA, el
+siguiente paso natural sería adaptar esa respuesta al perfil de cada
+usuario. Por eso, la intención no era competir con aplicaciones
+comerciales, sino construir una base sobre la que poder avanzar hacia
+una interpretación más personalizada de los cosméticos.
+
+\section{Aplicaciones móviles híbridas y exposición del
+backend}\label{aplicaciones-muxf3viles-huxedbridas-y-exposiciuxf3n-del-backend}
+
+Las aplicaciones móviles híbridas permiten crear una interfaz con
+tecnologías web y ejecutarla como aplicación móvil mediante un
+contenedor nativo. Capacitor facilita este enfoque al permitir
+desarrollar con HTML, CSS y JavaScript, manteniendo acceso a capacidades
+móviles cuando son necesarias \autocite{capacitor_docs}.
+
+Este tipo de solución encaja bien en prototipos, porque permite avanzar
+más rápido que desarrollando aplicaciones nativas separadas para Android
+e iOS. Además, facilita reutilizar conocimientos web y centrar el
+esfuerzo en el flujo principal de la aplicación.
+
+Durante las pruebas, una aplicación móvil puede necesitar comunicarse
+con un backend que se está ejecutando en local. Esto puede generar
+problemas si el móvil no puede acceder directamente al servidor del
+ordenador. Herramientas como ngrok permiten exponer servicios locales
+mediante túneles accesibles desde internet, lo que facilita probar un
+backend local desde un dispositivo móvil real \autocite{ngrok_docs}.
+
+\section{Salidas estructuradas con modelos
+generativos}\label{salidas-estructuradas-con-modelos-generativos}
+
+Los modelos generativos pueden producir respuestas en lenguaje natural,
+pero una aplicación software necesita algo más que texto libre. Para
+poder validar, mostrar y reutilizar una respuesta, es preferible
+trabajar con una estructura clara. Por ejemplo, un JSON permite separar
+puntuaciones, advertencias, comentarios, limitaciones y campos de
+confianza.
+
+La API de Gemini permite configurar respuestas estructuradas siguiendo
+un esquema, lo que ayuda a obtener salidas más predecibles para su uso
+en aplicaciones \autocite{gemini_structured_output}. Esta característica
+es especialmente útil cuando la respuesta del modelo no se quiere
+mostrar sin control, sino procesar antes de presentarla al usuario.
+
+En un proyecto relacionado con ingredientes cosméticos, esta estructura
+ayuda a mantener cierta prudencia. El sistema puede obligar a que la
+respuesta incluya limitaciones, advertencias y niveles de confianza. Aun
+así, una salida estructurada no elimina por sí sola el riesgo de error.
+Por eso, la información que recibe el modelo debe llegar ya filtrada y
+organizada, y la valoración final debe presentarse siempre como
+orientativa.

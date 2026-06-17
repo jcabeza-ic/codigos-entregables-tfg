@@ -1,0 +1,440 @@
+{
+  "ocr": {
+    "image_path": "etiqueta2_copia.jpg",
+    "tesseract_version": "5.5.0.20241111",
+    "best_variant": "otsu",
+    "best_config": "--oem 3 --psm 6",
+    "text": "INGREDIENTS: Aqua, Glycerin, Isopropyl Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\nHyaluronate, Ethylhexylgtycerin, Caprylyl Glycol,\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol,\nPhenoxyethanol, Parfum, Cl 42090. [PR-01 8316]",
+    "score": 478.5,
+    "attempts": [
+      {
+        "variant": "gray",
+        "config": "--oem 3 --psm 6",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\nHyaluronate, Ethylhexylalycerin, Caprylyl Glycol,\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol,\nPhenoxyethanol, Parfum, Cl 42090. [PR-01 8316]",
+        "score": 474.5
+      },
+      {
+        "variant": "gray",
+        "config": "--oem 3 --psm 11",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\n\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\n\nHyaluronate, Ethylhexylalycerin, Caprylyl Glycol,\n\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\n\nPolyacrylate, Sodium Hydroxide, Tocopherol,\n\nPhenoxyethanol, Parfum, Cl 42090. [PR-01 8316]",
+        "score": 474.5
+      },
+      {
+        "variant": "blur",
+        "config": "--oem 3 --psm 6",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\nHyaluronate, Ethylhexylglycerin, Capryly! Glycol,\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol,\nPhenoxyethanol, Parfum, Cl 42090. [PR-01 8316]",
+        "score": 470.5
+      },
+      {
+        "variant": "blur",
+        "config": "--oem 3 --psm 11",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\n\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\n\nHyaluronate, Ethylhexylglycerin, Capryly! Glycol,\n\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\n\nPolyacrylate, Sodium Hydroxid\n\ne, Tocopherol,\n\nPhenoxyethanol, Parfum, Cl 42\n\n090. [PR-018316]",
+        "score": 470.5
+      },
+      {
+        "variant": "otsu",
+        "config": "--oem 3 --psm 6",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropyl Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\nHyaluronate, Ethylhexylgtycerin, Caprylyl Glycol,\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol,\nPhenoxyethanol, Parfum, Cl 42090. [PR-01 8316]",
+        "score": 478.5
+      },
+      {
+        "variant": "otsu",
+        "config": "--oem 3 --psm 11",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropyl Palmitate,\n\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\n\nHyaluronate, Ethylhexylgtycerin, Caprylyl Glycol,\n\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\n\nPolyacrylate, Sodium Hydroxid\n\ne, Tocopherol,\n\nPhenoxyethanol, Parfum, Cl 42\n\n090. [PR-018316]",
+        "score": 478.5
+      },
+      {
+        "variant": "adaptive",
+        "config": "--oem 3 --psm 6",
+        "text": "Pilati, Csi Nadal. \\Nrnelineaae: Sewn\n\n_ ievaluronate, laylaayilayeeam Carsly Clysdl,\nOREN, SolMINIEONGS, Tose,\nAOA AENG|, Patwin. O:42080. (PRHOESIG",
+        "score": 138.5
+      },
+      {
+        "variant": "adaptive",
+        "config": "--oem 3 --psm 11",
+        "text": "OE\n\nyah PENTEL,\n\nVAlUrOnaten Et Vinexy UIVGcuLmedDy!\n\n5\n\nPOACHING, Solum nvaocee,, TK\n\nEO\n\nSODHELOM\n\nSMD aE, atu. CAG.",
+        "score": 107.5
+      },
+      {
+        "variant": "contrast",
+        "config": "--oem 3 --psm 6",
+        "text": "INGREDIENTS*Aquay Glycerin, Isopropyl Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, i\n~ Hyaluronate, Ethylhexylglycerin, Capryly! Glycol,\n_ Cetearyl Olivate, Sorbitan Olivate, Caroomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol, =\"\nPhenoxyethanol, Parfum, Gl42090. [PR-01831 6]",
+        "score": 410.5
+      },
+      {
+        "variant": "contrast",
+        "config": "--oem 3 --psm 11",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\n\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\n\nHyaluronate, Ethylhexylglycerin, Capryly! Glycol,\n\nCetearyl Olivate, Sorbitan Olivate, Carbomer, SO\n\nPolyacrylate, Sodium Hydroxide, Tocophe\n\n(ee\n\nPhenoxyethanol, Parfum, Cl.42090. [PR-\n\n018316)",
+        "score": 440.5
+      },
+      {
+        "variant": "sharpened",
+        "config": "--oem 3 --psm 6",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\nHyaluronate, Ethylhexylglycerin, Caprylyl Glycol,\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\nPolyacrylate, Sodium Hydroxide, Tocopherol,\nPhenoxyethanol, Parfum, Cl 42090. [PR-018316]",
+        "score": 474.5
+      },
+      {
+        "variant": "sharpened",
+        "config": "--oem 3 --psm 11",
+        "text": "INGREDIENTS: Aqua, Glycerin, Isopropy! Palmitate,\n\nPetrolatum, Cetyl Alcohol, Dimethicone, Sodium\n\nHyaluronate, Ethylhexylglycerin, Caprylyl Glycol,\n\nCetearyl Olivate, Sorbitan Olivate, Carbomer, Sodium\n\nPolyacrylate, Sodium Hydroxide, Tocopherol,\n\nPhenoxyethanol, Partum, Cl 42090. [PR-01831 6]",
+        "score": 454.5
+      }
+    ],
+    "debug_dir": null
+  },
+  "ingredient_resolution": {
+    "parsed_ingredients": [
+      "Aqua",
+      "Glycerin",
+      "Isopropyl Palmitate",
+      "Petrolatum",
+      "Cetyl Alcohol",
+      "Dimethicone",
+      "Sodium Hyaluronate",
+      "Ethylhexylgtycerin",
+      "Caprylyl Glycol",
+      "Cetearyl Olivate",
+      "Sorbitan Olivate",
+      "Carbomer",
+      "Sodium Polyacrylate",
+      "Sodium Hydroxide",
+      "Tocopherol",
+      "Phenoxyethanol",
+      "Parfum",
+      "Cl 42090",
+      "[PR-01 8316]"
+    ],
+    "resolved_ingredients": [
+      {
+        "raw": "Aqua",
+        "cleaned": "Aqua",
+        "normalised": "AQUA",
+        "canonical_inci": "AQUA",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "AQUA"
+      },
+      {
+        "raw": "Glycerin",
+        "cleaned": "Glycerin",
+        "normalised": "GLYCERIN",
+        "canonical_inci": "GLYCERIN",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "GLYCERIN"
+      },
+      {
+        "raw": "Isopropyl Palmitate",
+        "cleaned": "Isopropyl Palmitate",
+        "normalised": "ISOPROPYL PALMITATE",
+        "canonical_inci": "ISOPROPYL PALMITATE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "ISOPROPYL PALMITATE"
+      },
+      {
+        "raw": "Petrolatum",
+        "cleaned": "Petrolatum",
+        "normalised": "PETROLATUM",
+        "canonical_inci": "PETROLATUM",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PETROLATUM"
+      },
+      {
+        "raw": "Cetyl Alcohol",
+        "cleaned": "Cetyl Alcohol",
+        "normalised": "CETYL ALCOHOL",
+        "canonical_inci": "CETYL ALCOHOL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CETYL ALCOHOL"
+      },
+      {
+        "raw": "Dimethicone",
+        "cleaned": "Dimethicone",
+        "normalised": "DIMETHICONE",
+        "canonical_inci": "DIMETHICONE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "DIMETHICONE"
+      },
+      {
+        "raw": "Sodium Hyaluronate",
+        "cleaned": "Sodium Hyaluronate",
+        "normalised": "SODIUM HYALURONATE",
+        "canonical_inci": "SODIUM HYALURONATE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "SODIUM HYALURONATE"
+      },
+      {
+        "raw": "Ethylhexylgtycerin",
+        "cleaned": "Ethylhexylgtycerin",
+        "normalised": "ETHYLHEXYLGTYCERIN",
+        "canonical_inci": "ETHYLHEXYLGLYCERIN",
+        "confidence": 94.44,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "ETHYLHEXYLGLYCERIN",
+            "normalised_name": "ETHYLHEXYLGLYCERIN",
+            "score": 94.44,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "DEODORANT",
+              "SKIN CONDITIONING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "METHYLHEPTYLGLYCERIN",
+            "normalised_name": "METHYLHEPTYLGLYCERIN",
+            "score": 84.21,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "DEODORANT",
+              "HUMECTANT",
+              "SKIN CONDITIONING - MISCELLANEOUS"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "ETHYLHEXYLGLYCERYL BEHENATE",
+            "normalised_name": "ETHYLHEXYLGLYCERYL BEHENATE",
+            "score": 79.41,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "SURFACTANT - EMULSIFYING"
+            ],
+            "annexes": []
+          }
+        ],
+        "normalised_name": "ETHYLHEXYLGLYCERIN",
+        "ambiguous": false
+      },
+      {
+        "raw": "Caprylyl Glycol",
+        "cleaned": "Caprylyl Glycol",
+        "normalised": "CAPRYLYL GLYCOL",
+        "canonical_inci": "CAPRYLYL GLYCOL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CAPRYLYL GLYCOL"
+      },
+      {
+        "raw": "Cetearyl Olivate",
+        "cleaned": "Cetearyl Olivate",
+        "normalised": "CETEARYL OLIVATE",
+        "canonical_inci": "CETEARYL OLIVATE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CETEARYL OLIVATE"
+      },
+      {
+        "raw": "Sorbitan Olivate",
+        "cleaned": "Sorbitan Olivate",
+        "normalised": "SORBITAN OLIVATE",
+        "canonical_inci": "SORBITAN OLIVATE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "SORBITAN OLIVATE"
+      },
+      {
+        "raw": "Carbomer",
+        "cleaned": "Carbomer",
+        "normalised": "CARBOMER",
+        "canonical_inci": "CARBOMER",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CARBOMER"
+      },
+      {
+        "raw": "Sodium Polyacrylate",
+        "cleaned": "Sodium Polyacrylate",
+        "normalised": "SODIUM POLYACRYLATE",
+        "canonical_inci": "SODIUM POLYACRYLATE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "SODIUM POLYACRYLATE"
+      },
+      {
+        "raw": "Sodium Hydroxide",
+        "cleaned": "Sodium Hydroxide",
+        "normalised": "SODIUM HYDROXIDE",
+        "canonical_inci": "SODIUM HYDROXIDE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "SODIUM HYDROXIDE"
+      },
+      {
+        "raw": "Tocopherol",
+        "cleaned": "Tocopherol",
+        "normalised": "TOCOPHEROL",
+        "canonical_inci": "TOCOPHEROL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "TOCOPHEROL"
+      },
+      {
+        "raw": "Phenoxyethanol",
+        "cleaned": "Phenoxyethanol",
+        "normalised": "PHENOXYETHANOL",
+        "canonical_inci": "PHENOXYETHANOL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PHENOXYETHANOL"
+      },
+      {
+        "raw": "Parfum",
+        "cleaned": "Parfum",
+        "normalised": "PARFUM",
+        "canonical_inci": "PARFUM",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PARFUM"
+      },
+      {
+        "raw": "Cl 42090",
+        "cleaned": "Cl 42090",
+        "normalised": "CL 42090",
+        "canonical_inci": "CI 42090",
+        "confidence": 87.5,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "CI 42090",
+            "normalised_name": "CI 42090",
+            "score": 87.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT",
+              "HAIR DYEING"
+            ],
+            "annexes": [
+              "III",
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "CI 42080",
+            "normalised_name": "CI 42080",
+            "score": 75.0,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT"
+            ],
+            "annexes": [
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "CI 42100",
+            "normalised_name": "CI 42100",
+            "score": 75.0,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT"
+            ],
+            "annexes": [
+              "IV"
+            ]
+          }
+        ],
+        "normalised_name": "CI 42090",
+        "ambiguous": false
+      },
+      {
+        "raw": "[PR-01 8316]",
+        "cleaned": "[PR-01 8316]",
+        "normalised": "PR 01 8316",
+        "canonical_inci": "(4-amino-N-pyrimidin-2-ylbenzenesulphonamidato-NN,O1)silver",
+        "confidence": 85.5,
+        "match_type": "fuzzy:zero_to_o",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "(4-amino-N-pyrimidin-2-ylbenzenesulphonamidato-NN,O1)silver",
+            "normalised_name": "4 AMINO N PYRIMIDIN 2 YLBENZENESULPHONAMIDATO NN O1 SILVER",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [],
+            "annexes": [
+              "II"
+            ]
+          },
+          {
+            "canonical_inci": "C10-16 PARETH-1",
+            "normalised_name": "C10 16 PARETH 1",
+            "score": 59.85,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "CLEANSING",
+              "SKIN CONDITIONING - EMOLLIENT",
+              "SURFACTANT - CLEANSING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "PPG-1/PEG-1 STEARAMINE",
+            "normalised_name": "PPG 1 PEG 1 STEARAMINE",
+            "score": 57.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "ANTIMICROBIAL"
+            ],
+            "annexes": []
+          }
+        ],
+        "normalised_name": "4 AMINO N PYRIMIDIN 2 YLBENZENESULPHONAMIDATO NN O1 SILVER",
+        "ambiguous": false
+      }
+    ],
+    "total_parsed": 19,
+    "total_resolved": 19,
+    "total_needs_review": 3
+  }
+}

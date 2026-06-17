@@ -1,0 +1,58 @@
+\chapter{Estructura del código
+final}\label{estructura-del-cuxf3digo-final}
+
+El código final se organiza en dos bloques: backend y frontend. El
+backend contiene los módulos de procesamiento y la API. El frontend
+contiene la interfaz móvil empaquetable con Capacitor.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.4800}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.5000}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Ruta} & {\color{tableHeaderText}\bfseries Descripción} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+\passthrough{\lstinline!7- Backend/backend\_api.py!} & API
+FastAPI y endpoints principales. \\
+\hline
+\passthrough{\lstinline!7- Backend/analysis\_pipeline.py!} &
+Orquestación del análisis, revisión y JSON compacto. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!7- Backend/ingredient\_engine.py!} &
+Segmentación, normalización y resolución fuzzy de ingredientes. \\
+\hline
+\passthrough{\lstinline!7- Backend/ocr\_engine.py!} & Ejecución
+OCR y generación de información de revisión. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!7- Backend/image\_preprocessor.py!} &
+Preprocesado de imagen y variantes visuales. \\
+\hline
+\passthrough{\lstinline!7- Backend/ai\_scorer.py!} & Preparación
+del prompt, llamada a Gemini y validación de salida. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!7- Backend/product\_cache\_db.py!} &
+Caché SQLite y consulta por código de barras. \\
+\hline
+\passthrough{\lstinline!7- Backend/ingredient\_catalogue.json!} &
+Base final de ingredientes indexada por clave normalizada. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!7- Backend/ai\_ingredient\_catalogue.jsonl!}
+& Registros compactos utilizados para construir el contexto de IA. \\
+\hline
+\passthrough{\lstinline!8-Frontend/www/index.html!} & Interfaz
+móvil/web de la aplicación. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!8-Frontend/capacitor.config.json!} &
+Configuración de Capacitor. \\
+\hline
+\caption{Estructura final de carpetas y ficheros del proyecto.}
+\label{tab:estructura-final-carp}\\
+\end{longtable}

@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta36.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1273.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    101,
+    319,
+    465,
+    418
+  ],
+  "full_box": [
+    231,
+    729,
+    1063,
+    955
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 25,
+  "words": 71,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.054,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "HO Aner cus cers tl TENE. UIE BALE. ALI PEG-4 HYDROGENATED CASTOR OIL CINCHONA SUCCIRUBRA BARK EXTRACT LEONTOPODIUM ALPNUM ROWER LEAF BORACT CAFFEINE BIOTIN NACINAMIDE. PANTHENOL ALCOHOL BUE C1209 CAPRYIYL GIYCOL. CITRIC ACID FRAGRANCE PARFUM GLYCERIN GREEN C1 2250 PANTOLACTONE. POLYQUATERNIUM-22. P",
+  "orientation_details": "{\"0\": {\"score\": 761.84, \"mode\": \"raw\", \"n\": 188, \"mean\": 50.971356877659574, \"anchor\": 0, \"ing\": 6, \"sep\": 9, \"txt\": \"shampr ‘Consells d'utilisation faire mousser su ee. SRY mm Co a. saa Me ‘eu, Th Gal 7s Tis aa Ros feu. pour 30 haute feneur en or OPINS, CONG POUT sa redler. aa Os conae oe Vigor al Cabello ayude hacer esPuUMA sobre el cabele Worse Mosojecy Thr sleccionodo nemo fortificantes. por su alto cont lo Quinquina, Grbol de América dei Su 'HO, flor cultivada en las cumbres fenido on qu ‘a.condiciones més i\"}, \"90\": {\"score\": 73.47, \"mode\": \"clahe\", \"n\": 26, \"mean\": 40.657797, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"ig gs Hii il Ff on HI le ll iW $3] fi if AN® re ne ita BE 28s) Wit; HY li Le HT fi Bil\"}, \"180\": {\"score\": 411.87, \"mode\": \"raw\", \"n\": 149, \"mean\": 40.255758275167786, \"anchor\": 0, \"ing\": 0, \"sep\": 4, \"txt\": \"240 28 ane [PTZ Ty. iL GR vin Pe in FA 200044 TW TLE im, oS oe: Stier noe ude neat sare Oo EH ap rt ono ‘G31 019 aL ‘AG, lst ROR to es EON OD SONNE GOW ORD COND"
+}

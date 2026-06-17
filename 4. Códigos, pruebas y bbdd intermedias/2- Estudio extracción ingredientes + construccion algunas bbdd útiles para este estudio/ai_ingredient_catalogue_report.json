@@ -1,0 +1,18 @@
+{
+  "input_sources": {
+    "cosing_xl": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\cosing_XL_LIMPIO1.jsonl",
+    "regulatory_annexes": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\anexos_unificados.jsonl",
+    "explicitly_not_used": "rag_documents_regulatory.jsonl"
+  },
+  "output_ai_catalogue": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\ai_ingredient_catalogue.jsonl",
+  "input_records": {
+    "cosing_xl": 36090,
+    "regulatory_annexes": 2262
+  },
+  "total_records": 35972,
+  "with_cosing_xl": 35875,
+  "with_regulatory": 3534,
+  "xl_only": 32438,
+  "xl_and_regulatory": 3437,
+  "regulatory_only": 97
+}

@@ -1,0 +1,5 @@
+Claves citadas en el Markdown que no aparecen en bibliografia.bib:
+hays_it_2026
+manfred_salary_tech_2026
+michaelpage_tech_salary_2025
+tecnoempleo_salary_it

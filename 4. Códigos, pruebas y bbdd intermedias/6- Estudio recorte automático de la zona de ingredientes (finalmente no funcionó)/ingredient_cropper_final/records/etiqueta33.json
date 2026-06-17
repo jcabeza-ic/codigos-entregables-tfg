@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta33.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "raw",
+  "quality": "CHECK",
+  "score": 787.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    132,
+    283,
+    365,
+    371
+  ],
+  "full_box": [
+    302,
+    647,
+    834,
+    848
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 12,
+  "words": 29,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "oh occ su pelle inritata inalare interzioraimed IMREDIENTS AQUA PALMITIC ACID TRETHL WUAMINE ISOBUTANE GLYCERIN LAURETH-Z PROPANE STEARIC ACID PARFUM CETEARL ALCOHOL BUTANE. ee ee ee Voir rare eel",
+  "orientation_details": "{\"0\": {\"score\": 558.04, \"mode\": \"raw\", \"n\": 119, \"mean\": 50.55114904201681, \"anchor\": 0, \"ing\": 7, \"sep\": 15, \"txt\": \"ea ‘or cet ‘a uz de so os. 18, waa ose Uy ‘ofamates, tad hala da baba sotto controle ge uso: Agitare bene prix posizioe verticale ar viso dopo sal ‘ina TENZIONE: Cont ore at serial Tener nar coe ale, scintil, fia ame liber oa Non fumare. Non peroar én top uso. Protegger diag an ‘prt de bambi caso re alemperaure super 0\\\" —— ca tera dspostzone icone ft. 5% dl lal del comport zat male. tare vapor ee \"}, \"90\": {\"score\": 47.37, \"mode\": \"clahe\", \"n\": 18, \"mean\": 36.978887388888886, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"“fits, Se) £38 il 53 al ta FE Ha 288 EE il Hy EB fd HH} Pr man\"}, \"180\": {\"score\": 227.53, \"mode\": \"clahe\", \"n\": 79, \"mean\": 39.594913443037974, \"anchor\": 0, \"ing\": 1, \"sep\": 1, \"txt\": \"SS a) wz) ROE RL YOUSVId Sa ws een id as ee we nays oil ay Wt ALM ‘Sa ov \\\"YOY Sue RW EU ade sou samp 80 EO $A yeu aoe eal aI op eed ane ee ‘vee es 0d Ue 1097, ofan oy 2086 "
+}

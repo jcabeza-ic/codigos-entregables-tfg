@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta3.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1764.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    161,
+    6,
+    507,
+    525
+  ],
+  "full_box": [
+    276,
+    10,
+    869,
+    900
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 12,
+  "words": 61,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.053,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "an immediate tensor effect that acts filling and reducing the wrinkles from the inside. For all types of skin. Active ingredients hyaluronic acid of various molecular weights Alcohol denat Glycerin ila recutta fk ogy Oy Aviothenolamt ath Benzyl benzoate Hydroxyeltronelil Lnalool Limonene Cl 16035 Cl",
+  "orientation_details": "{\"0\": {\"score\": 901.75, \"mode\": \"raw\", \"n\": 77, \"mean\": 77.8724077922078, \"anchor\": 1, \"ing\": 21, \"sep\": 12, \"txt\": \"face mask of hyaluronic acid with moisturizing an immediate tensor effect that acts the wrinkles from the inside. For all types of skin. Active ingredients: hyaluronic acid of various molecular chamomile extract, and glycerin. 'ngredients: Aqua, Alcohol denat, Glycerin, Chamomilla. hicone, recutita flower Sodium hyaluronate, extract, Carbomer, Propylene glycol, Triethanolami- ae ee fo, cele tase L\"}, \"90\": {\"score\": 59.7, \"mode\": \"raw\", \"n\": 24, \"mean\": 37.31387158333333, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"854 Pg @2O aS mid id sé shi: ie ty Oa 238 ag 3a 3s Qo iu $3 ogg a8 BA ele ay Ht\"}, \"180\": {\"score\": 147.43, \"mode\": \"raw\", \"n\": 45, \"mean\": 49.1439946, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"il ‘iil IW 002 INSOO HOM VOIdJLNSIO (uredg) BYSOD MMM 2081 19 \\\"$6001 19 ‘cusuoun roel ued ou ed ‘eu ‘Bywour “Teuep “enby ‘swopary PUB 20 proe annoy Way SepjuuM ey ‘up}s Jo"
+}

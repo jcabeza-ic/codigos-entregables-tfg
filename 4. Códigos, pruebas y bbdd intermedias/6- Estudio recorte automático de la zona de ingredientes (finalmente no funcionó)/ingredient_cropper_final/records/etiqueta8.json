@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta8.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "raw",
+  "quality": "OK",
+  "score": 1252.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    0,
+    232,
+    78
+  ],
+  "full_box": [
+    0,
+    0,
+    232,
+    78
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 24,
+  "words": 46,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.006,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "INGREDIENTE AQUA CHAMOWMILLA RECUTITA WATER ARGANIA SPINOSA OIL CETEARYL ALCOHOC ETHYLHEXYL PALMITATE GAYCERIN CETYL ETHYLHEXANOATE CENOTHERA BIENNIS Oil CETEARYL GLUCOSIDE ALOE BARBADENSSS LEAF JUICE SWWIONDSIA CHINENSIS O9 SODIUM STEAROTL LACTYTATE TOCOPHEROL CALENDULACOFFICOINAUS EXTRACT CHAMOMIL",
+  "orientation_details": "{\"0\": {\"score\": 194.25, \"mode\": \"raw\", \"n\": 42, \"mean\": 33.30417571428571, \"anchor\": 0, \"ing\": 5, \"sep\": 7, \"txt\": \"AQUA, OAAMOMALA RECUTTIA WATER ARGANIA ‘rece Steere ‘cin Erman ‘St; chien cucoube, aloe lar Ce ACTA hace, Con OG, AKIN. SUCAT ery rose poche noo, Bowe Ta Se, Seach ‘Reorox ‘Nowa pina doa nese Net pin ops ly BZ 50m ser 00108\"}, \"90\": {\"score\": 25.04, \"mode\": \"raw\", \"n\": 9, \"mean\": 41.74134166666667, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"fit il ee ui 2h uF Co ae ae\"}, \"180\": {\"score\": 81.66, \"mode\": \"raw\", \"n\": 37, \"mean\": 31.88935443243243, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"vor 8b oO mos ras reece mma Set rou we pu omen, ae HTN uae ae Smit. Sana oa alse ao 26 ao wa WSR see eNOS SE ih LW AO ire pies) ‘arvana vin MRO IOS\"}, \"270\": {\"score\": 24.24, \"mode\": \"raw\", \"n\": 9, \"mean\": 35.407142666666665, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"bi is Eo all 8, aa 88 al ir)\"}}"
+}

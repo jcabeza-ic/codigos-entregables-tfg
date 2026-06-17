@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta34.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 382.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    180,
+    314,
+    403,
+    401
+  ],
+  "full_box": [
+    411,
+    718,
+    921,
+    917
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 4,
+  "words": 26,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Visie HYD Rate QUAWATER SORBTT TED Sica WP CELL OD eee Co Menor BETAINE SoDiii LUOROPHOSPHATE. sopiuns LAURYL senoen eean etme Maren SODIUM SACCHARIN coe MENTHOL",
+  "orientation_details": "{\"0\": {\"score\": 432.54, \"mode\": \"clahe\", \"n\": 123, \"mean\": 42.74895360975609, \"anchor\": 0, \"ing\": 4, \"sep\": 6, \"txt\": \"Inscad pas anc Boer ‘etic ron ere rnc Rett vas oth fear, revit oe ona ro fees fe aos Maine fer det Si iso noe rt ‘cance de os nos fo No rents ioe ivr? mos despues |r Uwdare (rdcado gar lminar-manchas, Ar 30,8 etna toa Cones repens on fr eva\\\" BO ena de pe ge Ten aoe ao tesco. pods ou mel ao ger Hose Se SO eka de ets Site cadet oe es WATERS CELLULOSE Gul PHOSPHATE eS be ARP DER. SODIUM Laur Son Tra \"}, \"90\": {\"score\": 68.85, \"mode\": \"raw\", \"n\": 21, \"mean\": 49.17753328571428, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Se: 225 =: —— 3s Ul Eel So) Se ae My ‘Be oF Sz EA Li EE] es 33 ie. es\"}, \"180\": {\"score\": 314.25, \"mode\": \"clahe\", \"n\": 118, \"mean\": 36.768817830508475, \"anchor\": 0, \"ing\": 1, \"sep\": 3, \"txt\": \"Ht || hey) Mil re) 00) 005 008, 2p se £9199 WV ety oe 2a see, ty Paxog} ROTO Wi no 000 Pagid ne DUH dias St on aN ti ANS wan va ES vad AG Siva it 08k On nT Nv 34 au Wa"
+}

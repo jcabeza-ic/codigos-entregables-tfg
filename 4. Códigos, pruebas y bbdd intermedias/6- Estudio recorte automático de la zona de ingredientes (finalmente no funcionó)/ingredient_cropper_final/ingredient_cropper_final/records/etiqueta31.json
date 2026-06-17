@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta31.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1610.0,
+  "source": "ocr_anchor",
+  "small_box": [
+    55,
+    95,
+    693,
+    1100
+  ],
+  "full_box": [
+    80,
+    138,
+    1008,
+    1600
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 10,
+  "words": 205,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.011,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "principios higroscop contribuyena pegenerote fired skin Fee its sweet oroma kisss. Do not ingest peu fout en ervont les nivegux de nutiition. La créme apporte toute Sooceut et Toncivosité nécessaires élosticité de votre peau. No pos Manger pcoiporo Os principios higroscdpicos dc 1ONGOS Conttibuindo ",
+  "orientation_details": "{\"0\": {\"score\": 963.56, \"mode\": \"clahe\", \"n\": 182, \"mean\": 58.56262674725275, \"anchor\": 1, \"ing\": 6, \"sep\": 9, \"txt\": \"72 aa as principios C400 ia piel conservando los fondo ig fa suovido remosidad Necesario porc wOd de ty plot. Ni Op tod oisturizing ties of the av techn the ‘berry, Helping to keep the got ond su will provide you with the ININESS Ond gen! ne Fepenerate fired skin, Feel its sweet aroma Kiss Do not ingest Conte pes hygroscopiques de {a traise, Qui contribuent hydeater io vant les niveoux de nutritio\"}, \"90\": {\"score\": 98.78, \"mode\": \"clahe\", \"n\": 34, \"mean\": 43.580793117647055, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"seg oe Ce rat oe ef fe 83 Be 23. 52 ae 3-8 g2°g 2s iF aie 835 ca cat xe 33 332 ul 98 $5 ry Fos fies th 73° am BRS lined\"}, \"180\": {\"score\": 425.26, \"mode\": \"clahe\", \"n\": 141, \"mean\": 44.60264206382979, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"Z0L% iil. 12/203 386% WU OS9 Oy) ZO 14 12 SUID “Pry WIIOS ied oh ‘ossououy UDB 1S Seer tis ae ee fone of $6 Sf urete"
+}

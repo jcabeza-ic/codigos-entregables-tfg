@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta30.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "low_conf_keep_original",
+  "ocr_variant": "raw",
+  "quality": "REVIEW",
+  "score": -50.0,
+  "source": "fallback_center",
+  "small_box": [
+    42,
+    242,
+    783,
+    858
+  ],
+  "full_box": [
+    61,
+    352,
+    1139,
+    1248
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 0,
+  "words": 0,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "",
+  "orientation_details": "{\"0\": {\"score\": 0.0, \"mode\": \"raw\", \"n\": 0, \"mean\": 0, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"\"}, \"90\": {\"score\": 0.0, \"mode\": \"raw\", \"n\": 0, \"mean\": 0, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"\"}, \"180\": {\"score\": 0.0, \"mode\": \"raw\", \"n\": 0, \"mean\": 0, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"\"}, \"270\": {\"score\": 0.0, \"mode\": \"raw\", \"n\": 0, \"mean\": 0, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"\"}}"
+}

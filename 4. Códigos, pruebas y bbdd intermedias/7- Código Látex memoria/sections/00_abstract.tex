@@ -1,0 +1,39 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+When people read the label of a food product, they can usually recognise
+at least some of its ingredients and form a general idea of its
+composition. However, when looking at the ingredient list of a cosmetic
+product, that intuition often disappears. Apart from very common terms
+such as \emph{Aqua}, many INCI names are difficult to understand for
+users without technical knowledge: preservatives, colourants,
+fragrances, filters and chemical compounds are declared using a
+standardised but not very accessible nomenclature. In addition, useful
+information about each ingredient is not found in a single place, but
+spread across glossaries, cosmetic databases and regulatory annexes.
+
+This Bachelor's Thesis presents the development of a mobile application
+prototype designed to help users interpret cosmetic ingredients in a
+clear and cautious way. The application starts from the product barcode
+scan and includes alternative methods to complete the information when
+no ingredient list is available. To achieve this, a mobile frontend was
+developed using HTML, CSS, JavaScript and Capacitor, together with a
+Python backend based on FastAPI. The backend integrates product lookup,
+local SQLite caching, optical character recognition with Tesseract,
+image preprocessing, ingredient resolution through a custom catalogue,
+approximate matching with RapidFuzz and human review of uncertain
+ingredients.
+
+The solution can be understood as an information retrieval and answer
+generation system supported by artificial intelligence. During
+development, a RAG approach based on Qdrant and embedding models was
+explored, but a more controlled retrieval strategy based on a local
+catalogue was finally prioritised, since OCR errors could affect vector
+search results. In this way, the system first attempts to identify and
+structure the ingredients correctly, and then uses Gemini to generate an
+orientative final assessment from that information. The result is a
+functional prototype that combines databases, OCR, mobile development
+and artificial intelligence, without aiming to replace an official
+medical, dermatological or regulatory evaluation.
+
+\textbf{Keywords:} cosmetics, INCI, OCR, Tesseract, FastAPI, Capacitor,
+RapidFuzz, Gemini, databases, CosIng, Open Beauty Facts.

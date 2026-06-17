@@ -1,0 +1,103 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{Agradecimientos}{\es@scroman {i}}{chapter*.1}%
+\contentsline {chapter}{Resumen}{\es@scroman {ii}}{chapter*.2}%
+\contentsline {chapter}{Abstract}{\es@scroman {iii}}{chapter*.3}%
+\contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Contexto del proyecto}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Motivación}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Problema que se pretende resolver}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Solución propuesta}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Objetivos del proyecto}{5}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Objetivo general}{5}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Objetivos específicos}{5}{subsection.1.5.2}%
+\contentsline {section}{\numberline {1.6}Alcance}{6}{section.1.6}%
+\contentsline {section}{\numberline {1.7}Estructura de la memoria}{6}{section.1.7}%
+\contentsline {chapter}{\numberline {2}Planificación y gestión del proyecto}{7}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Metodología de trabajo}{7}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Fases del proyecto}{8}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Planificación temporal inicial}{11}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Recursos utilizados}{15}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Estimación de costes}{16}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Costes de personal}{16}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Costes de hardware}{16}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Costes de software y servicios}{17}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Costes indirectos}{18}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Resumen del presupuesto}{18}{subsection.2.5.5}%
+\contentsline {section}{\numberline {2.6}Riesgos y mitigaciones}{19}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Desviación respecto a la planificación inicial}{20}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Contexto y estado del arte}{22}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Ingredientes cosméticos e INCI}{22}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Regulación cosmética europea y bases oficiales}{23}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Glosario y normalización terminológica}{24}{section.3.3}%
+\contentsline {section}{\numberline {3.4}OCR aplicado a etiquetas cosméticas}{24}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Búsqueda aproximada de cadenas}{25}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Recuperación aumentada por generación y embeddings}{26}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Aplicaciones y herramientas similares}{27}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Aplicaciones móviles híbridas y exposición del backend}{28}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Salidas estructuradas con modelos generativos}{28}{section.3.9}%
+\contentsline {chapter}{\numberline {4}Análisis de requisitos}{29}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Actores del sistema}{29}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Requisitos funcionales}{30}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Requisitos funcionales del flujo de usuario}{30}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Requisitos funcionales de procesamiento interno}{31}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Requisitos funcionales de revisión y resultado final}{32}{subsection.4.2.3}%
+\contentsline {section}{\numberline {4.3}Requisitos no funcionales}{33}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Requisitos de información}{34}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Casos de uso}{35}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}CU-01. Consultar pantalla inicial e historial reciente}{35}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}CU-02. Analizar producto mediante código de barras}{35}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}CU-03. Completar producto mediante fotografía de la etiqueta INCI}{35}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}CU-04. Revisar ingredientes dudosos}{36}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {4.5.5}CU-05. Obtener valoración final}{36}{subsection.4.5.5}%
+\contentsline {subsection}{\numberline {4.5.6}CU-06. Consultar resultado del análisis}{36}{subsection.4.5.6}%
+\contentsline {section}{\numberline {4.6}Priorización de requisitos}{37}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Trazabilidad entre objetivos, requisitos y casos de uso}{39}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Diseño del sistema}{40}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Arquitectura general}{40}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Flujo lógico de usuario}{41}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Diseño del backend}{42}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Diseño del frontend}{43}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Diseño de la base de datos final}{44}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Diseño de la revisión humana}{45}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Diseño del JSON compacto para IA}{46}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Implementación}{47}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Estructura del código final}{47}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Implementación de las bases de datos}{50}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Tratamiento de \texttt {otherRestrictions}}{54}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Ejemplo real del registro \texttt {GLYCERIN}}{55}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Implementación del motor de ingredientes}{57}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Umbrales de RapidFuzz}{59}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Implementación del OCR y preprocesado de imagen}{60}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Implementación de la caché y el flujo por código de barras}{62}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Implementación del frontend y ngrok}{63}{section.6.9}%
+\contentsline {section}{\numberline {6.10}Implementación del scorer con Gemini}{64}{section.6.10}%
+\contentsline {section}{\numberline {6.11}Alternativas descartadas}{65}{section.6.11}%
+\contentsline {subsection}{\numberline {6.11.1}Descarte del RAG como núcleo del sistema}{65}{subsection.6.11.1}%
+\contentsline {subsection}{\numberline {6.11.2}Descarte del recorte automático como mecanismo principal}{65}{subsection.6.11.2}%
+\contentsline {subsection}{\numberline {6.11.3}Personalización no implementada}{66}{subsection.6.11.3}%
+\contentsline {chapter}{\numberline {7}Pruebas y validación}{67}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Enfoque general de las pruebas}{67}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Comprobaciones de datos y catálogo}{68}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Pruebas del motor de ingredientes}{69}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Pruebas OCR sobre etiqueta real}{69}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Pruebas del backend}{71}{section.7.5}%
+\contentsline {section}{\numberline {7.6}Pruebas del frontend}{72}{section.7.6}%
+\contentsline {section}{\numberline {7.7}Prueba de integración extremo a extremo}{73}{section.7.7}%
+\contentsline {section}{\numberline {7.8}Ejemplo de salida del scorer}{75}{section.7.8}%
+\contentsline {section}{\numberline {7.9}Limitaciones de validación}{76}{section.7.9}%
+\contentsline {chapter}{\numberline {8}Resultados finales}{77}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Producto desarrollado}{77}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Vistas finales de la aplicación}{78}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Flujo final de uso}{82}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Resultados técnicos representativos}{83}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Aportaciones principales}{85}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Discusión de resultados}{86}{section.8.6}%
+\contentsline {section}{\numberline {8.7}Limitaciones del resultado obtenido}{86}{section.8.7}%
+\contentsline {chapter}{\numberline {9}Conclusiones y trabajo futuro}{87}{chapter.9}%
+\contentsline {chapter}{\numberline {10}Glosario de términos y acrónimos}{88}{chapter.10}%
+\contentsline {chapter}{Bibliografía}{89}{chapter*.28}%
+\contentsline {chapter}{\numberline {A}Estructura del código final}{91}{chapter.A}%
+\contentsline {chapter}{\numberline {B}Estructura de ingredient\_catalogue.json}{92}{chapter.B}%
+\contentsline {chapter}{\numberline {C}Prompts utilizados}{93}{chapter.C}%
+\contentsline {section}{\numberline {C.1}System prompt}{93}{section.C.1}%
+\contentsline {section}{\numberline {C.2}User prompt}{94}{section.C.2}%

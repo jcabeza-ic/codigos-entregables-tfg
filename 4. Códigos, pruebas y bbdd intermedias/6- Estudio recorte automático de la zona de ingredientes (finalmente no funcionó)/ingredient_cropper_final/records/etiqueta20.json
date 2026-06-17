@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta20.png",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 5564.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    0,
+    700,
+    394
+  ],
+  "full_box": [
+    0,
+    0,
+    986,
+    555
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 4,
+  "inci_hits": 75,
+  "words": 115,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.011,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "INGREDIENTES INGREDIENTS Aloe Barbadensis Leaf Extract Cetearyl Alcohol Glycerin Aqua Water Simmondsia Chinensis Jojoba Seed Oil Brassica Campestris Rapeseed Seed Oil Glyceryl Stearate Argania Spinosa Argan Kernel Oil Stearic Acid Perilla Ocymoides Seed Oil Rosa Moschata Seed Oil Niacinamide Urea Bu",
+  "orientation_details": "{\"0\": {\"score\": 2457.58, \"mode\": \"clahe\", \"n\": 113, \"mean\": 90.0768532920354, \"anchor\": 4, \"ing\": 74, \"sep\": 38, \"txt\": \"INGREDIENTES/INGREDIENTS: Aloe Barbadensis Leaf Extract**, Cetearyl Alcohol*, Glycerin*, Aqua (Water)*, Simmondsia Chinensis (Jojoba) Seed Oil*, Brassica Campestris (Rapeseed) Seed Oil\\\", Glyceryl Stearate\\\", Argania Spinosa (Argan) Kernel Oil**, Stearic Acid*, Perilla Ocymoides Seed Oil*, Rosa Moschata Seed Oil*, Niacinamide, Urea, Butylene Glycol, Sorbitol*, Tabebuia Impetiginosa Bark Extract™, Da\"}, \"90\": {\"score\": 240.53, \"mode\": \"raw\", \"n\": 78, \"mean\": 46.25534567948718, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"aS rood Boz ZOO SS 3a 33 agoa- a9 Re ya of use Oc ba ps ie) 22 2b ab Eo 22 ss of 90 ae me aD at) m2 =2O vo mz oe Se as 23 fac) Pact #3 3a- ve xr ria &e a8 SoG QRS b=: ab ag om oe Po De 2a Za we. S=@ eo =z2 sa Su wt as Fae) aS Bo OF8- 78. og oz -- oD os 58 *33 rs\"}, \"180\": {\"score\": 184.9, \"mode\": \"raw\", \"n\": 58, \"mean\": 44.71481322413793, \"anchor\": 0, \"in"
+}

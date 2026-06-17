@@ -1,0 +1,50 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Objetivos específicos del proyecto.}}{5}{table.1.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Relación entre fases del proyecto y resultados obtenidos.}}{9}{table.2.1}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Planificación temporal inicial.}}{11}{table.2.2}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Estimación de horas invertidas por bloque de trabajo.}}{13}{table.2.3}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Recursos utilizados durante el desarrollo del proyecto.}}{15}{table.2.4}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Estimación de costes de personal del proyecto.}}{16}{table.2.5}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Estimación de costes de hardware imputados al proyecto.}}{17}{table.2.6}%
+\contentsline {table}{\numberline {2.7}{\ignorespaces Estimación de costes de software y servicios utilizados.}}{17}{table.2.7}%
+\contentsline {table}{\numberline {2.8}{\ignorespaces Estimación de costes indirectos del proyecto.}}{18}{table.2.8}%
+\contentsline {table}{\numberline {2.9}{\ignorespaces Resumen del presupuesto estimado del proyecto.}}{18}{table.2.9}%
+\contentsline {table}{\numberline {2.10}{\ignorespaces Riesgos identificados y medidas de mitigación aplicadas.}}{19}{table.2.10}%
+\contentsline {table}{\numberline {2.11}{\ignorespaces Desviación del desarrollo real respecto a la planificación inicial.}}{21}{table.2.11}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Ejemplos de ingredientes INCI y dificultades asociadas a su identificación.}}{23}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Ejemplos de errores de OCR y similitud aproximada esperada.}}{25}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Comparativa de aplicaciones y herramientas relacionadas con el análisis cosmético.}}{27}{table.3.3}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Requisitos funcionales asociados al flujo de usuario.}}{30}{table.4.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Requisitos funcionales asociados al procesamiento interno.}}{31}{table.4.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Requisitos funcionales asociados a la revisión y al resultado final.}}{32}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Requisitos no funcionales del sistema.}}{33}{table.4.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Requisitos de información utilizados por el sistema.}}{34}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Casos de uso principales de la aplicación.}}{36}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Priorización de requisitos del proyecto.}}{38}{table.4.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Trazabilidad entre objetivos, requisitos, casos de uso y pruebas asociadas.}}{39}{table.4.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Endpoints principales definidos en la API del backend.}}{42}{table.5.1}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Elementos de la revisión humana de ingredientes dudosos.}}{45}{table.5.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Estructura de ficheros principales del sistema.}}{50}{table.6.1}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Bases de datos y ficheros generados durante la implementación.}}{51}{table.6.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Enfoque general de validación del prototipo.}}{67}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Pruebas del motor de resolución de ingredientes.}}{69}{table.7.2}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Resultados de OCR sobre una etiqueta real.}}{70}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Pruebas realizadas sobre los endpoints del backend.}}{71}{table.7.4}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Pruebas manuales del flujo de frontend.}}{72}{table.7.5}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Prueba de integración extremo a extremo del sistema.}}{73}{table.7.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Resultado técnico de OCR y resolución de ingredientes sobre una etiqueta real.}}{84}{table.caption.27}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {10.1}{\ignorespaces Glosario de términos y acrónimos utilizados en el proyecto.}}{88}{table.10.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Estructura final de carpetas y ficheros del proyecto.}}{91}{table.A.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

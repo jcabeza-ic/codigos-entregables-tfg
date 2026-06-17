@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta13.webp",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "CHECK",
+  "score": 817.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    100,
+    625,
+    239
+  ],
+  "full_box": [
+    0,
+    214,
+    1339,
+    512
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 8,
+  "words": 29,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.019,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Faken eee eas Behenamicopropyl Dimethylamine Caty P. py B200 Starch Phosphate Persea Gratiggj Hy nia Spinosa Kernel Oil Citric Acid Parfum Pa ima Argan neaccharides Behenyl Steary Amin. athe",
+  "orientation_details": "{\"0\": {\"score\": 577.57, \"mode\": \"clahe\", \"n\": 58, \"mean\": 69.1997457586207, \"anchor\": 0, \"ing\": 16, \"sep\": 18, \"txt\": \"Nel eye ee Kuriantis xondicio nierius NO. Reparerende balsam RO. 8, rare SK. Regeneracny kondicionér, alsam ge nGRED |ENTS/SASTOJCI/CBCTAB;: ua hol, Bene namiciopropyl Dimethylamine, vl pro Starch Phosphate, Persea Gratis; Hydroxy ima Oi, ania Spinosa Kernel Oil, Citric Acid, Parfum, Pant Fructo’ ligosacc harides, Behenyl/Stearyl Ami Nop! sters, Benzoic Acid, Inulin, Pantolactone, imonene. coumari\"}, \"90\": {\"score\": 140.98, \"mode\": \"raw\", \"n\": 40, \"mean\": 52.869245275000004, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"aoe nes SS SNS rome} Om =) ae Roe O28 wD oO ro) io) oO Se fe} ome) aD 0) O< XY as D>” FO Oc¢ Us lome ae 630 lon =} sh Pay o3 o2 oc D> £23 ed\"}, \"180\": {\"score\": 151.08, \"mode\": \"raw\", \"n\": 44, \"mean\": 42.981663363636365, \"anchor\": 0, \"ing\": 1, \"sep\": 3, \"txt\": \"yousy1d Vi ly Tad+3d == oan “BUBLOLL jour ‘Ul|NU| vy o1ozued ‘S183 MPeurg, Odour ‘Rua ‘se; esoulds"
+}

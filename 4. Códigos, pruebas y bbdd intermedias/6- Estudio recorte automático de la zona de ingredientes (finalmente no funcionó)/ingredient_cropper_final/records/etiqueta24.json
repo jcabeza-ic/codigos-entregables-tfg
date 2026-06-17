@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta24.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 599.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    241,
+    364,
+    650,
+    603
+  ],
+  "full_box": [
+    351,
+    529,
+    945,
+    877
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 3,
+  "words": 31,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.012,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "ite Proseque con él lovade oa nemaaaermm sae lo 95 ao CIANERUAR SOS Parsogg Oa ANIMALES DOMESTICOs La Os STENCION Pact ees dednercs tae INGREDIENTES Www.rbdeurc o.com Secbszolrones Fores Met Cinnomal",
+  "orientation_details": "{\"0\": {\"score\": 255.97, \"mode\": \"clahe\", \"n\": 71, \"mean\": 46.89488346478873, \"anchor\": 0, \"ing\": 1, \"sep\": 6, \"txt\": \"Devuetve Ayuda Zz ‘a Sete veces une pruebe en me CUerO. ovat “iy ontes de Ia, “ps orruges de los Sour 5188 NeCeSArIO, eae Proce tact or gre asc ‘beta face CASO DE CONTACTO eng CON Los Prosequr con vada Cokes ets eevee ak En cong CASO DE wer Teco, ANIMALES DOwes Sateen ATENCION bts de gene ke de no inicos, Perfume, Lib 345 oo oh, Matoré 28. eet Bereta tal\"}, \"90\": {\"score\": 61.55, \"mode\": \"clahe\", \"n\": 22, \"mean\": 39.92214681818182, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"Ae, ried RY it i: iit HI We ge 3a He ier) fh SSS ry pf bps aed iit es AN Tl\"}, \"180\": {\"score\": 138.89, \"mode\": \"clahe\", \"n\": 55, \"mean\": 36.24240487272727, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"ett 20 ge drt Sap... 82 82H me Tey, vrai ao Wore ja OU ‘way #9 ann OR) 900) Ug Pu 1S vs bey 18 59) 30 osv) NC 300579) koto Cy hed fps FS UST See 801 9p 208N ep #2 oy (21079 “Se ue ogend oun 2° ‘020d $029\\\", "
+}

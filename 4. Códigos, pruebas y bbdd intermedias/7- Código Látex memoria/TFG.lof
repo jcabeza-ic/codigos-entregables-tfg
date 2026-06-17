@@ -1,0 +1,33 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Evolución del proyecto desde la idea inicial hasta la integración final.}}{10}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Estructura de Desglose del Trabajo del proyecto.}}{12}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Diagrama de Gantt.}}{12}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Distribución del presupuesto final estimado del proyecto.}}{18}{figure.caption.11}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagrama de casos de uso.}}{38}{figure.caption.12}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Arquitectura general del sistema.}}{40}{figure.caption.13}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Flujo lógico de usuario basado en código de barras y fallback OCR.}}{41}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Relación entre el frontend, la API y los módulos principales del backend.}}{47}{figure.caption.15}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Modelo de datos simplificado de las estructuras persistentes del sistema.}}{52}{figure.caption.16}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Ejemplo simplificado de separación de una fila regulatoria compleja en varias sustancias indexadas.}}{53}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Pantallas de configuración para desarrollo.}}{74}{figure.caption.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Pantalla inicial de la aplicación.}}{78}{figure.caption.19}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Pantalla escaneo de códigos de barras.}}{78}{figure.caption.20}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Pantalla entrada manual de códigos de barra.}}{79}{figure.caption.21}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Pantalla fallback OCR.}}{79}{figure.caption.22}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Pantalla selección de imágenes.}}{80}{figure.caption.23}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Pantallas de recorte.}}{80}{figure.caption.24}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Pantallas para revisión de ingredientes.}}{81}{figure.caption.25}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces Pantallas resultado.}}{81}{figure.caption.26}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

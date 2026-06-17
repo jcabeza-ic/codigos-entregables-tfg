@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta9.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 661.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    54,
+    36,
+    700,
+    328
+  ],
+  "full_box": [
+    62,
+    41,
+    800,
+    375
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 9,
+  "words": 60,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.035,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Augen in Beruhrung gekommen ist in Ct rat verfolgen pa dem sie won aay Ausser Reichweite von Kindern cufbewahren BA Ci ebryo Ory 15 Bionic Col hae 15-12 Eniferbungspulver Inebne On nebryo lierungscreme Inebrya Ony cod 6278 NGREDENTS Aqua Water Hydrogen Percsde Cas Neohol Myristy Alcohol Hexyldecy Lo",
+  "orientation_details": "{\"0\": {\"score\": 393.06, \"mode\": \"raw\", \"n\": 55, \"mean\": 64.1069332909091, \"anchor\": 0, \"ing\": 8, \"sep\": 10, \"txt\": \"fimierte_ oxydati phate ‘mit ou mm fs ve Agen in Beri rung jen, mit Ausser Reichweite Oxy 1:15 1:2 ic Entfarb rer Inel Ine od, (Water) en Pe Coes, Paraffinum Liquidum iol los ie Alcohol, Hexyldecy! Lourte, Her once, Etidronic Acid, Tetrasod Sulfate, Simethicone, Ceteareth20, lox USO PROFESSIONALE Gal PROFESSIONAL 2M US ——— _USAGE PROFESSIONNEL\"}, \"90\": {\"score\": 98.19, \"mode\": \"raw\", \"n\": 31, \"mean\": 46.060495548387095, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"ey GIN FH ae ARa (etn foe aes On 200 EFS mm Ss Pe 4298 a2 mn wy gs= or, Qo es az Fre Arn af ovo Se 8. S\\\\\\\\ Pe\"}, \"180\": {\"score\": 100.09, \"mode\": \"clahe\", \"n\": 39, \"mean\": 38.49765746153846, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"JOVSN- OSN ZF cor Fy pom fond fu apo ‘| Mg sale Sepa Uy 'poo ily LSE ay vay 1:9) aug 10 WEPUIY UOA sop a/c Tees ars tw ‘uaBjopan 294 ‘8! vawwoyeB aby wap ojos pus puny uy\"}, \"270\": {\"sco"
+}

@@ -1,0 +1,449 @@
+\chapter{Resultados finales}\label{resultados-finales}
+
+Después de explicar los requisitos, el diseño, la implementación y las
+pruebas, en este capítulo recogeremos qué se ha conseguido finalmente.
+Es decir, qué producto queda al terminar el trabajo y qué valor tiene
+dentro del alcance de un TFG.
+
+El resultado no es una aplicación comercial terminada, ni pretende
+serlo. Es un prototipo funcional que demuestra que el problema se puede
+abordar de forma completa: desde la lectura de un producto cosmético
+hasta una valoración final apoyada en ingredientes identificados. Y esto
+es importante, porque el proyecto no consistía solo en ``meter IA'' al
+final, sino en construir antes todo el camino necesario para que esa IA
+recibiera información con cierto control.
+
+\section{Producto desarrollado}\label{producto-desarrollado}
+
+El producto desarrollado es un prototipo de aplicación móvil/web para
+ayudar a interpretar ingredientes cosméticos. La aplicación permite
+iniciar el análisis mediante código de barras, luego, consultar
+productos en una caché local, acudir a Open Beauty Facts cuando no hay
+datos guardados y, si no se encuentran ingredientes, completar el
+producto mediante una fotografía de la etiqueta INCI.
+
+El sistema también incorpora recorte manual de la etiqueta, OCR,
+preprocesado de imagen, resolución de ingredientes mediante catálogo
+local y búsqueda aproximada, revisión humana de ingredientes dudosos y
+generación de una valoración final mediante Gemini.
+
+Para verlo de forma sencilla, el prototipo hace tres cosas principales:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Identifica el producto}, primero por código de barras.
+\item
+  \textbf{Obtiene y valida sus ingredientes}, usando bases locales, OCR
+  y revisión humana cuando hace falta.
+\item
+  \textbf{Genera una explicación final}, apoyándose en IA pero solo
+  después de haber preparado los datos.
+\end{enumerate}
+
+Esto último es una de las partes más importantes del resultado. La IA no
+trabaja directamente sobre una foto ni sobre texto OCR en bruto. Antes
+hay un proceso de limpieza, comparación, decisión y recuperación de
+registros. Así la respuesta final tiene más sentido y no depende
+únicamente de una lectura automática que puede fallar.
+
+\newpage
+\section{Vistas finales de la aplicación}\label{vistas-del-frontend}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Pantalla de inicio.} Es la entrada principal a la aplicación. Desde aquí el usuario puede empezar un nuevo análisis o volver a consultar productos recientes.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[height=0.38\textheight,keepaspectratio]{figures/1_Pantalla inicial.jpeg}
+  \caption{Pantalla inicial de la aplicación.} 
+  \label{fig:pantalla-inicial}
+  \end{figure}
+\item
+  \textbf{Pantalla de escaneo.} Esta pantalla permite leer el código de barras con la cámara. Es el primer paso del flujo normal de análisis.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/2_EscaneoCodigoBarras.jpeg}
+  \caption{Pantalla escaneo de códigos de barras.}
+  \label{fig:pantalla-escaner}
+  \end{figure}
+
+\item
+  \textbf{Pantalla de código manual.} Se usa cuando el escaneo no funciona bien o cuando el usuario prefiere escribir el código. Así la aplicación no se queda bloqueada si falla la cámara.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/3_ManualCodigoBarras.jpeg}
+  \caption{Pantalla entrada manual de códigos de barra.}
+  \label{fig:pantalla-escaner-manual}
+  \end{figure}
+\item
+  \textbf{Pantalla de fallback OCR.} Aparece cuando no se encuentran ingredientes para el producto. En ese caso, la aplicación ofrece completar la información con una foto de la etiqueta INCI.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/4_ProductoNoEncontrado.jpeg}
+  \caption{Pantalla fallback OCR.}
+  \label{fig:pantalla-fallback}
+  \end{figure}
+  \newpage
+\item
+  \textbf{Pantalla de selección de imagen.} Aquí el usuario elige si quiere hacer una foto o usar una imagen de la galería. Esta opción solo aparece cuando hace falta usar OCR.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/5_EleccionCamaraGaleria.jpeg}
+  \caption{Pantalla selección de imágenes.}
+  \label{fig:pantalla-seleccion}
+  \end{figure}
+\item
+  \textbf{Pantalla de recorte.} Permite seleccionar la parte de la etiqueta donde están los ingredientes. Con esto se evita enviar al OCR zonas que no aportan información.
+  \begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/7_FotoHechaSINRecortar.jpeg}
+  \end{minipage}
+  \hspace{-0.1\textwidth}
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/8_FotoHechaRECORTADA.jpeg}
+  \end{minipage}
+
+  \caption{Pantallas de recorte.}
+  \label{fig:pantallas-recortes}
+  \end{figure}
+  \newpage
+\item
+  \textbf{Pantalla de revisión de ingredientes.} Esta vista aparece cuando el sistema no está totalmente seguro de algún ingrediente. El usuario puede confirmar una sugerencia, descartarla o corregirla.
+  \begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/10_EjemploDuda1.jpeg}
+  \end{minipage}
+  \hspace{-0.1\textwidth}
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.35\textheight,keepaspectratio]{figures/11_EjemploDuda2.jpeg}
+  \end{minipage}
+
+  \caption{Pantallas para revisión de ingredientes.}
+  \label{fig:pantallas-revision}
+  \end{figure}
+\item
+  \textbf{Pantalla de resultado.} Es la pantalla final del análisis. Muestra la valoración del producto, las puntuaciones, los avisos y la lista de ingredientes detectados.
+  \begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.31\textwidth}
+  \centering
+  \includegraphics[height=0.34\textheight,keepaspectratio]{figures/13_PantallaResultados1.jpeg}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.31\textwidth}
+  \centering
+  \includegraphics[height=0.34\textheight,keepaspectratio]{figures/14_PantallaResultados2.jpeg}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.31\textwidth}
+  \centering
+  \includegraphics[height=0.34\textheight,keepaspectratio]{figures/16_PantallaResultados4.jpeg}
+  \end{minipage}
+
+  \caption{Pantallas resultado.}
+  \label{fig:pantallas-final}
+  \end{figure}
+\end{enumerate}
+
+Estas vistas muestran que el prototipo no solo procesa ingredientes por dentro, sino que también guía al usuario durante todo el recorrido. Cuando falta información o hay dudas, la aplicación lo muestra de forma clara y pide intervención antes de continuar.
+
+\section{Flujo final de uso}\label{flujo-final-de-uso}
+
+El flujo final de la aplicación quedó organizada con inicio en el código
+de barras. Esta decisión permite asociar el análisis a un producto
+concreto y reutilizar información en futuras consultas.
+
+El recorrido principal es el siguiente:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  El usuario abre la aplicación.
+\item
+  Desde la pantalla inicial puede iniciar un nuevo análisis o abrir un
+  análisis reciente.
+\item
+  El usuario escanea el código de barras o lo introduce manualmente.
+\item
+  El frontend envía el código al backend.
+\item
+  El backend busca primero en la caché local.
+\item
+  Si no encuentra el producto, consulta Open Beauty Facts.
+\item
+  Si obtiene ingredientes, continúa el análisis directamente.
+\item
+  Si no obtiene ingredientes, devuelve el estado
+  \passthrough{\lstinline!needs\_ocr!}.
+\item
+  La aplicación muestra el fallback OCR y solicita una imagen de la
+  etiqueta INCI.
+\item
+  El usuario toma una foto o selecciona una imagen desde la galería.
+\item
+  El usuario recorta manualmente la zona de ingredientes.
+\item
+  El backend ejecuta preprocesado, OCR y segmentación.
+\item
+  El motor de ingredientes intenta resolver cada ingrediente contra el
+  catálogo local.
+\item
+  Los ingredientes claros se aceptan automáticamente.
+\item
+  Los ingredientes dudosos pasan a revisión humana.
+\item
+  El usuario confirma una sugerencia, descarta el texto o escribe una
+  corrección.
+\item
+  Cuando la lista queda validada, el backend recupera los registros
+  completos.
+\item
+  Se construye un JSON compacto para Gemini.
+\item
+  Gemini devuelve una valoración estructurada.
+\item
+  El frontend muestra el resultado final con puntuaciones, comentarios,
+  advertencias, limitaciones y lista de ingredientes.
+\end{enumerate}
+
+El flujo puede parecer largo escrito así, pero para el usuario se
+presenta de forma bastante guiada. La idea era que la complejidad
+estuviera por dentro, no que el usuario tuviera que entender qué pasa en
+cada módulo.
+
+\newpage
+\section{Resultados técnicos representativos}\label{resultados-tecnicos-representativos}
+
+Además de las vistas finales, se resumen aquí algunos resultados técnicos obtenidos durante el desarrollo. No son una validación formal con una muestra grande, pero sí pruebas útiles para comprobar si las partes principales del prototipo funcionaban correctamente.
+
+\begin{enumerate}[leftmargin=*, itemsep=0.8em]
+
+\item \textbf{Cobertura del catálogo local.}
+
+Se comprobó la relación entre el glosario INCI y la base CosIng ampliada. El catálogo final quedó formado por 35.986 entradas, y 30.283 de los 30.394 términos del glosario aparecían asociados a registros CosIng.
+
+Este resultado confirmó que la base construida tenía una cobertura suficiente para usarla como apoyo principal del motor de ingredientes.
+
+\item \textbf{Pruebas exploratorias con RAG.}
+
+Se probó una recuperación mínima con Qdrant y embeddings BGE-M3. Para la consulta \textit{``Is spironolactone prohibited in cosmetics?''}, el sistema recuperó correctamente \textit{Spironolactone (INN)} como sustancia prohibida, y Gemini generó una respuesta coherente.
+
+Sin embargo, con códigos inexactos como \texttt{CI 10006}, la recuperación no fue igual de fiable: en una colección apareció correctamente, pero en otra no entró en el top 5. Esto mostró que el RAG podía funcionar con consultas limpias, pero no era suficientemente robusto para nombres con algo de ruido de OCR. Por eso se descartó como núcleo final del sistema.
+
+\item \textbf{Motor de ingredientes con errores OCR simulados.}
+
+Se probó el motor con una lista INCI escrita con errores típicos de OCR, como \textit{Giycerin}, \textit{Niacinamlde}, \textit{SODlUM HYALURONATE} o \textit{T0COPHEROL}. El sistema detectó 7 ingredientes, resolvió los 7 y solo envió 1 a revisión.
+
+Algunos errores se corrigieron automáticamente, como \textit{Niacinamlde} por \texttt{NIACINAMIDE} o \textit{T0COPHEROL} por \texttt{TOCOPHEROL}. En cambio, \textit{Giycerin} se envió a revisión por confianza insuficiente. Esto fue positivo, porque el sistema no solo corregía errores, sino que también evitaba aceptar resultados dudosos sin control.
+
+\item \textbf{OCR sobre una etiqueta real.}
+
+En una prueba con una etiqueta cosmética real, el sistema detectó 30 ingredientes. Todos pudieron asociarse a una entrada del catálogo, aunque 4 quedaron pendientes de revisión humana.
+\newpage
+\begin{table}[H]
+\centering
+\small
+\caption{Resultado técnico de OCR y resolución de ingredientes sobre una etiqueta real.}
+\label{tab:resultado-ocr-etiqueta-real}
+\begin{tabular}{|L{8cm}|C{3cm}|}
+\hline
+\rowcolor{tableHeader}
+\theadstyle{Métrica} & \theadstyle{Resultado} \\
+\hline
+Ingredientes detectados & 30 \\
+\hline
+Ingredientes resueltos contra catálogo & 30 \\
+\hline
+Aceptados automáticamente & 26 \\
+\hline
+Enviados a revisión & 4 \\
+\hline
+No resueltos & 0 \\
+\hline
+Ingredientes dudosos resaltados en imagen & 4 / 4 \\
+\hline
+\end{tabular}
+\end{table}
+
+Los errores aparecieron en casos como \textit{Cl 19140}, \textit{Cl 42090}, \textit{Sodium Hydroxyde} o \textit{Alpha Isomethyl lonone}. El resultado muestra que el OCR podía generar una lista útil, pero que la revisión humana seguía siendo necesaria antes de calcular la valoración final.
+
+\item \textbf{Revisión humana antes del scoring.}
+
+Cuando el backend detectaba ingredientes dudosos, devolvía el estado \texttt{needs\_review} y no llamaba todavía a Gemini. Primero exigía resolver las dudas mediante \texttt{/confirm-ingredient}.
+
+Tras confirmar los ingredientes pendientes, el análisis pasaba a estado \texttt{completed}, con 0 ingredientes pendientes de revisión. Esto permitió evitar valoraciones finales basadas en ingredientes todavía inseguros.
+
+\item \textbf{Imagen resaltada para revisión.}
+
+También se comprobó que el backend generaba una imagen resaltada con las zonas dudosas de la etiqueta. La respuesta incluía el campo \texttt{highlight\_image\_base64}, que pudo reconstruirse como imagen PNG.
+
+Este resultado fue importante porque permitió reutilizar la imagen en el frontend y enseñar al usuario de dónde venía cada duda detectada por el sistema.
+
+\item \textbf{Pruebas en móvil, código de barras y caché.}
+
+Se verificó que el teléfono podía comunicarse con el backend local mediante \texttt{/health}, obteniendo respuesta \texttt{200 OK}. Después, se ajustó la configuración de Capacitor para permitir la conexión desde la APK Android al backend local.
+
+También se probaron los endpoints de código de barras y la caché SQLite \texttt{products\_cache.sqlite}. El backend pudo consultar productos, acudir a Open Beauty Facts cuando no había datos locales y reutilizar información guardada. Además, el modo \textit{mock} permitió revisar la pantalla final muchas veces sin gastar tokens de Gemini.
+
+\end{enumerate}
+
+En conjunto, estos resultados muestran que el prototipo no se validó de forma clínica, dermatológica ni estadística, pero sí mediante pruebas técnicas representativas para comprobar su funcionamiento principal. Las pruebas justificaron decisiones clave del sistema final: no usar RAG como núcleo, revisar ingredientes dudosos antes del scoring, mantener el código de barras como entrada principal y probar la aplicación en un dispositivo móvil real.
+
+\newpage
+
+\section{Aportaciones principales}\label{aportaciones-principales}
+
+Este apartado queremos que sirva para resumir las aportaciones más
+relevantes del proyecto. No se trata solo de enumerar funciones de la
+aplicación, sino de explicar qué partes del trabajo aportan valor
+propio. La intención es dejar claro qué se ha conseguido construir y qué
+diferencia a este prototipo de una simple consulta a una base de datos o
+a un modelo generativo:
+
+La primera aportación importante es la construcción de una base local de
+ingredientes. Esta base no se limita a una fuente única, sino que
+integra glosario, registros CosIng ampliados y anexos regulatorios.
+Además, no se guarda simplemente como una suma de filas, sino organizada
+alrededor de nombres normalizados.
+
+La segunda aportación es el cambio de enfoque respecto al RAG. Durante
+el proyecto se exploró la recuperación vectorial, pero se comprobó que
+no era el mejor núcleo para este caso. Antes de recuperar contexto, el
+sistema necesitaba saber qué ingrediente estaba leyendo. Por eso se
+priorizó una capa más controlada basada en catálogo local,
+normalización, búsqueda aproximada y revisión humana.
+
+También destaca el flujo por código de barras. La aplicación no empieza
+pidiendo una foto sin más. Primero intenta identificar el producto. Solo
+cuando no se encuentran ingredientes se activa el OCR. Esto permite que
+el análisis quede más ligado a un producto real y no a una imagen
+aislada.
+
+Otra aportación clara es el tratamiento de errores OCR. El sistema no
+asume que el texto leído sea correcto. Aplica normalización, reglas
+concretas para casos frecuentes, RapidFuzz y revisión humana. Este punto
+fue clave, porque una sola letra mal leída puede cambiar un ingrediente.
+
+La integración de Gemini también es relevante, pero no como pieza
+aislada. La IA se usa al final, cuando ya hay una lista de ingredientes
+más controlada y registros recuperados. Su papel no es decidir qué
+ingredientes existen, sino convertir esa información en una valoración
+comprensible.
+
+En definitiva, las aportaciones principales pueden agruparse así:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Base local de ingredientes construida a partir de varias fuentes.
+\item
+  Extracción automatizada de una base CosIng ampliada.
+\item
+  Limpieza y normalización de datos cosméticos y regulatorios.
+\item
+  Flujo principal basado en código de barras.
+\item
+  Fallback OCR solo cuando no hay ingredientes disponibles.
+\item
+  Preprocesado de imagen y OCR sobre etiquetas reales.
+\item
+  Resolución de ingredientes con coincidencias exactas, alias y
+  RapidFuzz.
+\item
+  Revisión humana para ingredientes dudosos.
+\item
+  Generación de JSON compacto para IA.
+\item
+  Valoración final estructurada mediante Gemini.
+\item
+  Frontend móvil funcional con Capacitor.
+\item
+  Pruebas en dispositivo móvil real usando ngrok.
+\item
+  Modo mock para probar la pantalla final sin consumir tokens.
+\item
+  Base preparada para incorporar personalización en el futuro.
+\end{enumerate}
+
+\section{Discusión de resultados}\label{discusiuxf3n-de-resultados}
+
+El resultado más importante es que se ha conseguido cerrar un flujo completo. No todo
+está cerrado al nivel de una aplicación comercial, pero el recorrido principal funciona
+y permite estudiar el problema de extremo a extremo.
+
+La mayor fortaleza del prototipo está en no confiarlo todo a la IA. Si recibiera una
+lista mal leída, aparentemente, podría generar una respuesta correcta; pero basada en
+datos equivocados. Por eso, el sistema valida antes la entrada con catálogo local,
+fuzzy matching, revisión humana y solo después scoring.
+
+También se ha conseguido una interfaz móvil coherente. No es solo una página para
+subir imágenes: incluye pantalla inicial, escaneo, entrada manual, revisión y resultados.
+Además, HTML, JavaScript y Capacitor permitieron probar el frontend desde navegador
+y llevar después el flujo al móvil.
+
+Ahora bien, el prototipo también tiene limitaciones, algunas de las cuales se comentarán en el siguiente apartado.
+
+Aun así, el resultado deja una base útil. El proyecto demuestra que, antes de per-
+sonalizar respuestas o hacer análisis más avanzados, es necesario construir una capa
+sólida de identificación de ingredientes. Y esa capa, aunque mejorable, queda bastante
+encaminada
+
+
+\section{Limitaciones del resultado
+obtenido}\label{limitaciones-del-resultado-obtenido}
+
+Como hemos ido comentando, el prototipo tiene limitaciones.
+
+Las principales limitaciones son las siguientes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{No se conocen las concentraciones exactas.} La lista INCI
+  indica ingredientes, pero no porcentajes concretos. Esto limita
+  cualquier interpretación sobre riesgo, seguridad o relevancia de un
+  ingrediente.
+\item
+  \textbf{El OCR puede introducir errores.} Aunque se aplica
+  preprocesado y revisión, algunas etiquetas siguen siendo difíciles:
+  reflejos, curvatura, letra pequeña o mala iluminación pueden afectar
+  al resultado.
+\item
+  \textbf{La validación fue limitada.} Se probaron casos reales y
+  variados, pero no una muestra grande de productos con métricas
+  formales.
+\item
+  \textbf{La regulación no se interpreta de forma completa.} El sistema
+  puede mostrar información regulatoria disponible, pero no sustituye
+  una evaluación normativa profesional. Muchas restricciones dependen de
+  concentración, tipo de producto o uso previsto.
+\item
+  \textbf{La caché quedó parcialmente limitada.} Los ingredientes
+  resueltos automáticamente podían reutilizarse, pero las correcciones
+  humanas no siempre quedaban consolidadas correctamente.
+\item
+  \textbf{No se implementó personalización por perfil.} La arquitectura
+  permite avanzar hacia ello, pero el prototipo final no adapta todavía
+  la respuesta a alergias, sensibilidad, preferencias o preocupaciones
+  del usuario.
+\end{enumerate}
+
+Estas limitaciones no invalidan el resultado. Más bien delimitan hasta
+dónde llega el prototipo. El sistema demuestra una solución viable a
+nivel técnico, pero todavía necesitaría más pruebas, más control de
+datos, mejor persistencia y una validación mucho más amplia para
+acercarse a una versión real de uso público.

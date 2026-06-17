@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta26.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "raw",
+  "quality": "CHECK",
+  "score": 1088.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    57,
+    321,
+    375,
+    400
+  ],
+  "full_box": [
+    130,
+    734,
+    857,
+    914
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 24,
+  "words": 34,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Aqua Sodium Laureth Sulfate Cocamidopropyl Betaine Acryates Copolymer Sodium Chloride Parfum Citric Acid Hydrated Silica Sodium Saligfiate Sodium Benznate Sodium Hydraxide Tetrasodium EDTA Mars Sal Mentha Aquatic Leaf Extract Aloe Barbadensis Leaf Juice Powder",
+  "orientation_details": "{\"0\": {\"score\": 855.53, \"mode\": \"raw\", \"n\": 176, \"mean\": 53.056690619318175, \"anchor\": 0, \"ing\": 11, \"sep\": 19, \"txt\": \"ietot jezelt. Zeezout, alc minieu, OM Weer ee be ee sentiéle ie, tum av enh vor day Kann dig mere som Gel, fm yy eS/Vir haut, suihkukokemuksesta Ti np Ole enem hans suibkusaippua. Goditi una doccia str aordinaria sing Naturalmente te stesso. Doccia Crema, Anoka ote va ey mm \\\"ROOT uy to MepIBAAROV. EMO Agpdhoutpo.\\\" Gel de ducha, Disfruta de una ducha, vida el ambiente. Siente la naturaleza en tu pi\"}, \"90\": {\"score\": 92.75, \"mode\": \"raw\", \"n\": 31, \"mean\": 43.42963961290322, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"fe Saves lf {ii Gee af HE 55 BES ee AS 25 fi Re on, gee Ee ea => is #> om Os ——} sa ns RE a) 22 £5 at\"}, \"180\": {\"score\": 403.67, \"mode\": \"raw\", \"n\": 129, \"mean\": 41.12415596899225, \"anchor\": 0, \"ing\": 2, \"sep\": 6, \"txt\": \"av VES yaw Q\\\\# Gp Tee fa (array, 2) tr aah LOO area oc TENE aan wa 1D 12D O9RUN aH 20 Sou Reon ey BOW Fe] ea anos \\\"Bs IM POY “ur unpos"
+}

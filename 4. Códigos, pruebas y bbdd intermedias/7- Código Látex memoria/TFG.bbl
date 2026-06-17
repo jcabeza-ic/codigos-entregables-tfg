@@ -1,0 +1,960 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{sebok_incremental}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=aefbece3b693fe1daa9e80d2b7db58a3}{%
+           family={{SEBoK}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{fullhash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{fullhashraw}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{bibnamehash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{authorbibnamehash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{authornamehash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{authorfullhash}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \strng{authorfullhashraw}{aefbece3b693fe1daa9e80d2b7db58a3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado el 8 de junio de 2026}
+      \field{title}{Incremental Development Approach}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://sebokwiki.org/wiki/Incremental_Development_Approach
+      \endverb
+      \verb{url}
+      \verb https://sebokwiki.org/wiki/Incremental_Development_Approach
+      \endverb
+    \endentry
+    \entry{ibm_iterative_development}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=cbf44511d041dc6d1dd73cc0c033122c}{%
+           family={{IBM}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{fullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{bibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorbibnamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authornamehash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhash}{cbf44511d041dc6d1dd73cc0c033122c}
+      \strng{authorfullhashraw}{cbf44511d041dc6d1dd73cc0c033122c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Consultado el 8 de junio de 2026}
+      \field{title}{What Is Software Development?}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.ibm.com/think/topics/software-development
+      \endverb
+      \verb{url}
+      \verb https://www.ibm.com/think/topics/software-development
+      \endverb
+    \endentry
+    \entry{fastapi_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f275f2a55ee4abdf8875dce6987e2f5f}{%
+           family={{FastAPI}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{fullhash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{fullhashraw}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{bibnamehash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{authorbibnamehash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{authornamehash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{authorfullhash}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \strng{authorfullhashraw}{f275f2a55ee4abdf8875dce6987e2f5f}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{FastAPI Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://fastapi.tiangolo.com/
+      \endverb
+      \verb{url}
+      \verb https://fastapi.tiangolo.com/
+      \endverb
+    \endentry
+    \entry{uvicorn_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=60ff609b792add0d8d2f82f86882a129}{%
+           family={{Uvicorn}},
+           familyi={U\bibinitperiod}}}%
+      }
+      \strng{namehash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{fullhash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{fullhashraw}{60ff609b792add0d8d2f82f86882a129}
+      \strng{bibnamehash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{authorbibnamehash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{authornamehash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{authorfullhash}{60ff609b792add0d8d2f82f86882a129}
+      \strng{authorfullhashraw}{60ff609b792add0d8d2f82f86882a129}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Uvicorn Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://uvicorn.dev/
+      \endverb
+      \verb{url}
+      \verb https://uvicorn.dev/
+      \endverb
+    \endentry
+    \entry{capacitor_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=70d481439f9146177564bff364eab487}{%
+           family={{Ionic}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{70d481439f9146177564bff364eab487}
+      \strng{fullhash}{70d481439f9146177564bff364eab487}
+      \strng{fullhashraw}{70d481439f9146177564bff364eab487}
+      \strng{bibnamehash}{70d481439f9146177564bff364eab487}
+      \strng{authorbibnamehash}{70d481439f9146177564bff364eab487}
+      \strng{authornamehash}{70d481439f9146177564bff364eab487}
+      \strng{authorfullhash}{70d481439f9146177564bff364eab487}
+      \strng{authorfullhashraw}{70d481439f9146177564bff364eab487}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Capacitor Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://capacitorjs.com/docs/
+      \endverb
+      \verb{url}
+      \verb https://capacitorjs.com/docs/
+      \endverb
+    \endentry
+    \entry{tesseract_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=2a9a92675cbd37840ef3544b75e90e7c}{%
+           family={{Tesseract OCR}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{fullhash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{fullhashraw}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{bibnamehash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{authorbibnamehash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{authornamehash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{authorfullhash}{2a9a92675cbd37840ef3544b75e90e7c}
+      \strng{authorfullhashraw}{2a9a92675cbd37840ef3544b75e90e7c}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Tesseract Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://tesseract-ocr.github.io/
+      \endverb
+      \verb{url}
+      \verb https://tesseract-ocr.github.io/
+      \endverb
+    \endentry
+    \entry{pytesseract_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=ce4f5b0ea4a84c5dc7457f7736dfc61c}{%
+           family={{pytesseract}},
+           familyi={p\bibinitperiod}}}%
+      }
+      \strng{namehash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{fullhash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{fullhashraw}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{bibnamehash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{authorbibnamehash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{authornamehash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{authorfullhash}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \strng{authorfullhashraw}{ce4f5b0ea4a84c5dc7457f7736dfc61c}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Python-tesseract}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/madmaze/pytesseract
+      \endverb
+      \verb{url}
+      \verb https://github.com/madmaze/pytesseract
+      \endverb
+    \endentry
+    \entry{opencv_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=5bd4c87976f48e6a53919d53e14025e9}{%
+           family={{OpenCV}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{fullhash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{fullhashraw}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{bibnamehash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{authorbibnamehash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{authornamehash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{authorfullhash}{5bd4c87976f48e6a53919d53e14025e9}
+      \strng{authorfullhashraw}{5bd4c87976f48e6a53919d53e14025e9}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{OpenCV Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.opencv.org/
+      \endverb
+      \verb{url}
+      \verb https://docs.opencv.org/
+      \endverb
+    \endentry
+    \entry{pillow_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=d9c182949229fe61594b6d77025359c7}{%
+           family={{Pillow}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{d9c182949229fe61594b6d77025359c7}
+      \strng{fullhash}{d9c182949229fe61594b6d77025359c7}
+      \strng{fullhashraw}{d9c182949229fe61594b6d77025359c7}
+      \strng{bibnamehash}{d9c182949229fe61594b6d77025359c7}
+      \strng{authorbibnamehash}{d9c182949229fe61594b6d77025359c7}
+      \strng{authornamehash}{d9c182949229fe61594b6d77025359c7}
+      \strng{authorfullhash}{d9c182949229fe61594b6d77025359c7}
+      \strng{authorfullhashraw}{d9c182949229fe61594b6d77025359c7}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Pillow Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://pillow.readthedocs.io/
+      \endverb
+      \verb{url}
+      \verb https://pillow.readthedocs.io/
+      \endverb
+    \endentry
+    \entry{rapidfuzz_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=707f70000dcbec9e9b56eae24ab9fc71}{%
+           family={{RapidFuzz}},
+           familyi={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{fullhash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{fullhashraw}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{bibnamehash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{authorbibnamehash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{authornamehash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{authorfullhash}{707f70000dcbec9e9b56eae24ab9fc71}
+      \strng{authorfullhashraw}{707f70000dcbec9e9b56eae24ab9fc71}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{RapidFuzz Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://rapidfuzz.github.io/RapidFuzz/
+      \endverb
+      \verb{url}
+      \verb https://rapidfuzz.github.io/RapidFuzz/
+      \endverb
+    \endentry
+    \entry{openbeautyfacts_database}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=acd19b81f7b7d2351a5e6e64a8fb0540}{%
+           family={{Open Beauty Facts}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{fullhash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{fullhashraw}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{bibnamehash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{authorbibnamehash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{authornamehash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{authorfullhash}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \strng{authorfullhashraw}{acd19b81f7b7d2351a5e6e64a8fb0540}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Open Beauty Facts: Database of Cosmetic Products}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/openfoodfacts/openbeautyfacts
+      \endverb
+      \verb{url}
+      \verb https://github.com/openfoodfacts/openbeautyfacts
+      \endverb
+    \endentry
+    \entry{qdrant_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b8b503212d5eeeab9d0a38b1b0b46ec1}{%
+           family={{Qdrant}},
+           familyi={Q\bibinitperiod}}}%
+      }
+      \strng{namehash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{fullhash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{fullhashraw}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{bibnamehash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{authorbibnamehash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{authornamehash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{authorfullhash}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \strng{authorfullhashraw}{b8b503212d5eeeab9d0a38b1b0b46ec1}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Qdrant Documentation}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://qdrant.tech/documentation/
+      \endverb
+      \verb{url}
+      \verb https://qdrant.tech/documentation/
+      \endverb
+    \endentry
+    \entry{gemini_structured_output}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=92918cfdbd5f689c95b602a9f361afd1}{%
+           family={{Google AI}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{fullhash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{fullhashraw}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{bibnamehash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{authorbibnamehash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{authornamehash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{authorfullhash}{92918cfdbd5f689c95b602a9f361afd1}
+      \strng{authorfullhashraw}{92918cfdbd5f689c95b602a9f361afd1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Structured Output: Gemini API}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ai.google.dev/gemini-api/docs/structured-output
+      \endverb
+      \verb{url}
+      \verb https://ai.google.dev/gemini-api/docs/structured-output
+      \endverb
+    \endentry
+    \entry{ngrok_docs}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=31bc23fdc7bba1cd30832469b5738b39}{%
+           family={{ngrok}},
+           familyi={n\bibinitperiod}}}%
+      }
+      \strng{namehash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{fullhash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{fullhashraw}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{bibnamehash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{authorbibnamehash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{authornamehash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{authorfullhash}{31bc23fdc7bba1cd30832469b5738b39}
+      \strng{authorfullhashraw}{31bc23fdc7bba1cd30832469b5738b39}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Secure Tunnels Overview}
+      \field{urlday}{8}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://ngrok.com/docs/agent/overview
+      \endverb
+      \verb{url}
+      \verb https://ngrok.com/docs/agent/overview
+      \endverb
+    \endentry
+    \entry{tecnoempleo_salary_it}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=121f5d1fd2351a809623a634e1d76a1f}{%
+           family={{Tecnoempleo}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{fullhash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{fullhashraw}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{bibnamehash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{authorbibnamehash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{authornamehash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{authorfullhash}{121f5d1fd2351a809623a634e1d76a1f}
+      \strng{authorfullhashraw}{121f5d1fd2351a809623a634e1d76a1f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Informe con datos de ofertas activas publicadas en Tecnoempleo, incluyendo salarios de referencia del sector IT en España}
+      \field{title}{Informe de empleo del sector tecnológico}
+      \field{urlday}{11}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.tecnoempleo.com/informe-empleo-tecnico.php
+      \endverb
+      \verb{url}
+      \verb https://www.tecnoempleo.com/informe-empleo-tecnico.php
+      \endverb
+    \endentry
+    \entry{hays_it_2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=59e725b7e6e0594b7310819a63c4de89}{%
+           family={{Hays}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{fullhash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{fullhashraw}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{bibnamehash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{authorbibnamehash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{authornamehash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{authorfullhash}{59e725b7e6e0594b7310819a63c4de89}
+      \strng{authorfullhashraw}{59e725b7e6e0594b7310819a63c4de89}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Guía salarial de Hays para España, con información de mercado y salarios por sectores, incluyendo tecnología}
+      \field{title}{Hays Spain Salary Guide}
+      \field{urlday}{11}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.hays.es/web/hays-salary-guide-es/overview
+      \endverb
+      \verb{url}
+      \verb https://www.hays.es/web/hays-salary-guide-es/overview
+      \endverb
+    \endentry
+    \entry{manfred_salary_tech_2026}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=79ee87e604792c509660ad87d10ab135}{%
+           family={{Pérez, Borja}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Manfred}%
+      }
+      \strng{namehash}{79ee87e604792c509660ad87d10ab135}
+      \strng{fullhash}{79ee87e604792c509660ad87d10ab135}
+      \strng{fullhashraw}{79ee87e604792c509660ad87d10ab135}
+      \strng{bibnamehash}{79ee87e604792c509660ad87d10ab135}
+      \strng{authorbibnamehash}{79ee87e604792c509660ad87d10ab135}
+      \strng{authornamehash}{79ee87e604792c509660ad87d10ab135}
+      \strng{authorfullhash}{79ee87e604792c509660ad87d10ab135}
+      \strng{authorfullhashraw}{79ee87e604792c509660ad87d10ab135}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{12}
+      \field{month}{1}
+      \field{note}{Guía salarial del sector tecnológico en España basada en datos de la comunidad Manfred}
+      \field{title}{Guía Salarial 2026: salarios en tecnología en España}
+      \field{urlday}{11}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.getmanfred.com/blog/guia-salarial-2026-salarios-en-tecnologia-espana-manfred/
+      \endverb
+      \verb{url}
+      \verb https://www.getmanfred.com/blog/guia-salarial-2026-salarios-en-tecnologia-espana-manfred/
+      \endverb
+    \endentry
+    \entry{michaelpage_tech_salary_2025}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=6b3fd64256515da867605fc1a100c1e8}{%
+           family={{Michael Page}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {PageGroup}%
+      }
+      \strng{namehash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{fullhash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{fullhashraw}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{bibnamehash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{authorbibnamehash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{authornamehash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{authorfullhash}{6b3fd64256515da867605fc1a100c1e8}
+      \strng{authorfullhashraw}{6b3fd64256515da867605fc1a100c1e8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Estudio de remuneración para España con sección de tecnología y tablas salariales por perfiles}
+      \field{title}{Estudio de Remuneración 2025}
+      \field{urlday}{11}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.aedh.es/wp-content/uploads/2025/04/014-2025-Estudio-de-Remuneracion-2025-Michael-Page-Spain.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.aedh.es/wp-content/uploads/2025/04/014-2025-Estudio-de-Remuneracion-2025-Michael-Page-Spain.pdf
+      \endverb
+    \endentry
+    \entry{pcpc_inci}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b32f6f20ba7e20fad0204f26b92fb31f}{%
+           family={{Personal Care Products Council}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{fullhash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{fullhashraw}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{bibnamehash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{authorbibnamehash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{authornamehash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{authorfullhash}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \strng{authorfullhashraw}{b32f6f20ba7e20fad0204f26b92fb31f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{INCI - International Nomenclature Cosmetic Ingredient}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.personalcarecouncil.org/resources/inci/
+      \endverb
+      \verb{url}
+      \verb https://www.personalcarecouncil.org/resources/inci/
+      \endverb
+    \endentry
+    \entry{reglamento_cosmeticos_1223_2009}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=584768e1bea5ebe983bb8f68913f73d1}{%
+           family={{Parlamento Europeo y Consejo de la Unión Europea}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{fullhash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{fullhashraw}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{bibnamehash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{authorbibnamehash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{authornamehash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{authorfullhash}{584768e1bea5ebe983bb8f68913f73d1}
+      \strng{authorfullhashraw}{584768e1bea5ebe983bb8f68913f73d1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Regulation (EC) No 1223/2009 on cosmetic products}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://eur-lex.europa.eu/eli/reg/2009/1223/oj/eng
+      \endverb
+      \verb{url}
+      \verb https://eur-lex.europa.eu/eli/reg/2009/1223/oj/eng
+      \endverb
+    \endentry
+    \entry{ec_cosing_database}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=a1b813a6e85874b4c945aec2cdbea74c}{%
+           family={{European Commission}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{fullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{fullhashraw}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{bibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorbibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authornamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorfullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorfullhashraw}{a1b813a6e85874b4c945aec2cdbea74c}
+      \field{extraname}{1}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Cosmetic ingredient database}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en
+      \endverb
+      \verb{url}
+      \verb https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en
+      \endverb
+    \endentry
+    \entry{ec_cosing_glossary}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=a1b813a6e85874b4c945aec2cdbea74c}{%
+           family={{European Commission}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{fullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{fullhashraw}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{bibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorbibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authornamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorfullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorfullhashraw}{a1b813a6e85874b4c945aec2cdbea74c}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CosIng - Glossary of ingredients}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en
+      \endverb
+      \verb{url}
+      \verb https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database/cosing-glossary-ingredients_en
+      \endverb
+    \endentry
+    \entry{lewis_rag_2020}{article}{}{}
+      \name{author}{12}{}{%
+        {{hash=ecbe786a5668bf643d74bb24fe1c3cfe}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod}}}%
+        {{hash=79978685fd7b37606022b06c0f6419a1}{%
+           family={Perez},
+           familyi={P\bibinitperiod},
+           given={Ethan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=d205faec67355b6e0ec49f82a492324c}{%
+           family={Piktus},
+           familyi={P\bibinitperiod},
+           given={Aleksandra},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e1c32989a78998fe3c03c981d0da2dc7}{%
+           family={Petroni},
+           familyi={P\bibinitperiod},
+           given={Fabio},
+           giveni={F\bibinitperiod}}}%
+        {{hash=b24392ebfb2c0a35979fc689c389c649}{%
+           family={Karpukhin},
+           familyi={K\bibinitperiod},
+           given={Vladimir},
+           giveni={V\bibinitperiod}}}%
+        {{hash=78a420900f50a8470ad085fb05231bf6}{%
+           family={Goyal},
+           familyi={G\bibinitperiod},
+           given={Naman},
+           giveni={N\bibinitperiod}}}%
+        {{hash=4eadcf26f55e11fe4be834b52d9b7fdf}{%
+           family={Küttler},
+           familyi={K\bibinitperiod},
+           given={Heinrich},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c97f53fdeeb04c28de19e3324cb4bc0a}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Mike},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d4d56d3d370b3afd4ad2ebf985fbd3f8}{%
+           family={Yih},
+           familyi={Y\bibinitperiod},
+           given={Wen-tau},
+           giveni={W\bibinithyphendelim t\bibinitperiod}}}%
+        {{hash=b3ff4029884ead9928954ea33714192c}{%
+           family={Rocktäschel},
+           familyi={R\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=6cd024b217f3f2f8126e253b8c84d24d}{%
+           family={Riedel},
+           familyi={R\bibinitperiod},
+           given={Sebastian},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ca01c762f4a52dd8a8548508f8d727c9}{%
+           family={Kiela},
+           familyi={K\bibinitperiod},
+           given={Douwe},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{f238c3bfc4b30650dd17e65c4aadfc66}
+      \strng{fullhash}{22489b764620b23a8cc8547a492f0763}
+      \strng{fullhashraw}{22489b764620b23a8cc8547a492f0763}
+      \strng{bibnamehash}{f238c3bfc4b30650dd17e65c4aadfc66}
+      \strng{authorbibnamehash}{f238c3bfc4b30650dd17e65c4aadfc66}
+      \strng{authornamehash}{f238c3bfc4b30650dd17e65c4aadfc66}
+      \strng{authorfullhash}{22489b764620b23a8cc8547a492f0763}
+      \strng{authorfullhashraw}{22489b764620b23a8cc8547a492f0763}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}
+      \field{year}{2020}
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2005.11401
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2005.11401
+      \endverb
+    \endentry
+    \entry{bge_m3_2024}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=e24c13695b0b0d62c63b9422b5c4fa5d}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Jianlv},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d71b1119f50662a9107099735aa4912f}{%
+           family={Xiao},
+           familyi={X\bibinitperiod},
+           given={Shitao},
+           giveni={S\bibinitperiod}}}%
+        {{hash=6d65862b32d88d540bffb1875cb56520}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Peitian},
+           giveni={P\bibinitperiod}}}%
+        {{hash=384c2cf85f0e11e983ea193103b000e8}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Kun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=627b0ecff46f0730d7b063b53fecf933}{%
+           family={Lian},
+           familyi={L\bibinitperiod},
+           given={Defu},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7e48bdec050a7bea1bb0d4acff3023eb}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Zheng},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{bacb2af35bde68e3692dbc3a479bda48}
+      \strng{fullhash}{8e81fd98b1eef3ab93e6cbe7e60f152a}
+      \strng{fullhashraw}{8e81fd98b1eef3ab93e6cbe7e60f152a}
+      \strng{bibnamehash}{bacb2af35bde68e3692dbc3a479bda48}
+      \strng{authorbibnamehash}{bacb2af35bde68e3692dbc3a479bda48}
+      \strng{authornamehash}{bacb2af35bde68e3692dbc3a479bda48}
+      \strng{authorfullhash}{8e81fd98b1eef3ab93e6cbe7e60f152a}
+      \strng{authorfullhashraw}{8e81fd98b1eef3ab93e6cbe7e60f152a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Findings of the Association for Computational Linguistics: ACL 2024}
+      \field{title}{BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://aclanthology.org/2024.findings-acl.137/
+      \endverb
+      \verb{url}
+      \verb https://aclanthology.org/2024.findings-acl.137/
+      \endverb
+    \endentry
+    \entry{inci_beauty_app}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e39471ecfbf5da55a55631d8bd571c23}{%
+           family={{INCI Beauty}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{fullhash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{fullhashraw}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{bibnamehash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{authorbibnamehash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{authornamehash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{authorfullhash}{e39471ecfbf5da55a55631d8bd571c23}
+      \strng{authorfullhashraw}{e39471ecfbf5da55a55631d8bd571c23}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{INCI Beauty - Cosmetic scanner}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://play.google.com/store/apps/details?id=com.incibeauty
+      \endverb
+      \verb{url}
+      \verb https://play.google.com/store/apps/details?id=com.incibeauty
+      \endverb
+    \endentry
+    \entry{yuka_app}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=b451a0faafdce69c019e25066920beca}{%
+           family={{Yuka}},
+           familyi={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{b451a0faafdce69c019e25066920beca}
+      \strng{fullhash}{b451a0faafdce69c019e25066920beca}
+      \strng{fullhashraw}{b451a0faafdce69c019e25066920beca}
+      \strng{bibnamehash}{b451a0faafdce69c019e25066920beca}
+      \strng{authorbibnamehash}{b451a0faafdce69c019e25066920beca}
+      \strng{authornamehash}{b451a0faafdce69c019e25066920beca}
+      \strng{authorfullhash}{b451a0faafdce69c019e25066920beca}
+      \strng{authorfullhashraw}{b451a0faafdce69c019e25066920beca}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Yuka - The mobile app that scans your products}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://yuka.io/en/
+      \endverb
+      \verb{url}
+      \verb https://yuka.io/en/
+      \endverb
+    \endentry
+    \entry{incidecoder}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=e512e4ee81d2cb2aaef01f02e725342c}{%
+           family={{INCIDecoder}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{fullhash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{fullhashraw}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{bibnamehash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{authorbibnamehash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{authornamehash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{authorfullhash}{e512e4ee81d2cb2aaef01f02e725342c}
+      \strng{authorfullhashraw}{e512e4ee81d2cb2aaef01f02e725342c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Decode your skincare ingredients}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://incidecoder.com/
+      \endverb
+      \verb{url}
+      \verb https://incidecoder.com/
+      \endverb
+    \endentry
+    \entry{codecheck_app}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=5cac8a0b72f9c11979ee4fb739aeb76a}{%
+           family={{CodeCheck}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{fullhash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{fullhashraw}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{bibnamehash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{authorbibnamehash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{authornamehash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{authorfullhash}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \strng{authorfullhashraw}{5cac8a0b72f9c11979ee4fb739aeb76a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CodeCheck: Shop better, live better}
+      \field{urlday}{9}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://codecheck-app.com/
+      \endverb
+      \verb{url}
+      \verb https://codecheck-app.com/
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

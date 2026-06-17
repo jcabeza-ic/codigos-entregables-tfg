@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta4.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 5063.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    3,
+    0,
+    677,
+    343
+  ],
+  "full_box": [
+    5,
+    0,
+    1238,
+    627
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 3,
+  "inci_hits": 71,
+  "words": 132,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "QO peer es ee ee INGREDIENTS Aqua Glycery Stearate Ceteary Alcohol Distearoylethy Hydroxyethyimonium Methosuifate Glycerin Sodium Benzoate Parfum Hydroxypropyt Guar Salicylic Acid Camelina Sativa Seed-Oi Olea Europaea Fruit Oil Aloe Barbadensis Leat Juice Pentaclethra Macroloba Seed Oil Citric Acid ",
+  "orientation_details": "{\"0\": {\"score\": 2253.47, \"mode\": \"clahe\", \"n\": 128, \"mean\": 82.0863246875, \"anchor\": 3, \"ing\": 68, \"sep\": 42, \"txt\": \"i> iti i) em INGREDIENTS: Aqua, Glyeery! Stearate, Cetearyi Alcohol, Distearoylethy! Hydroxyethylmonium Methosuifate, Glycerin, Sodium Benzoate, Parfum, Guar, Salicylic Acid, Camelina Sativa Olea Europaea Fruit Oil, Aloe Barbadensis Leat Juice, Pentaclethra Macroloba Seed Oil, Citric Acid, Tocopherol. INGREDIENTS: Water, Glyceryl Stearate, Ceteary! Alcohol, Distearoylethy! Hydroxyethyimonium Metho\"}, \"90\": {\"score\": 43.16, \"mode\": \"raw\", \"n\": 18, \"mean\": 33.469201388888884, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"Mn, 32 228 ecs sa z: Fe if Es gee S23 ge 288 s2 ee Boer seas as\"}, \"180\": {\"score\": 207.87, \"mode\": \"clahe\", \"n\": 67, \"mean\": 42.28480129850746, \"anchor\": 0, \"ing\": 1, \"sep\": 1, \"txt\": \"aug Jo S2quanbasuoo Sey asn am yonpoud’Alang SNOINSNOD-093 \\\"10484090 ap 9p aysoy eory ep OBNr ‘{eaedasne BajQ) BAYO ap BUIJOWED) BP BYady ep \\\"BULBOHID ‘cojyseayed ap \\\"eNBY D"
+}

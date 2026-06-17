@@ -1,0 +1,31 @@
+\chapter{Conclusiones y trabajo
+futuro}\label{conclusiones-y-trabajo-futuro}
+En este último capítulo se recogen las conclusiones más importantes del trabajo y las mejoras que quedan abiertas, sin repetir lo explicado antes.
+
+\vspace{0.5em}
+
+El objetivo principal se ha cumplido: se ha desarrollado un prototipo funcional de aplicación móvil para interpretar ingredientes cosméticos mediante código de barras, OCR, bases de datos e inteligencia artificial. El sistema permite analizar por código de barras, usar una caché local, consultar Open Beauty Facts, completar productos con foto de la etiqueta INCI, resolver nombres con un catálogo local, revisar dudas y generar una valoración final estructurada.
+
+\vspace{0.5em}
+
+La conclusión más importante es que una aplicación así no puede apoyarse solo en un modelo generativo. Antes de pedir una explicación a la IA, el sistema debe saber qué ingredientes ha detectado, de dónde viene la información y qué confianza tiene. Por eso, el prototipo da peso a la base local, al motor de ingredientes, al fuzzy matching y a la revisión humana. La IA queda al final, como capa de síntesis.
+
+\vspace{0.5em}
+
+También se ha comprobado que el OCR es útil, pero insuficiente. Las etiquetas reales pueden tener letra pequeña, reflejos, fondos difíciles, curvatura o errores de lectura. Por ello, el texto OCR no pasa directamente a la valoración final: antes se limpia, se segmenta, se compara con el catálogo y, si hay dudas, se pide intervención del usuario.
+
+\vspace{0.5em}
+
+Otro resultado importante es la base local de ingredientes, construida a partir del glosario, los registros CosIng ampliados y los anexos regulatorios. Aunque no es tan visible como la pantalla de resultado, sostiene el sistema: sin datos preparados, el análisis pierde fiabilidad. Aun así, el prototipo no es una aplicación comercial ni una herramienta validada para uso sanitario, dermatológico o regulatorio. Su valoración es orientativa, aunque demuestra que el flujo es viable.
+
+\vspace{0.5em}
+
+Como trabajo futuro, una primera línea sería mejorar la personalización. Aunque no se implementaron perfiles de usuario, la base actual permitiría adaptar las explicaciones a preocupaciones concretas. También habría que mejorar la persistencia de las correcciones humanas, para que un producto ya revisado no tenga que corregirse de nuevo.
+
+\vspace{0.5em}
+
+Otra mejora sería ampliar la validación con más productos, listas revisadas y métricas como aciertos del OCR, ingredientes resueltos, revisiones necesarias y tiempo total de análisis. También quedarían mejoras técnicas: modelos OCR más avanzados, actualización automática de bases, backend en un servidor estable, protección de claves, separación de entornos y medidas reales de seguridad y privacidad.
+
+\vspace{0.5em}
+
+En definitiva, interpretar ingredientes cosméticos no consiste solo en leer una etiqueta y preguntarle a una IA. Hace falta preparar datos, reconocer errores, resolver nombres, aceptar incertidumbre y presentar los resultados con prudencia. El prototipo no resuelve todos los problemas, pero deja una base funcional sobre la que seguir avanzando.

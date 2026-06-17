@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta23.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "REVIEW",
+  "score": 356.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    160,
+    272,
+    394,
+    374
+  ],
+  "full_box": [
+    366,
+    622,
+    901,
+    855
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 1,
+  "words": 24,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.038,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "al ell Composicién TSS Sey N.N-dietil-m-toluamida DEET 45 Etanol 49.9 Sorav listo para Su uso. Modo de empleo PRN Leanse lac inetrurrinnac aduintac antec",
+  "orientation_details": "{\"0\": {\"score\": 127.66, \"mode\": \"clahe\", \"n\": 24, \"mean\": 50.40939504166667, \"anchor\": 0, \"ing\": 2, \"sep\": 5, \"txt\": \"N.N-dietil-m-toluamida (DEET;, 45%; Etanol 49 9%, Sorav listo para su uso. Leanse instrucciones utilizar el producto. jus artes Advertencias uso, Mantener 05 itgsy ae\"}, \"90\": {\"score\": 11.42, \"mode\": \"raw\", \"n\": 4, \"mean\": 42.81922075, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ge =3 ra al\"}, \"180\": {\"score\": 44.85, \"mode\": \"raw\", \"n\": 15, \"mean\": 44.84533713333334, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"oO! Ja ap sae snipe si 3) POH eed OS 130) epiwe me jade e310)\"}, \"270\": {\"score\": 17.74, \"mode\": \"raw\", \"n\": 6, \"mean\": 44.33955383333333, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"le 33 ee 25 eg a.\"}}"
+}

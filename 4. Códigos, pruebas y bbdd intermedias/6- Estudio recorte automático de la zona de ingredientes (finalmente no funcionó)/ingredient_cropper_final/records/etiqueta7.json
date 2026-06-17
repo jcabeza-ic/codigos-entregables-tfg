@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta7.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 1545.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    122,
+    700,
+    268
+  ],
+  "full_box": [
+    0,
+    181,
+    1037,
+    397
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 40,
+  "words": 69,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.027,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "FELEUG Oi TNOREVIEN TO. See astaie ETLIARIC CIILCONIC ACID ALCOHC SILICA HYDROXYETHYLPIPERAZINE ETHANE SULFONIC ACID ALCOHOL DENAT. DIPROPYLENE GLYCOL SYNTHETIC WAX Cl eS BISMUTH OXYCHLORIDE Cl 77891 TITANIUM DIOXIDE SECALE CEREALE EXTRACT SEED EXTRACT SODIUM ACRYLATES COPOLYMER SODIUM HYALURONATE P",
+  "orientation_details": "{\"0\": {\"score\": 360.28, \"mode\": \"raw\", \"n\": 49, \"mean\": 56.41328606122449, \"anchor\": 0, \"ing\": 11, \"sep\": 0, \"txt\": \"Ss sa \\\\TER GLYCERIN DIMI SILICA saree amet Hane ALG ‘OHOL DENAT. ORIDE COPOLYMER 300i HYALURONATE PHENOXYETHANOL DIMETHICONE/FEG ate ADENOSINE PEG-| M0 aad NYLON- ae SYNTHETIC AS ‘ALCOHOL YCERIDE CAPRYLYL GLYCOL DIPOTASSI GC ERE ALPINIA EXTRACT Eon jews CONSUIER re DEPARTMENT UK 0800 0304 03: 818 672 491 50mi\"}, \"90\": {\"score\": 165.96, \"mode\": \"raw\", \"n\": 65, \"mean\": 36.9131538923077, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"25 mS) beat ES 35a pe 5, zee aed it ge 52 89 PES: mime BS Ge 22 Est Banco: SEZ falta} =Z2> 388 za SE mapas 202 Fa 838 Az: 325 BS 3s Bsns sing Ae Den raz z= ns Sam Oz 22 38 oe 72 S853 iar 29.3 Fis fate] 5: oA es Se; stats Zz>= ASS=: bats} En} 37 ©! me’ ar\"}, \"180\": {\"score\": 141.25, \"mode\": \"raw\", \"n\": 56, \"mean\": 37.03084560714286, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"Pe ue ZOL 0980 VSH ZZ9 818 ION 20 VOLO OO8O AN SUN Cary WE ye 18-11) “al anv V"
+}

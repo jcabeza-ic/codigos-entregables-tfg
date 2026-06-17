@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta28.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 1130.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    80,
+    284,
+    398,
+    378
+  ],
+  "full_box": [
+    183,
+    649,
+    910,
+    864
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 24,
+  "words": 40,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.006,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "DERG QUMIVITT UIMIGKR FUVAAUIE ViGtertae Dumethiconol Citric Acid Cocamide MEA Glycol Distearate Sodium Chloride Dimethicone Guar Hydroxypropyltrimonium Chioride Partum Sodium Benzoate Menthol TEA-Dodecylbenzenesullonate Sodium Salicylate Tetrasodivm EDTA Trideceth-10 Caffeine Hydroxide Hexy Cinnama",
+  "orientation_details": "{\"0\": {\"score\": 520.41, \"mode\": \"clahe\", \"n\": 79, \"mean\": 55.14175244303798, \"anchor\": 0, \"ing\": 11, \"sep\": 18, \"txt\": \"6120 14 y/ PROBADO CLINIC» PARA Be RESTALRAR LA’ DEL CONSERVA EL PEL TEMPO: ——SUERO. te ABELLUDO CON CAFEINA’ COMPLEJO DE CERAMIDAS (Piroctona olamina +.ceramica) Agu, Sod Sodum it Sodium Cirae, Procone Olaming, ie Acid, Cocamige MEA, Gil Sou en Sadun Heit, Hel Dimethicone, Guar Hydroxypropitrimonium Cherie, LS EDT, Trieceth0, Cafe, tenon Cinnama, ydroxetronelial, Geraniol, (iron, Acetic Sabo ta b\"}, \"90\": {\"score\": 19.79, \"mode\": \"clahe\", \"n\": 8, \"mean\": 37.1030405, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"al if at 68 tt til Hl SS\"}, \"180\": {\"score\": 150.94, \"mode\": \"clahe\", \"n\": 61, \"mean\": 36.378416163934425, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"99 iil il sasha ene uo oD aD PFS POSEN HRY) CE 060 |) Yan ‘pp 2g, Se mah “Woy 220713001!) OED ura une ed sat eau 2. UNL AS cf Spon emote ey. ONIN 25 e030 OAD YH \\\"DY ‘wan eH!) ‘Beams wre en (epiuieveo (9) 30. Of NOD O8F"
+}

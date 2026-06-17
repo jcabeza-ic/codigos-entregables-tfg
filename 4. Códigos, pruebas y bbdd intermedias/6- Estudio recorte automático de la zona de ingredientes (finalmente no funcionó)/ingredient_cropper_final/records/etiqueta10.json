@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta10.webp",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 934.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    151,
+    97,
+    474,
+    259
+  ],
+  "full_box": [
+    259,
+    166,
+    813,
+    444
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 5,
+  "words": 80,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.013,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "AINING Oa HaIniné HDEFE alte TORU Gl ACCENSIONE. Ton Tae Re uizare su fiamme libere altre fonti di rape hea po uso. Proteggere dalla luce del sole. Non esporre temperairesqee 20 C. Mantenere fuori dalla porteta dei bambini Evitare inane be Non vaporizzare sugli occhi. Evitare erogazione prolungata. ",
+  "orientation_details": "{\"0\": {\"score\": 515.08, \"mode\": \"clahe\", \"n\": 93, \"mean\": 58.07676206451613, \"anchor\": 0, \"ing\": 8, \"sep\": 9, \"txt\": \"‘act ‘acqua sapillare\\\". 0% Resit es li puliti umidi, ipplicare la pest fe dalle radici alle pur ugare con un diffusore. 0: sal tremamente pin rscaldato. Mantenere al, da lamme libere alt font di ve, Non ies su famime vere lire font di acne oteggere dalla luce del soe, Non or fur dala potta ba rae izaresugl occ. Evtar erogazi pros Nanni plata pelt lv \\\"erogatore con acqual EDEN Aqua (Water), Polyqua\"}, \"90\": {\"score\": 11.9, \"mode\": \"clahe\", \"n\": 5, \"mean\": 35.7123314, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"a5 ps Es Lid af]\"}, \"180\": {\"score\": 191.13, \"mode\": \"clahe\", \"n\": 68, \"mean\": 42.16172773529412, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"——— —— |W00¢ te ed os POY 90g gyn W210 20009 “vida al at fos endy fenboe woo eI. ont Fa 14000 ins sez eq is Byep won Sead v8 op gon Ben 900904 e008 Ip U0} ane 02109) aU en R08 1D 3} BNE ED ‘a Ty as arc ey uN axeb bre ind ayje oip"
+}

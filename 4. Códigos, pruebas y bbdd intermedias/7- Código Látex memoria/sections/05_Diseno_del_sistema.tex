@@ -1,0 +1,565 @@
+\chapter{Diseño del sistema}\label{diseuxf1o-del-sistema}
+
+Después de definir los requisitos, el siguiente paso que queremos dar es
+explicar cómo se organiza el sistema para poder cumplir esos requisitos.
+En este capítulo no queremos entrar aún en el código línea por línea,
+sino en el diseño general: qué partes existen, qué responsabilidad tiene
+cada una y cómo se comunican entre sí.
+
+La idea principal del diseño es bastante sencilla: la aplicación móvil
+debe guiar al usuario, pero no debe cargar con la lógica pesada del
+análisis. Esa parte queda para el backend. Diciéndolo con otras
+palabras, el frontend se ocupa de la experiencia de uso y el backend se
+encarga de consultar datos, ejecutar OCR, resolver ingredientes y
+preparar la información para la IA.
+
+En este capítulo también describiremos el flujo de pantallas, la
+estructura de la base de ingredientes, el sistema de revisión humana y
+el JSON compacto que se envía al modelo generativo. Con todo esto
+preparemos el terreno para el capítulo siguiente, donde ya explicaremos
+cómo se implementó cada parte.
+
+\section{Arquitectura general}\label{arquitectura-general}
+
+La arquitectura del prototipo, como ya hemos comentado anteriormente, se
+organiza en dos bloques principales: un frontend móvil y un backend. El
+frontend es la parte que ve el usuario. Desde ahí se escanea el código
+de barras, se recorta la etiqueta, se revisan dudas y se muestra el
+resultado final.
+
+El backend, en cambio, concentra la lógica del sistema. Esto permite que
+la interfaz sea más ligera y que no tenga que conocer detalles internos
+sobre OCR, catálogos de ingredientes, búsqueda aproximada, caché o
+scoring. La aplicación pide una acción y el backend responde con el
+estado correspondiente del análisis.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{
+  capa/.style={
+    draw,
+    rounded corners=4pt,
+    fill=blue!6,
+    align=center,
+    minimum height=11mm,
+    text width=50mm,
+    font=\small
+  },
+  modulo/.style={
+    draw,
+    rounded corners=3pt,
+    fill=gray!8,
+    align=center,
+    minimum height=9mm,
+    text width=42mm,
+    font=\scriptsize
+  },
+  flecha/.style={-Latex, thick, draw=gray!75},
+  linea/.style={thick, draw=gray!75}
+}
+
+% Nodos principales
+\node[capa] (usuario) at (0,0) {Usuario};
+
+\node[capa] (front) at (0,-1.75)
+{Frontend móvil / Capacitor\\{\scriptsize código de barras, fotografía fallback, recorte y revisión}};
+
+\node[capa] (api) at (0,-3.50) {API FastAPI};
+
+% Módulos: 2 filas x 3 columnas
+\node[modulo] (cache) at (-5.4,-5.35)
+{Caché SQLite de productos};
+
+\node[modulo] (obf) at (0,-5.35)
+{Consulta Open Beauty Facts};
+
+\node[modulo] (ocr) at (5.4,-5.35)
+{OCR y preprocesado de imagen};
+
+\node[modulo] (fuzzy) at (-5.4,-7.05)
+{Motor de ingredientes con RapidFuzz};
+
+\node[modulo] (catalogo) at (0,-7.05)
+{Catálogo unificado de ingredientes};
+
+\node[modulo] (scorer) at (5.4,-7.05)
+{Scorer IA con Gemini};
+
+% Coordenadas auxiliares
+\coordinate (busTopLeft)  at (-5.4,-4.55);
+\coordinate (busTopRight) at (5.4,-4.55);
+\coordinate (busTopMid)   at (0,-4.55);
+
+\coordinate (busLowLeft)  at (-5.4,-6.20);
+\coordinate (busLowRight) at (5.4,-6.20);
+\coordinate (busLowMid)   at (0,-6.20);
+
+\coordinate (leftDropTop)  at (-2.65,-4.55);
+\coordinate (leftDropBot)  at (-2.65,-6.20);
+\coordinate (rightDropTop) at (2.65,-4.55);
+\coordinate (rightDropBot) at (2.65,-6.20);
+
+% Flujo superior
+\draw[flecha] (usuario) -- (front);
+\draw[flecha] (front) -- (api);
+
+% Distribución desde la API
+\draw[linea] (api.south) -- (busTopMid);
+\draw[linea] (busTopLeft) -- (busTopRight);
+
+% Flechas a la primera fila
+\draw[flecha] (busTopLeft) -- (cache.north);
+\draw[flecha] (busTopMid) -- (obf.north);
+\draw[flecha] (busTopRight) -- (ocr.north);
+
+% Bajadas por los huecos entre cajas
+\draw[linea] (leftDropTop) -- (leftDropBot);
+\draw[linea] (rightDropTop) -- (rightDropBot);
+\draw[linea] (busLowLeft) -- (busLowRight);
+
+% Flechas a la segunda fila
+\draw[flecha] (busLowLeft) -- (fuzzy.north);
+\draw[flecha] (busLowMid) -- (catalogo.north);
+\draw[flecha] (busLowRight) -- (scorer.north);
+
+\end{tikzpicture}%
+}
+\caption{Arquitectura general del sistema.}
+\label{fig:arquitectura-general}
+\end{figure}
+
+Esta separación fue importante durante el desarrollo. Si toda la lógica
+se hubiera colocado en el frontend, la aplicación habría sido más
+difícil de mantener y de probar. Además, al dejar el análisis en el
+backend, resulta más sencillo modificar el motor de ingredientes,
+cambiar umbrales fuzzy o ajustar el prompt de IA sin rehacer toda la
+interfaz móvil.
+
+\section{Flujo lógico de usuario}\label{flujo-luxf3gico-de-usuario}
+
+El flujo de usuario se diseñó para empezar por código de barras. Esta
+decisión no es solo una elección de interfaz. Tiene sentido porque
+permite asociar el análisis a un producto concreto. Si más adelante el
+usuario completa ingredientes mediante OCR (mediante fotografía), esos
+ingredientes pueden guardarse asociados a ese código y reutilizarse en
+futuras consultas.
+
+La fotografía, por tanto, no aparece como camino inicial independiente.
+Se usa cuando hace falta: si el sistema no encuentra ingredientes ni en
+la caché local ni en Open Beauty Facts. Esto hace que el flujo sea más
+ordenado y evita que el usuario tenga que decidir desde el principio
+entre varias rutas que, en realidad, no tienen el mismo papel.
+
+% Requiere en el preámbulo:
+% \usepackage{tikz}
+% \usetikzlibrary{arrows.meta}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\tikzset{
+  paso/.style={
+    draw,
+    rounded corners=3pt,
+    fill=blue!5,
+    align=center,
+    minimum height=8mm,
+    text width=40mm,
+    font=\scriptsize
+  },
+  decision/.style={
+    diamond,
+    draw,
+    fill=orange!12,
+    aspect=2.2,
+    align=center,
+    inner sep=1pt,
+    text width=29mm,
+    font=\scriptsize
+  },
+  fin/.style={
+    draw,
+    rounded corners=3pt,
+    fill=green!10,
+    align=center,
+    minimum height=8mm,
+    text width=34mm,
+    font=\scriptsize
+  },
+  flecha/.style={-Latex, thick, draw=gray!75}
+}
+
+% Columna izquierda
+\node[paso] (inicio)  at (0,0)     {Escaneo o entrada manual\\de código de barras};
+\node[paso] (cache)   at (0,-1.35) {Búsqueda en caché SQLite};
+\node[paso] (obf)     at (0,-3.75) {Consulta Open Beauty Facts};
+\node[paso] (ocr)     at (0,-6.15) {Completar ingredientes mediante OCR\\{\scriptsize fotografía o galería, recorte,\\resolución fuzzy y revisión}};
+\node[paso] (guardar) at (0,-7.75) {Guardado asociado al código};
+
+% Columna central
+\node[decision] (d1) at (5.4,-1.35) {¿Producto con\\ingredientes?};
+\node[decision] (d2) at (5.4,-3.75) {¿Ingredientes\\disponibles?};
+
+% Columna derecha
+\node[fin] (final) at (10.2,-2.55) {Valoración final};
+
+% Flujo principal vertical
+\draw[flecha] (inicio) -- (cache);
+\draw[flecha] (cache.east) -- (d1.west);
+
+% d1 -> Sí
+\draw[flecha]
+  (d1.east) -- ++(1.1,0)
+  -| node[pos=0.22, above, font=\scriptsize] {Sí}
+  (final.north);
+
+% d1 -> No
+\draw[flecha]
+  (d1.south) -- ++(0,-0.25)
+  -| node[pos=0.25, above, font=\scriptsize] {No}
+  (obf.north);
+
+% obf -> d2
+\draw[flecha] (obf.east) -- (d2.west);
+
+% d2 -> Sí
+\draw[flecha]
+  (d2.east) -- ++(1.1,0)
+  -| node[pos=0.22, below, font=\scriptsize] {Sí}
+  (final.south);
+
+% d2 -> No
+\draw[flecha]
+  (d2.south) -- ++(0,-0.25)
+  -| node[pos=0.25, above, font=\scriptsize] {No}
+  (ocr.north);
+
+% OCR -> guardar
+\draw[flecha] (ocr) -- (guardar);
+
+% guardar -> final
+\draw[flecha]
+  (guardar.east) -- ++(1.2,0)
+  -| (final.south);
+
+\end{tikzpicture}%
+}
+\caption{Flujo lógico de usuario basado en código de barras y fallback OCR.}
+\label{fig:flujo-usuario}
+\end{figure}
+
+Este flujo intenta mantener una lógica clara: primero se busca lo más
+fiable y reutilizable, que es el código de barras; después se consulta
+una fuente externa; y solo si no hay ingredientes, se recurre a la
+imagen. No es que la foto sea secundaria porque sea menos importante,
+sino porque necesita más pasos y puede introducir más errores.
+
+\section{Diseño del backend}\label{diseuxf1o-del-backend}
+
+El backend se plantea como el coordinador del análisis. No se limita a
+recibir una imagen o un código y devolver una respuesta. Tiene que
+decidir qué camino seguir en cada momento: si consultar caché, si acudir
+a Open Beauty Facts, si pedir OCR, si dejar ingredientes pendientes de
+revisión o si ya puede generar la valoración final.
+
+Para ello se expone una API REST mediante FastAPI. Los endpoints
+principales son los siguientes:
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1200}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.3100}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.5600}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Método} & {\color{tableHeaderText}\bfseries Endpoint} & {\color{tableHeaderText}\bfseries Función} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+GET & \passthrough{\lstinline!/!} & Comprobación básica de la API. \\
+\hline
+GET & \passthrough{\lstinline!/health!} & Estado del backend y presencia
+de ficheros clave. \\
+\hline
+\rowcolor{tableRow}
+GET & \passthrough{\lstinline!/barcode/\{barcode\}!} & Consulta de
+producto en caché local y, si hace falta, en Open Beauty Facts. \\
+\hline
+POST & \passthrough{\lstinline!/analyze-barcode!} & Análisis completo
+partiendo de código de barras. \\
+\hline
+\rowcolor{tableRow}
+POST & \passthrough{\lstinline!/analyze!} & Análisis con imagen o texto
+técnico, usado en el flujo OCR y en pruebas. \\
+\hline
+POST & \passthrough{\lstinline!/analyze-base64!} & Variante JSON para
+enviar imágenes en base64 o realizar pruebas. \\
+\hline
+\rowcolor{tableRow}
+POST & \passthrough{\lstinline!/confirm-ingredient!} & Confirmación
+incremental de un ingrediente dudoso. \\
+\hline
+POST & \passthrough{\lstinline!/confirm-ingredients!} & Confirmación por
+lote, usada principalmente para pruebas. \\
+\hline
+\rowcolor{tableRow}
+GET & \passthrough{\lstinline!/pending/\{analysis\_id\}!} & Consulta de
+un análisis pendiente de revisión. \\
+\hline
+DELETE & \passthrough{\lstinline!/pending/\{analysis\_id\}!} &
+Eliminación de un análisis pendiente. \\
+\hline
+\rowcolor{tableRow}
+POST & \passthrough{\lstinline!/score!} & Generación de scoring a partir
+de un JSON compacto ya preparado. \\
+\hline
+\caption{Endpoints principales definidos en la API del backend.}
+\label{tab:endpoints-principales}\\
+\end{longtable}
+
+Algunos endpoints admiten texto por compatibilidad técnica o para
+facilitar pruebas. Aun así, esto no significa que el usuario pueda
+iniciar el análisis escribiendo libremente ingredientes desde la
+pantalla principal. El flujo real de la aplicación empieza por código de
+barras y solo llega al OCR cuando no se dispone de ingredientes para ese
+producto.
+
+El backend queda dividido en módulos para que cada parte tenga una
+responsabilidad clara. Hay módulos para la API, el OCR, el preprocesado
+de imagen, el motor de ingredientes, la caché local, el catálogo y el
+scoring. Esta división no elimina toda la complejidad, pero ayuda
+bastante a no mezclar cosas que pertenecen a niveles distintos.
+
+\newpage
+
+\section{Diseño del frontend}\label{diseuxf1o-del-frontend}
+
+El frontend se diseñó como una experiencia móvil guiada. En las primeras
+versiones existían más opciones visibles desde el inicio, pero eso hacía
+que el flujo fuera menos claro. Finalmente se priorizó una acción
+principal: escanear el código de barras.
+
+Desde ahí, la aplicación acompaña al usuario según lo que ocurra. Si el
+código se lee bien, se consulta el producto. Si la cámara falla, se
+puede introducir el código manualmente. Si el producto no tiene
+ingredientes, aparece el fallback OCR. Y si el OCR genera dudas, se
+entra en la revisión ingrediente a ingrediente.
+
+Las pantallas principales del frontend son las siguientes:
+\vspace{1em}
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Pantalla de inicio.} Es la primera pantalla que ve el usuario.
+  Presenta el análisis mediante código de barras como acción principal y
+  muestra los últimos análisis realizados, para poder volver a consultar
+  productos ya analizados.
+\item
+  \textbf{Pantalla de escáner.} Permite capturar el código de barras
+  usando la cámara del dispositivo. El escaneo se integra dentro de la
+  propia aplicación, evitando depender de una pantalla externa. Desde
+  esta misma pantalla también se ofrece la opción de introducir el
+  código manualmente.
+\item
+  \textbf{Pantalla de código manual.} Se utiliza cuando el usuario
+  prefiere escribir el código de barras o cuando la cámara falla, no
+  está disponible o no se han concedido permisos. De esta forma, el
+  flujo no se bloquea si el escaneo automático no funciona.
+\item
+  \textbf{Pantalla de fallback OCR.} Aparece cuando el producto no tiene
+  ingredientes disponibles ni en la caché local ni en Open Beauty Facts.
+  En lugar de dejar el análisis sin salida, la aplicación informa al
+  usuario y le ofrece completar el producto mediante una imagen de la
+  etiqueta INCI.
+\item
+  \textbf{Pantalla de selección de imagen.} Permite elegir entre hacer
+  una fotografía con la cámara o seleccionar una imagen desde la
+  galería. Esta pantalla solo aparece dentro del flujo OCR, es decir,
+  cuando realmente hace falta completar los ingredientes del producto.
+\item
+  \textbf{Pantalla de recorte.} Permite seleccionar manualmente la zona
+  de la imagen donde aparece la lista de ingredientes. Este paso es
+  importante porque evita enviar al OCR partes innecesarias de la
+  etiqueta y ayuda a mejorar la calidad de la lectura.
+\item
+  \textbf{Pantalla de revisión de ingredientes.} Se muestra cuando el
+  sistema detecta ingredientes dudosos. En ella el usuario puede aceptar
+  una sugerencia, marcar que el texto no es un ingrediente o escribir
+  manualmente el nombre correcto si ninguna opción coincide.
+\item
+  \textbf{Pantalla de resultado.} Presenta la valoración final del
+  producto. Incluye el nivel de riesgo global, puntuaciones visuales,
+  comentarios, advertencias, limitaciones y la lista de ingredientes
+  analizados. Desde esta pantalla el usuario puede volver al inicio para
+  realizar otro análisis o consultar el historial.
+\end{enumerate}
+
+Un punto importante del diseño es que la interfaz no intenta esconder
+todos los problemas. Si hay una duda, la muestra. Si no hay
+ingredientes, lo dice. Si el usuario tiene que revisar algo, se le pide
+que lo revise. Esto hace que la aplicación sea algo menos
+``automática'', pero más honesta con la calidad real de los datos.
+
+\section{Diseño de la base de datos
+final}\label{diseuxf1o-de-la-base-de-datos-final}
+
+La base de datos final se diseña como un catálogo local de ingredientes
+indexado por una clave normalizada. Cada entrada representa un
+ingrediente y agrupa información procedente de distintas fuentes:
+glosario, base ampliada CosIng y anexos regulatorios.
+
+La clave de este diseño es que el sistema no quiere recuperar documentos
+``parecidos'' sin más. Primero necesita saber qué ingrediente tiene
+delante. Una vez resuelto el nombre, ya puede recuperar su registro
+completo y construir el contexto que se enviará a la IA.
+
+Para que se entienda mejor esta organización, el siguiente bloque
+muestra una versión simplificada de la estructura de una entrada del
+catálogo. No representa un ingrediente concreto, sino el esquema general
+que sigue cada registro una vez integradas las tres distintas fuentes de
+datos. La clave principal es el nombre normalizado del ingrediente, y
+dentro se agrupan los campos que permiten identificarlo, saber de qué
+fuentes procede y recuperar información útil para el análisis posterior.
+
+\begin{lstlisting}[caption={Estructura conceptual del catálogo unificado}, label={lst:auto-8094041}]
+{
+  "NOMBRE NORMALIZADO": {
+    "canonical_inci": "Nombre INCI canónico",
+    "normalised_name": "NOMBRE NORMALIZADO",
+    "glossary_names": [],
+    "in_glossary": true,
+    "cosing_records": [],
+    "regulatory_records": [],
+    "has_cosing": true,
+    "has_regulatory": false,
+    "functions": [],
+    "annexes": [],
+    "cas_numbers": [],
+    "ec_numbers": [],
+    "classifications": []
+  }
+}
+\end{lstlisting}
+
+Esta estructura permite que el sistema trabaje siempre a partir de un
+nombre estable. Por ejemplo, si el OCR lee un ingrediente con una
+pequeña variación, el motor intenta llevarlo primero a su forma
+normalizada. Una vez hecho esto, ya no se trabaja con el texto leído
+directamente, sino con el registro del catálogo correspondiente. Esto
+reduce errores y evita que la IA reciba información poco controlada.
+
+El glosario aporta nombres de referencia. La base ampliada CosIng añade
+información cosmética y funciones. Los anexos regulatorios aportan
+contexto cuando existe alguna restricción, autorización o prohibición
+concreta. La combinación de estas fuentes permite trabajar con una base
+más completa que si se usara una única fuente aislada.
+
+Este diseño también limita el papel de la IA. El modelo generativo no
+recibe toda la base, ni documentos sueltos recuperados de forma
+aproximada. Recibe solo los registros asociados a los ingredientes que
+el sistema ha identificado y validado.
+
+\section{Diseño de la revisión
+humana}\label{diseuxf1o-de-la-revisiuxf3n-humana}
+
+La revisión humana aparece cuando el sistema no puede resolver un
+ingrediente con suficiente seguridad. Esto ocurre sobre todo en el flujo
+OCR, ya que una etiqueta puede tener texto pequeño, reflejos, guiones,
+números, nombres largos o códigos de colorantes. Un error mínimo, como
+confundir \passthrough{\lstinline!CI!} con \passthrough{\lstinline!Cl!},
+puede hacer que el sistema dude entre varios ingredientes.
+
+El objetivo de esta pantalla no es que el usuario revise toda la lista
+completa de golpe. Eso sería pesado y poco claro. En su lugar, el
+sistema muestra una duda cada vez. Para cada ingrediente dudoso se
+presentan las principales coincidencias encontradas por el motor,
+normalmente varias opciones candidatas, y una alternativa para
+introducir el nombre manualmente si ninguna de ellas es correcta.
+
+Además, la revisión se apoya en la propia imagen recortada por el
+usuario. Cuando el OCR detecta varios ingredientes dudosos, el frontend
+puede resaltar esos fragmentos sobre la imagen usando colores distintos.
+Cada duda se asocia a un color, y la pantalla de revisión utiliza ese
+mismo color para que el usuario relacione fácilmente la opción que está
+corrigiendo con la zona concreta de la etiqueta. Por ejemplo, si el
+primer ingrediente dudoso aparece marcado en amarillo en la imagen, la
+pantalla de revisión de esa duda usa también ese color como referencia
+visual.
+
+Este diseño ayuda bastante, porque el usuario no solo ve un texto
+aislado que ha salido del OCR. También puede mirar dónde estaba ese
+texto en la etiqueta original y decidir con más contexto. Esto es
+importante porque muchas veces la diferencia entre dos opciones no está
+en que sean ingredientes totalmente distintos, sino en una letra mal
+leída, un guion perdido o una palabra cortada.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.3000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.6800}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Elemento de revisión} & {\color{tableHeaderText}\bfseries Función} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Imagen recortada con resaltado & Muestra la zona de la etiqueta de la
+que procede el ingrediente dudoso. \\
+\hline
+Color asociado a la duda & Relaciona visualmente el ingrediente dudoso
+con su posición en la imagen. \\
+\hline
+\rowcolor{tableRow}
+Opciones sugeridas & Muestran las coincidencias más probables
+encontradas por el motor. \\
+\hline
+Opción ``no es un ingrediente'' & Permite descartar textos que el OCR
+haya detectado por error. \\
+\hline
+\rowcolor{tableRow}
+Entrada manual & Permite escribir el ingrediente correcto cuando ninguna
+sugerencia coincide. \\
+\hline
+\caption{Elementos de la revisión humana de ingredientes dudosos.}
+\label{tab:elementos-revision}\\
+\end{longtable}
+
+Cuando el usuario selecciona una sugerencia, el sistema acepta ese
+ingrediente como resuelto. Si el usuario escribe manualmente un nombre,
+ese texto no se guarda directamente. Primero vuelve a pasar por el motor
+de ingredientes, para intentar asociarlo a un registro real del
+catálogo. De esta forma se evita guardar textos libres o errores de
+escritura como si fueran ingredientes válidos.
+
+Por tanto, la revisión humana funciona como una capa de control entre el
+OCR y la valoración final. El sistema automatiza todo lo que puede, pero
+cuando no está seguro, pide ayuda al usuario y deja constancia de esa
+decisión antes de continuar.
+
+\section{Diseño del JSON compacto para
+IA}\label{diseuxf1o-del-json-compacto-para-ia}
+
+La valoración final se genera con un modelo generativo, pero el modelo
+no recibe la información en bruto. Antes se construye un JSON compacto
+con los ingredientes validados y los registros recuperados para cada uno
+de ellos.
+
+Esta decisión tiene bastante peso en el diseño. Si se enviara demasiada
+información, el modelo podría mezclar datos irrelevantes. Si se enviara
+solo el texto OCR, podría generar una respuesta sobre ingredientes mal
+leídos. Por eso se escoge una opción intermedia: poca información, pero
+bien seleccionada.
+
+El JSON incluye, entre otros datos, el nombre leído, el nombre canónico,
+el nivel de confianza, el estado de revisión, funciones cosméticas,
+anexos, registros cosméticos y registros regulatorios disponibles.
+También puede incluir metadatos del análisis, como el origen de los
+ingredientes o el código de barras asociado.
+
+Con este diseño, la IA queda al final del proceso, no al principio.
+Primero se identifica, se corrige y se valida. Después, cuando la
+información ya está más controlada, se utiliza el modelo generativo para
+redactar una valoración comprensible para el usuario.

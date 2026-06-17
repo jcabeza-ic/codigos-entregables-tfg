@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta5.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1847.0,
+  "source": "ocr_anchor",
+  "small_box": [
+    109,
+    117,
+    519,
+    460
+  ],
+  "full_box": [
+    109,
+    117,
+    519,
+    460
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 2,
+  "inci_hits": 19,
+  "words": 127,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.005,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "down to pores to help remove dirt oil and makeup. Rinses clean with no pore clogging residue. Suitable for acne prone skin Hypoallergenic INGREDIENT SOURCE Water Purified Water Cocamidopropy Betaine Coconut Derived Decyl Giucoside Cor Coconut Palm Kemel Glycerin Vegetable Cocamidopropy Hydroxysultai",
+  "orientation_details": "{\"0\": {\"score\": 1276.64, \"mode\": \"raw\", \"n\": 152, \"mean\": 72.00404474342105, \"anchor\": 2, \"ing\": 17, \"sep\": 5, \"txt\": \"—————- es —— ae Neutrogena@ Naturals Purifying Facial Cleans ee washes away impurities and detoxifies pore: ser gently Glear skin. This face wash contains natural sal for fresh, acid from Willowbark bionutrients that penetrates dea; ‘down to pores to help remove dirt, oil, and makeup. Rinses clean with no pore clogging residue. Suitable for acne prone skin. Hypoallergenic oe INGREDIENT ‘SOURCE See\"}, \"90\": {\"score\": 65.43, \"mode\": \"raw\", \"n\": 26, \"mean\": 37.74737838461538, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"|| atid Hii ay He RE tit fill if wy be ae 22 23 if Hl ae e202 ie sees Hl g5 #8 Eid 1) Lid\"}, \"180\": {\"score\": 264.9, \"mode\": \"raw\", \"n\": 85, \"mean\": 46.21730205882353, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"sno cee ‘SWAT Ue ode ne Au pus ea 7800 0} dn sig) “eu uo OU SEN Mpa Sy ‘eeu pue sae onpad puedo eso ‘ve eames [406 24 0} Sia LURIpOS eg Jen) 2G MOHAN SUM"
+}

@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta27.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1084.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    139,
+    352,
+    254
+  ],
+  "full_box": [
+    0,
+    318,
+    805,
+    581
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 6,
+  "words": 12,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Testado Germatolégicamente Ingredients Aqua Sodium Laureth Sulfate Sodium Chloride. Cocamidoprony Roteine no.",
+  "orientation_details": "{\"0\": {\"score\": 707.17, \"mode\": \"raw\", \"n\": 98, \"mean\": 56.353199173469385, \"anchor\": 1, \"ing\": 11, \"sep\": 11, \"txt\": \"ts Gel de bafto pertur ime Frutal Testado dermatok Ingredients: So Lae fale, Sodium de, amidopropy! Betain Pa um indica Juice e, Carica Fruit Extr t, Passitiora Fruit Jui Glucose, opylene Glycol, ty li thong tie hylchloroisothiazolino Methylisothiazoinone, Magnesium Nitrate, Magnesium Chloride, Sodium Benzoate Potassium Sorte, Cire hors Precauciones de uso: Evitar el Contacto directo con los os la\"}, \"90\": {\"score\": 28.58, \"mode\": \"raw\", \"n\": 10, \"mean\": 42.8626715, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"aay Fas yz —_ 5S fF == if —— ies\"}, \"180\": {\"score\": 203.18, \"mode\": \"raw\", \"n\": 73, \"mean\": 36.61210980821918, \"anchor\": 0, \"ing\": 1, \"sep\": 3, \"txt\": \"et il Coe [tes ome, ia Wee} VI 15 RO Car, eed BOLI N08 08 OR Sans Sou ZI ON gs $0) 9p enbe awawaiwepunge PH N09 30 OSY9 Na \\\"seca 52) solo So u0a emp an 4203 2080 9p Souojonesaag ‘aes uunissey0q aye0zuag wniseuBey uu"
+}

@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta37.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 1527.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    62,
+    459,
+    708,
+    578
+  ],
+  "full_box": [
+    90,
+    668,
+    1030,
+    841
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 24,
+  "words": 55,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "WABS SAL EAD SEA SALT ISOPROPYL MYRISTATE BRASSICA CAMPESTRIS RAPESE SE SEVANTHUS ANNUUS SUNFLOWER SEED OIL SESAMUM INDICUM SESAME SEED SOM Rca eK SPROSA KERNEL OIL FRAGRANCE PARFUM PRUNUS AMYGDALUS DULCI SWEET ALONG NTS VINFERA GRAPE SEED OIL ROSA CANINA FRUIT OIL TOCOPHERYL ACETATE Wt Br sryc con ",
+  "orientation_details": "{\"0\": {\"score\": 293.8, \"mode\": \"raw\", \"n\": 36, \"mean\": 53.66498744444445, \"anchor\": 0, \"ing\": 9, \"sep\": 7, \"txt\": \"‘WARS SAL (DEAD SEA SALT), ISOPROPYL MYRISTATE, BRASSICA com CANAL, rac eae cena eee JOST SALTLATE,COUMAR, MONEE AML. (GRAPE) SEED OIL, ROSA CANINA FRUIT OIL, TOCOPHERYLACTATE WE a) net wr 13.6002 Mate Israel 500 103 INN\"}, \"90\": {\"score\": 49.13, \"mode\": \"clahe\", \"n\": 17, \"mean\": 43.34938823529412, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"a. Bd HJ iz oo HS 3/8 gjec (83 —_ Hu 83 —_ —= Hi Bree Wie.\"}, \"180\": {\"score\": 78.49, \"mode\": \"raw\", \"n\": 30, \"mean\": 39.243086033333334, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"8) io EOL 005 0060\\\\43) 209°C Ws tems cose ‘ua MLB WBHAOOL \\\"NO LUNAS VRID YSOY “UO C335 Gave) Son “ROTA NRIYINNOD SUV 1288 AR a’ IVS ¥35 Ts Sm\"}, \"270\": {\"score\": 52.71, \"mode\": \"clahe\", \"n\": 17, \"mean\": 46.50973688235294, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"_—— ul ——sJ —s HH aE gs oo} 8s Be] aac eo =F 33) Ssi il i?\"}}"
+}

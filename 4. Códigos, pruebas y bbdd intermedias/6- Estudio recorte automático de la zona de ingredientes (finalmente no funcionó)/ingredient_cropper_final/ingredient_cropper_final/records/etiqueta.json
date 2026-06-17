@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1796.0,
+  "source": "ocr_anchor",
+  "small_box": [
+    72,
+    30,
+    418,
+    320
+  ],
+  "full_box": [
+    72,
+    30,
+    418,
+    320
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 17,
+  "words": 61,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.043,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "pee contacto del cabello sobre la ropa puede producir fs Ingredientes ua Cyclopentasiloxane Snatioens Palyacryigmide. Hydro moni Chloride C13-1 sopra teeth Sodium eave. Citric PEG-33 PEG-8 Dimethicone 14 Glycerin Tetrasodium EDTA BHT Propylene Glycol ogg Urea eaepronyay Sateen Polysorbate 20 Bam Xan",
+  "orientation_details": "{\"0\": {\"score\": 447.62, \"mode\": \"raw\", \"n\": 51, \"mean\": 74.88769623529411, \"anchor\": 0, \"ing\": 10, \"sep\": 11, \"txt\": \"con jos. cn caso de contacto, lavarlos con agu el contacto del cabello sobre la ropa: puede producir Cyclopentasiloxane, Dimet! ne, ium Chloride, PEG-8 Dimethicone, Diazolidiny! Urea, usa Butyicarboma jorbate 20, Xanthan Gum, Ci 191 Cl 42030, Pari, Citronetiol, testado ‘animales. Ver fecha de caducidad en el envase. aAnA..16) d\\\\ _—\"}, \"90\": {\"score\": 11.99, \"mode\": \"raw\", \"n\": 6, \"mean\": 29.96874366666667, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Hu me “Whe HH HE Hn\"}, \"180\": {\"score\": 113.49, \"mode\": \"raw\", \"n\": 37, \"mean\": 46.00810191891892, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Ww augos ON yo ue pepronpe> op eypes 296 seman 11 1D ‘wn veyuex “Oz jod tal ‘10: 8934 Sad ‘= ee Sino Ado apand [9p Je u3 ‘solo sol onde UO) ‘aes ap osed 12 JEYAZ\"}, \"270\": {\"score\": 10.83, \"mode\": \"raw\", \"n\": 6, \"mean\": 27.080341333333333, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"HB ai ly)"
+}

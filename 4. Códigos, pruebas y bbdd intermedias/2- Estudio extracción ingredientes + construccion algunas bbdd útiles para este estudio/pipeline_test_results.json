@@ -1,0 +1,58 @@
+{
+  "catalogue_path": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\ingredient_catalogue.json",
+  "include_context": false,
+  "summary": {
+    "total_cases": 1,
+    "cases_with_unresolved": 0,
+    "cases_with_review": 0,
+    "expected_checks_total": 0,
+    "expected_checks_ok": 0,
+    "expected_checks_failed": 0
+  },
+  "cases": [
+    {
+      "name": "Texto personalizado",
+      "text": "Ingredients: Aqua, Glycerin, Linalool. Dermatológicamente testado. No testado sobre animales.",
+      "parsed_ingredients": [
+        "Aqua",
+        "Glycerin",
+        "Linalool"
+      ],
+      "resolved_ingredients": [
+        {
+          "raw": "Aqua",
+          "canonical_inci": "AQUA",
+          "confidence": 100.0,
+          "match_type": "exact",
+          "needs_review": false,
+          "suggestions": []
+        },
+        {
+          "raw": "Glycerin",
+          "canonical_inci": "GLYCERIN",
+          "confidence": 100.0,
+          "match_type": "exact",
+          "needs_review": false,
+          "suggestions": []
+        },
+        {
+          "raw": "Linalool",
+          "canonical_inci": "LINALOOL",
+          "confidence": 100.0,
+          "match_type": "exact",
+          "needs_review": false,
+          "suggestions": []
+        }
+      ],
+      "summary": {
+        "total_parsed": 3,
+        "total_resolved": 3,
+        "total_needs_review": 0,
+        "total_unresolved": 0
+      },
+      "expected_check": null,
+      "unresolved": [],
+      "needs_review": []
+    }
+  ]
+}

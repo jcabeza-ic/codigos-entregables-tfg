@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta30.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "REVIEW",
+  "score": 1001.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_dense_paragraph",
+  "small_box": [
+    228,
+    422,
+    708,
+    587
+  ],
+  "full_box": [
+    332,
+    614,
+    1030,
+    854
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 1,
+  "words": 39,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.017,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "ett ME Thy oh Gore va enavageper tng Soucy ages Tou Seuato. pe rmatalSglcamente testado. Respets pH Alama Sulfatos Respeta Lat Ag oP Beta Grn Sdn C4 On Sere acer ns teste Poloxamer 12 Sodhum Gluconat Glycerin casi ee",
+  "orientation_details": "{\"0\": {\"score\": 1156.57, \"mode\": \"clahe\", \"n\": 176, \"mean\": 65.41819589772727, \"anchor\": 1, \"ing\": 13, \"sep\": 17, \"txt\": \"—— Sanex Culdado Exper: para una rate ha Sviluppato con dermat Sener Culdedo ras by pelle morbida ter, ‘drate Stato especialmente nex limpeza suave hidr. exe! oxediaorel Ka peu, bor ame va Kal GNGAG to Mo 04M ue VO (Pes wey NEGAW I, 50) OY Con Tecnologia ve dha Wales de tu piel para ayudar restaurar su hy Que trabaja activamente cor aiutarla ripristin, interagisce attivament te con natal pale per \"}, \"90\": {\"score\": 60.41, \"mode\": \"clahe\", \"n\": 26, \"mean\": 34.85177253846154, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Sr it an fald in: “2D Ra HE a5 LA ri Be}: ‘i Oz flute IN ii es gil 8) Mil MM (12 atid Gi oe\"}, \"180\": {\"score\": 365.5, \"mode\": \"clahe\", \"n\": 127, \"mean\": 39.98080131496063, \"anchor\": 0, \"ing\": 0, \"sep\": 9, \"txt\": \"will 009 eu iy cette Ate 1-008 =|TJa our Hy Mev => \\\\VOUSVd VIIODOVY Sdd Oddi 7340} SIUeDEUNS paseg-ajeyns Aue ou aN pay iim pasinos 481 wea, t"
+}

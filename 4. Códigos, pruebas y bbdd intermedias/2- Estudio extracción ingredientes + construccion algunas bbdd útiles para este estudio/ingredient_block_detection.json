@@ -1,0 +1,22 @@
+{
+  "detected": false,
+  "image_path": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\etiqueta6.jpg",
+  "image_size": [
+    500,
+    500
+  ],
+  "scaled_size": [
+    1500,
+    1500
+  ],
+  "scale": 3.0,
+  "ocr_config": "--oem 3 --psm 6",
+  "chosen_header": null,
+  "header_candidates": [],
+  "line_decisions": [],
+  "crop_box_scaled": null,
+  "crop_box_original": null,
+  "end_reason": "no se encontró ninguna cabecera de ingredientes",
+  "debug_image": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\ingredient_block_debug.jpg",
+  "crop_output": "C:\\Users\\Pepe\\Desktop\\codigos TFG\\4- recuperacion nombres buenos\\ingredient_block_crop.jpg"
+}

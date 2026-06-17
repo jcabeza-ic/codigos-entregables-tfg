@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta2.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 912.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    113,
+    340,
+    483,
+    434
+  ],
+  "full_box": [
+    258,
+    777,
+    1104,
+    992
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 18,
+  "words": 28,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.05,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "INGREDIENTS Aqua Isopropy Palmitate Petrolatum reac Dmeticane Sos Hyaluronate Ethylhexyiglycerin Capryly Cetearyl Olivate Sorbitan Olivate Carbomer Sodum nel Polyacrylate Sodium Hydroxide Tocopherol Phenoxyethanol Parfum Ci 42090. PR-018316 eeenys",
+  "orientation_details": "{\"0\": {\"score\": 244.99, \"mode\": \"clahe\", \"n\": 34, \"mean\": 46.75847929411765, \"anchor\": 1, \"ing\": 0, \"sep\": 3, \"txt\": \"ar riser la pen Li ie INGREDIENTS: Petolatum, Cet Isoprooy Pali ee Orval, Sorttan Ove Se Phenoxetana, 42090. ‘© Johnson &. nson SBF 2018 de Fi nce ——— =v 400mIe —-~ S— ye 2o\"}, \"90\": {\"score\": 21.45, \"mode\": \"raw\", \"n\": 6, \"mean\": 53.624177333333336, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"gy zeit @g eee 57466 138\"}, \"180\": {\"score\": 65.69, \"mode\": \"clahe\", \"n\": 28, \"mean\": 35.190213785714285, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"pb QS a= —— —— SS OlWOOr eee DOTZE 8102 10-4 0602\\\" \\\"48S LG —— ian \\\"reg ‘eNO ——= ung Weg ‘wre OSS) jue Oe @D ar aoe\"}, \"270\": {\"score\": 21.5, \"mode\": \"clahe\", \"n\": 7, \"mean\": 46.07486657142857, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"es th il Hl 08 ibs 28\"}}"
+}

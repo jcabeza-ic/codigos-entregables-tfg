@@ -1,0 +1,887 @@
+{
+  "ocr": {
+    "image_path": "etiqueta_copia.jpg",
+    "tesseract_version": "5.5.0.20241111",
+    "best_variant": "adaptive",
+    "best_config": "--oem 3 --psm 6",
+    "text": "Aqua, Cyclopentasiloxane, Dimethicone,\nPolyacrylamide, Guar Hydroxypropyltrimonium\nChloride, C13-14 Isoparaffin, Laureth-7, Sodium\nHicroxyce, Citric Acid, PEG-33, PEG-8 Dimethicone,\nPEG-14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, Diazolidiny| Urea, lodopropynyl\nButylcarbamate, Polysorbate 20, Bambusa\nArundinacea Leaf Extract, Glycerin Hydrolyzed Pearl,\nXanthan Gum, Cl 19140, Cl 42090, Parfum,\nButylphenyl Methylpropional, Alpha Isomethyl\nlonone, Citronello!, Coumarin, Linalool.",
+    "score": 692.0,
+    "attempts": [
+      {
+        "variant": "gray",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone.\nPolyacrylamide, Guar eeperueronytrimonkun\nChioride, C13-14 Booey des Laureth-7, Sodium\nty weirig PEG-33, PEG-8 Dimethicone.\n\n14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, rage Urea, msepropyny'\nnag ge Polysorbate 20, Bambusa\nXanthan <5 Cl 19140, - 42 ay stk\nButylpheny! opional, Alpha lsomethy",
+        "score": 408.0
+      },
+      {
+        "variant": "gray",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua, Setepratnationane. Dimethicone\n\ntrimonium\n\nGuar ye opropy\"\n\n7, Sodium\n\nGyonye, ic Aa P93 Pe\n\nme A WER GMT Dimethicone\n\ngo\n\n6 lt\n\nRe deel Ok | tna\n\nB\n\nropyny!\n\nambusa\n\nsting ga Polysorbate 20,\n\nXanthan = ci 19140, Ci 42090, Parfum\n\nopional Alpha Isomethy!\n\nlonone, Citroneliol,",
+        "score": 325.0
+      },
+      {
+        "variant": "blur",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone.\nPolyacrylamide, Guar eevee eimoniun\nChioride, C13-14 my ae Laureth-7, Sodium\nogy goad PEG-33, PEG-8 Dimethicone.\n\n14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, on Urea, meepronyny!\nftaten Peaces Lat Extract Glycerin, Hyartyed od Peart\nXanthan = 19140, - Aiora | stk\nButyipheny! opional, somethy",
+        "score": 445.5
+      },
+      {
+        "variant": "blur",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone\n\ni\n\ntrimonium\n\nChloride, (13-14\n\n‘soparaffin, Caureth\n\n-7, Sodium\n\nAad PEG 3\n\n33, PEG-8 Dimethicone.\n\nEDT\n\nGlycol,\n\nDiazolidiny! Urea, lodopropyny!\n\nambusa\n\nte, Polysorbate 20,\n\nXanthan Gum, Ci 19140, Cl 42090, Parfum,\n\noe Cionehot\n\nl, ong lsomethy!",
+        "score": 363.5
+      },
+      {
+        "variant": "otsu",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua. Cyclopentasiloxane, Dimethicone.\nPolyacrylamide, Guar Hydroxypropyltrimonium\nOvioride, €13-14 tsopacera Laureth-7, Sodium\necronyde, Citic PEG-33, PEG-8 Dimethicone.\n\n14, Gycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, Diazolidiny! Urea, lodopropyny!\npausvinaces peaces Lot Exact Ger ted od Pest\nXanthan Com, 19140, Cl Aha i Parfum,\nButyipheny! opional, somethy",
+        "score": 437.5
+      },
+      {
+        "variant": "otsu",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua. Cyclopentasiloxane, Dimethicone\n\nI\n\ntrimonium\n\nChloride, (13-14\n\ntsoparaffin, Caureth\n\n-7, Sodium\n\nAad PEG 3\n\n33, PEG-8 Dimethicone.\n\nEDT.\n\nGlycol,\n\nDiazolidiny! Urea, lodopropyny!\n\nambusa\n\nte, Polysorbate 20,\n\nXanthan Gum, Cl 19140, Ci 42090, Parfum.\n\nLee Conemot\n\n(, Alpha Isomethy!",
+        "score": 358.5
+      },
+      {
+        "variant": "adaptive",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone,\nPolyacrylamide, Guar Hydroxypropyltrimonium\nChloride, C13-14 Isoparaffin, Laureth-7, Sodium\nHicroxyce, Citric Acid, PEG-33, PEG-8 Dimethicone,\nPEG-14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, Diazolidiny| Urea, lodopropynyl\nButylcarbamate, Polysorbate 20, Bambusa\nArundinacea Leaf Extract, Glycerin Hydrolyzed Pearl,\nXanthan Gum, Cl 19140, Cl 42090, Parfum,\nButylphenyl Methylpropional, Alpha Isomethyl\nlonone, Citronello!, Coumarin, Linalool.",
+        "score": 692.0
+      },
+      {
+        "variant": "adaptive",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone,\n\nPolyacrylamide, Guar Hydroxypropyltrimonium\n\nChloride, C13-14 lsoparaffin, Laureth-7, Sodium\n\nHydroxyde, Citric Acid, PEG-33, PEG-8 Dimethicone,\n\nPEG-14, Glycerin, Tetrasodium EDTA, BHT, Propylene\n\nDiazolidin\n\n| Urea, lodopropynyl\n\nGlycol,\n\nf\n\ny\n\nsorbate 20, Bambusa\n\nButylcarbamate, Po\n\nArundinacea Leaf Extract, G\n\nerin, Hydrolyzed Pearl,\n\nXanthan Gum, Cl 1914\n\nqs\n\nCl 42090, Parfum,\n\nButylphenyl Methylpropional, Alpha Isomethyl\n\nlonone, Citronellol, Coumarin, Linalool.\n\n_",
+        "score": 670.5
+      },
+      {
+        "variant": "contrast",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua, Cyclopentasiloxane. wmatiicene.\n’ i) monium\nChioride, C13-14 oecain Uaeek 7. Sodium\nove Citric Acid, PEG-33, PEG-8 Dimethicone,\n\n14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, on Urea, ig i\nfatboy 22 Laat Exact Giycern fn, Hyabyzed ed Peart\nButyiphenyl Methylpropional, Alpha isomethyi",
+        "score": 392.0
+      },
+      {
+        "variant": "contrast",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone\n\nmonium\n\nChioride, C13-14 lsoparaffin,\n\nSodium\n\nee comedies Af Dimethicone,\n\nae oo\n\nen at Oe | Urea,\n\ngot ropyny!\n\ntring pa Polysorbate 20,\n\nmd Pearl usa\n\nXanthan Gu, ci 191\n\n, Cl 42090, eran\n\n7\n\nee Gnonahel",
+        "score": 277.5
+      },
+      {
+        "variant": "sharpened",
+        "config": "--oem 3 --psm 6",
+        "text": "Aqua, eeeepeataatonane, Eumainicone.\nPolyacrylamide, Guar Hydroxypropy!trimonium\nChioride, C13-14 lsoparaffin, faemath-7. Sodium\nthe sede ay I eae\n\n14, Glycerin, Tetrasodium EDTA, BHT, Propylene\nGlycol, irae Urea, eeepropyny'\nSe ng ge Polysorbate 20, —\nXanthan y's Ci 19140, - 42 ay! sis\nButylpheny! propional, Alpha lsomethy",
+        "score": 400.0
+      },
+      {
+        "variant": "sharpened",
+        "config": "--oem 3 --psm 11",
+        "text": "Aqua, Cyclopentasiloxane, Dimethicone\n\n_ Guar egg ler Itrimonium\n\nChioride, (13-14 lsoparaffin,\n\n-7, Sodium\n\n= 8 PEG O Dimethicone,\n\ngv\n\nExcel.\n\nDlawotdie | oa\n\nBan\n\nropyny!\n\nambusa\n\nButyilc ting yey Polysorbate 20,\n\nXanthan — ci 19140, Cl 42090, han\n\npropional Alpha lsomethy!\n\nlonone,",
+        "score": 294.0
+      }
+    ],
+    "debug_dir": null
+  },
+  "ingredient_resolution": {
+    "parsed_ingredients": [
+      "Aqua",
+      "Cyclopentasiloxane",
+      "Dimethicone",
+      "Polyacrylamide",
+      "Guar Hydroxypropyltrimonium Chloride",
+      "C13-14 Isoparaffin",
+      "Laureth-7",
+      "Sodium Hicroxyce",
+      "Citric Acid",
+      "PEG-33",
+      "PEG-8 Dimethicone",
+      "PEG-14",
+      "Glycerin",
+      "Tetrasodium EDTA",
+      "BHT",
+      "Propylene Glycol",
+      "Diazolidiny Urea",
+      "lodopropynyl Butylcarbamate",
+      "Polysorbate 20",
+      "Bambusa Arundinacea Leaf Extract",
+      "Glycerin Hydrolyzed Pearl",
+      "Xanthan Gum",
+      "Cl 19140",
+      "Cl 42090",
+      "Parfum",
+      "Butylphenyl Methylpropional",
+      "Alpha Isomethyl lonone",
+      "Citronello!",
+      "Coumarin",
+      "Linalool"
+    ],
+    "resolved_ingredients": [
+      {
+        "raw": "Aqua",
+        "cleaned": "Aqua",
+        "normalised": "AQUA",
+        "canonical_inci": "AQUA",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "AQUA"
+      },
+      {
+        "raw": "Cyclopentasiloxane",
+        "cleaned": "Cyclopentasiloxane",
+        "normalised": "CYCLOPENTASILOXANE",
+        "canonical_inci": "CYCLOPENTASILOXANE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CYCLOPENTASILOXANE"
+      },
+      {
+        "raw": "Dimethicone",
+        "cleaned": "Dimethicone",
+        "normalised": "DIMETHICONE",
+        "canonical_inci": "DIMETHICONE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "DIMETHICONE"
+      },
+      {
+        "raw": "Polyacrylamide",
+        "cleaned": "Polyacrylamide",
+        "normalised": "POLYACRYLAMIDE",
+        "canonical_inci": "POLYACRYLAMIDE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "POLYACRYLAMIDE"
+      },
+      {
+        "raw": "Guar Hydroxypropyltrimonium Chloride",
+        "cleaned": "Guar Hydroxypropyltrimonium Chloride",
+        "normalised": "GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE",
+        "canonical_inci": "GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "GUAR HYDROXYPROPYLTRIMONIUM CHLORIDE"
+      },
+      {
+        "raw": "C13-14 Isoparaffin",
+        "cleaned": "C13-14 Isoparaffin",
+        "normalised": "C13 14 ISOPARAFFIN",
+        "canonical_inci": "C13-14 ISOPARAFFIN",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "C13 14 ISOPARAFFIN"
+      },
+      {
+        "raw": "Laureth-7",
+        "cleaned": "Laureth-7",
+        "normalised": "LAURETH 7",
+        "canonical_inci": "LAURETH-7",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "LAURETH 7"
+      },
+      {
+        "raw": "Sodium Hicroxyce",
+        "cleaned": "Sodium Hicroxyce",
+        "normalised": "SODIUM HICROXYCE",
+        "canonical_inci": "(HORSE HEART/TREHALOSE/ORYZA SATIVA BRAN/SODIUM SILICATE) EXTRACT",
+        "confidence": 85.5,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "(HORSE HEART/TREHALOSE/ORYZA SATIVA BRAN/SODIUM SILICATE) EXTRACT",
+            "normalised_name": "HORSE HEART TREHALOSE ORYZA SATIVA BRAN SODIUM SILICATE EXTRACT",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "SKIN CONDITIONING - HUMECTANT"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "ACID YELLOW 73 SODIUM SALT",
+            "normalised_name": "ACID YELLOW 73 SODIUM SALT",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "HAIR DYEING"
+            ],
+            "annexes": [
+              "II",
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "ACRYLAMIDE/SODIUM ACRYLATE COPOLYMER",
+            "normalised_name": "ACRYLAMIDE SODIUM ACRYLATE COPOLYMER",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "ANTISTATIC",
+              "FILM FORMING"
+            ],
+            "annexes": [
+              "III"
+            ]
+          }
+        ],
+        "normalised_name": "HORSE HEART TREHALOSE ORYZA SATIVA BRAN SODIUM SILICATE EXTRACT",
+        "ambiguous": true
+      },
+      {
+        "raw": "Citric Acid",
+        "cleaned": "Citric Acid",
+        "normalised": "CITRIC ACID",
+        "canonical_inci": "CITRIC ACID",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "CITRIC ACID"
+      },
+      {
+        "raw": "PEG-33",
+        "cleaned": "PEG-33",
+        "normalised": "PEG 33",
+        "canonical_inci": "PEG-33",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PEG 33"
+      },
+      {
+        "raw": "PEG-8 Dimethicone",
+        "cleaned": "PEG-8 Dimethicone",
+        "normalised": "PEG 8 DIMETHICONE",
+        "canonical_inci": "PEG-8 DIMETHICONE",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PEG 8 DIMETHICONE"
+      },
+      {
+        "raw": "PEG-14",
+        "cleaned": "PEG-14",
+        "normalised": "PEG 14",
+        "canonical_inci": "PEG-14",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PEG 14"
+      },
+      {
+        "raw": "Glycerin",
+        "cleaned": "Glycerin",
+        "normalised": "GLYCERIN",
+        "canonical_inci": "GLYCERIN",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "GLYCERIN"
+      },
+      {
+        "raw": "Tetrasodium EDTA",
+        "cleaned": "Tetrasodium EDTA",
+        "normalised": "TETRASODIUM EDTA",
+        "canonical_inci": "TETRASODIUM EDTA",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "TETRASODIUM EDTA"
+      },
+      {
+        "raw": "BHT",
+        "cleaned": "BHT",
+        "normalised": "BHT",
+        "canonical_inci": "BHT",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "BHT"
+      },
+      {
+        "raw": "Propylene Glycol",
+        "cleaned": "Propylene Glycol",
+        "normalised": "PROPYLENE GLYCOL",
+        "canonical_inci": "PROPYLENE GLYCOL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PROPYLENE GLYCOL"
+      },
+      {
+        "raw": "Diazolidiny Urea",
+        "cleaned": "Diazolidiny Urea",
+        "normalised": "DIAZOLIDINY UREA",
+        "canonical_inci": "DIAZOLIDINYL UREA",
+        "confidence": 96.97,
+        "match_type": "fuzzy",
+        "needs_review": false,
+        "suggestions": [
+          {
+            "canonical_inci": "DIAZOLIDINYL UREA",
+            "normalised_name": "DIAZOLIDINYL UREA",
+            "score": 96.97,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "PRESERVATIVE"
+            ],
+            "annexes": [
+              "V"
+            ]
+          },
+          {
+            "canonical_inci": "UREA",
+            "normalised_name": "UREA",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "ANTISTATIC",
+              "BUFFERING",
+              "HUMECTANT",
+              "SKIN CONDITIONING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "IMIDAZOLIDINYL UREA",
+            "normalised_name": "IMIDAZOLIDINYL UREA",
+            "score": 85.71,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "PRESERVATIVE"
+            ],
+            "annexes": [
+              "V"
+            ]
+          }
+        ],
+        "normalised_name": "DIAZOLIDINYL UREA",
+        "ambiguous": false
+      },
+      {
+        "raw": "lodopropynyl Butylcarbamate",
+        "cleaned": "lodopropynyl Butylcarbamate",
+        "normalised": "LODOPROPYNYL BUTYLCARBAMATE",
+        "canonical_inci": "IODOPROPYNYL BUTYLCARBAMATE",
+        "confidence": 96.3,
+        "match_type": "fuzzy",
+        "needs_review": false,
+        "suggestions": [
+          {
+            "canonical_inci": "IODOPROPYNYL BUTYLCARBAMATE",
+            "normalised_name": "IODOPROPYNYL BUTYLCARBAMATE",
+            "score": 96.3,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "PRESERVATIVE"
+            ],
+            "annexes": [
+              "V"
+            ]
+          },
+          {
+            "canonical_inci": "3-Iodo-2-propynylbutylcarbamate",
+            "normalised_name": "3 IODO 2 PROPYNYLBUTYLCARBAMATE",
+            "score": 86.21,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [],
+            "annexes": [
+              "V"
+            ]
+          },
+          {
+            "canonical_inci": "HYDROXYPROPYL PHENYLHYDRAZINOYL T-BUTYLCARBAMATE",
+            "normalised_name": "HYDROXYPROPYL PHENYLHYDRAZINOYL T BUTYLCARBAMATE",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "ANTISTATIC",
+              "UV ABSORBER"
+            ],
+            "annexes": []
+          }
+        ],
+        "normalised_name": "IODOPROPYNYL BUTYLCARBAMATE",
+        "ambiguous": false
+      },
+      {
+        "raw": "Polysorbate 20",
+        "cleaned": "Polysorbate 20",
+        "normalised": "POLYSORBATE 20",
+        "canonical_inci": "POLYSORBATE 20",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "POLYSORBATE 20"
+      },
+      {
+        "raw": "Bambusa Arundinacea Leaf Extract",
+        "cleaned": "Bambusa Arundinacea Leaf Extract",
+        "normalised": "BAMBUSA ARUNDINACEA LEAF EXTRACT",
+        "canonical_inci": "BAMBUSA ARUNDINACEA LEAF EXTRACT",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "BAMBUSA ARUNDINACEA LEAF EXTRACT"
+      },
+      {
+        "raw": "Glycerin Hydrolyzed Pearl",
+        "cleaned": "Glycerin Hydrolyzed Pearl",
+        "normalised": "GLYCERIN HYDROLYZED PEARL",
+        "canonical_inci": "GLYCERIN",
+        "confidence": 90.0,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "GLYCERIN",
+            "normalised_name": "GLYCERIN",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "DENATURANT",
+              "FRAGRANCE",
+              "HAIR CONDITIONING",
+              "HUMECTANT",
+              "ORAL CARE",
+              "PERFUMING",
+              "SKIN CONDITIONING - HUMECTANT",
+              "SKIN PROTECTING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "HYDROLYZED PEA",
+            "normalised_name": "HYDROLYZED PEA",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "SKIN CONDITIONING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "HYDROLYZED PEARL",
+            "normalised_name": "HYDROLYZED PEARL",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "SKIN CONDITIONING"
+            ],
+            "annexes": []
+          }
+        ],
+        "normalised_name": "GLYCERIN",
+        "ambiguous": true
+      },
+      {
+        "raw": "Xanthan Gum",
+        "cleaned": "Xanthan Gum",
+        "normalised": "XANTHAN GUM",
+        "canonical_inci": "XANTHAN GUM",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "XANTHAN GUM"
+      },
+      {
+        "raw": "Cl 19140",
+        "cleaned": "Cl 19140",
+        "normalised": "CL 19140",
+        "canonical_inci": "CI 19140",
+        "confidence": 87.5,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "CI 19140",
+            "normalised_name": "CI 19140",
+            "score": 87.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT",
+              "HAIR DYEING"
+            ],
+            "annexes": [
+              "III",
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "C9-11 PARETH-40",
+            "normalised_name": "C9 11 PARETH 40",
+            "score": 68.4,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "EMULSION STABILISING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "Colouring agent CI 12140",
+            "normalised_name": "COLOURING AGENT CI 12140",
+            "score": 67.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [],
+            "annexes": [
+              "II"
+            ]
+          }
+        ],
+        "normalised_name": "CI 19140",
+        "ambiguous": false
+      },
+      {
+        "raw": "Cl 42090",
+        "cleaned": "Cl 42090",
+        "normalised": "CL 42090",
+        "canonical_inci": "CI 42090",
+        "confidence": 87.5,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "CI 42090",
+            "normalised_name": "CI 42090",
+            "score": 87.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT",
+              "HAIR DYEING"
+            ],
+            "annexes": [
+              "III",
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "CI 42080",
+            "normalised_name": "CI 42080",
+            "score": 75.0,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT"
+            ],
+            "annexes": [
+              "IV"
+            ]
+          },
+          {
+            "canonical_inci": "CI 42100",
+            "normalised_name": "CI 42100",
+            "score": 75.0,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "COLORANT"
+            ],
+            "annexes": [
+              "IV"
+            ]
+          }
+        ],
+        "normalised_name": "CI 42090",
+        "ambiguous": false
+      },
+      {
+        "raw": "Parfum",
+        "cleaned": "Parfum",
+        "normalised": "PARFUM",
+        "canonical_inci": "PARFUM",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "PARFUM"
+      },
+      {
+        "raw": "Butylphenyl Methylpropional",
+        "cleaned": "Butylphenyl Methylpropional",
+        "normalised": "BUTYLPHENYL METHYLPROPIONAL",
+        "canonical_inci": "BUTYLPHENYL METHYLPROPIONAL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "BUTYLPHENYL METHYLPROPIONAL"
+      },
+      {
+        "raw": "Alpha Isomethyl lonone",
+        "cleaned": "Alpha Isomethyl lonone",
+        "normalised": "ALPHA ISOMETHYL LONONE",
+        "canonical_inci": "ALPHA-ISOMETHYL IONONE",
+        "confidence": 95.45,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "ALPHA-ISOMETHYL IONONE",
+            "normalised_name": "ALPHA ISOMETHYL IONONE",
+            "score": 95.45,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "PERFUMING",
+              "SKIN CONDITIONING"
+            ],
+            "annexes": [
+              "III"
+            ]
+          },
+          {
+            "canonical_inci": "16-ALPHA ETHYL ESTRADIOLCARBOXYLATE",
+            "normalised_name": "16 ALPHA ETHYL ESTRADIOLCARBOXYLATE",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "SKIN CONDITIONING",
+              "SKIN CONDITIONING - EMOLLIENT",
+              "SKIN PROTECTING"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "ALPHA-ARBUTIN",
+            "normalised_name": "ALPHA ARBUTIN",
+            "score": 85.5,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "ANTIOXIDANT",
+              "BLEACHING",
+              "SKIN CONDITIONING - MISCELLANEOUS"
+            ],
+            "annexes": [
+              "III"
+            ]
+          }
+        ],
+        "normalised_name": "ALPHA ISOMETHYL IONONE",
+        "ambiguous": false
+      },
+      {
+        "raw": "Citronello!",
+        "cleaned": "Citronello!",
+        "normalised": "CITRONELLO",
+        "canonical_inci": "CITRONELLOL",
+        "confidence": 95.24,
+        "match_type": "fuzzy",
+        "needs_review": true,
+        "suggestions": [
+          {
+            "canonical_inci": "CITRONELLOL",
+            "normalised_name": "CITRONELLOL",
+            "score": 95.24,
+            "has_cosing": true,
+            "has_regulatory": true,
+            "functions": [
+              "PERFUMING"
+            ],
+            "annexes": [
+              "III"
+            ]
+          },
+          {
+            "canonical_inci": "ACETYL HYDROGENATED CITRONELLOL/GERANIOL/NEROL COPOLYMER",
+            "normalised_name": "ACETYL HYDROGENATED CITRONELLOL GERANIOL NEROL COPOLYMER",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "FILM FORMING",
+              "FRAGRANCE",
+              "SKIN CONDITIONING",
+              "SKIN CONDITIONING - EMOLLIENT"
+            ],
+            "annexes": []
+          },
+          {
+            "canonical_inci": "DIHYDROCITRONELLOL",
+            "normalised_name": "DIHYDROCITRONELLOL",
+            "score": 90.0,
+            "has_cosing": true,
+            "has_regulatory": false,
+            "functions": [
+              "FRAGRANCE",
+              "PERFUMING"
+            ],
+            "annexes": []
+          }
+        ],
+        "normalised_name": "CITRONELLOL",
+        "ambiguous": false
+      },
+      {
+        "raw": "Coumarin",
+        "cleaned": "Coumarin",
+        "normalised": "COUMARIN",
+        "canonical_inci": "COUMARIN",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "COUMARIN"
+      },
+      {
+        "raw": "Linalool",
+        "cleaned": "Linalool",
+        "normalised": "LINALOOL",
+        "canonical_inci": "LINALOOL",
+        "confidence": 100.0,
+        "match_type": "exact",
+        "needs_review": false,
+        "suggestions": [],
+        "normalised_name": "LINALOOL"
+      }
+    ],
+    "total_parsed": 30,
+    "total_resolved": 30,
+    "total_needs_review": 6
+  },
+  "doubtful_highlight": {
+    "image_path": "dudosos_v2.png",
+    "total_doubtful": 6,
+    "matched_boxes": 6,
+    "items": [
+      {
+        "index": 1,
+        "raw": "Sodium Hicroxyce",
+        "canonical_inci": "(HORSE HEART/TREHALOSE/ORYZA SATIVA BRAN/SODIUM SILICATE) EXTRACT",
+        "matched": true,
+        "match_score": 1.12,
+        "match_source": "raw",
+        "color_hex": "#FFD700",
+        "label": "1",
+        "box": {
+          "x1": 15,
+          "y1": 174,
+          "x2": 1579,
+          "y2": 385
+        }
+      },
+      {
+        "index": 2,
+        "raw": "Glycerin Hydrolyzed Pearl",
+        "canonical_inci": "GLYCERIN",
+        "matched": true,
+        "match_score": 1.12,
+        "match_source": "raw",
+        "color_hex": "#0078FF",
+        "label": "2",
+        "box": {
+          "x1": 794,
+          "y1": 528,
+          "x2": 1570,
+          "y2": 672
+        }
+      },
+      {
+        "index": 3,
+        "raw": "Cl 19140",
+        "canonical_inci": "CI 19140",
+        "matched": true,
+        "match_score": 1.12,
+        "match_source": "raw",
+        "color_hex": "#50DC50",
+        "label": "3",
+        "box": {
+          "x1": 546,
+          "y1": 610,
+          "x2": 891,
+          "y2": 675
+        }
+      },
+      {
+        "index": 4,
+        "raw": "Cl 42090",
+        "canonical_inci": "CI 42090",
+        "matched": true,
+        "match_score": 1.12,
+        "match_source": "raw",
+        "color_hex": "#FF00FF",
+        "label": "4",
+        "box": {
+          "x1": 933,
+          "y1": 607,
+          "x2": 1279,
+          "y2": 671
+        }
+      },
+      {
+        "index": 5,
+        "raw": "Alpha Isomethyl lonone",
+        "canonical_inci": "ALPHA-ISOMETHYL IONONE",
+        "matched": true,
+        "match_score": 1.12,
+        "match_source": "raw",
+        "color_hex": "#FFA000",
+        "label": "5",
+        "box": {
+          "x1": 33,
+          "y1": 675,
+          "x2": 1566,
+          "y2": 816
+        }
+      },
+      {
+        "index": 6,
+        "raw": "Citronello!",
+        "canonical_inci": "CITRONELLOL",
+        "matched": true,
+        "match_score": 0.524,
+        "match_source": "raw",
+        "color_hex": "#FF50B4",
+        "label": "6",
+        "box": {
+          "x1": 270,
+          "y1": 752,
+          "x2": 595,
+          "y2": 818
+        }
+      }
+    ]
+  }
+}

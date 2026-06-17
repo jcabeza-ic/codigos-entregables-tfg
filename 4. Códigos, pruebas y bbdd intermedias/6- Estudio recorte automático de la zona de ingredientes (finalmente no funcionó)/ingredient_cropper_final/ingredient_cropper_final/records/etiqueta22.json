@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta22.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 739.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    180,
+    243,
+    375,
+    390
+  ],
+  "full_box": [
+    411,
+    555,
+    857,
+    891
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 8,
+  "words": 19,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.03,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Ingredients Aqua Aluminum Bate Liquidum Bu- Laureth-7 Citrate Partum Palmitamide- Propyltrimonium Chloride Propylene Gir Wh Col PEG-150 Linalool Limonere",
+  "orientation_details": "{\"0\": {\"score\": 139.61, \"mode\": \"clahe\", \"n\": 27, \"mean\": 37.56331381481481, \"anchor\": 0, \"ing\": 3, \"sep\": 8, \"txt\": \"=™ ‘Aqua, Aluminum Chloride, rope ae) yee Glyer oxen tocetet- Parafinum Liqudum,| Chat, Part, Patan, 50ml PEG-150 Distarte, Lina, aoe Seis Com GS i) Q™ eee {|\"}, \"90\": {\"score\": 12.79, \"mode\": \"raw\", \"n\": 4, \"mean\": 47.9485885, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"if it litt ij\"}, \"180\": {\"score\": 19.2, \"mode\": \"raw\", \"n\": 7, \"mean\": 34.721472142857145, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"S29 ‘ih plea Sitige@, ‘ea 007 aldol\"}, \"270\": {\"score\": 12.26, \"mode\": \"raw\", \"n\": 4, \"mean\": 45.980596750000004, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ih fel Ih Hy\"}}"
+}

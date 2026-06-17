@@ -1,0 +1,323 @@
+\chapter{Introducción}\label{introducciuxf3n}
+
+En este primer capítulo queremos situar el punto de partida del trabajo.
+Antes de hablar de bases de datos, OCR, inteligencia artificial o
+desarrollo móvil, es necesario explicar por qué tiene sentido construir
+una aplicación de este tipo y qué problema concreto intenta resolver. La
+intención es presentar el contexto general, la motivación del proyecto,
+la solución planteada y los límites del prototipo, para que los
+capítulos posteriores puedan entenderse como una respuesta ordenada a
+esa necesidad inicial.
+
+\section{Contexto del proyecto}\label{contexto-del-proyecto}
+
+El sector cosmético utiliza una nomenclatura técnica para declarar los
+ingredientes presentes en un producto. Esta nomenclatura, conocida como
+INCI (\emph{International Nomenclature of Cosmetic Ingredients}),
+permite identificar de forma estandarizada sustancias de naturaleza muy
+distinta: disolventes, humectantes, conservantes, colorantes, filtros
+solares, fragancias, tensioactivos, extractos vegetales, siliconas,
+polímeros y otros componentes habituales en productos de cuidado
+personal.
+
+Aunque esta normalización es necesaria desde el punto de vista técnico,
+regulatorio e industrial, no implica que la información sea fácilmente
+comprensible para el usuario final. Términos como
+\passthrough{\lstinline!Phenoxyethanol!},
+\passthrough{\lstinline!Alpha-Isomethyl Ionone!},
+\passthrough{\lstinline!CI 19140!},
+\passthrough{\lstinline!Iodopropynyl Butylcarbamate!} o
+\passthrough{\lstinline!Butylphenyl Methylpropional!} pueden aparecer en
+una etiqueta sin que una persona sin formación específica pueda
+distinguir con facilidad si se trata de un conservante, un colorante, un
+alérgeno de fragancia, una sustancia restringida o un ingrediente con
+una función cosmética ordinaria.
+
+A esta dificultad se suma la dispersión de fuentes. La información útil
+sobre un ingrediente puede aparecer en glosarios, bases cosméticas,
+anexos regulatorios o registros técnicos. Además, dichas fuentes no
+siempre comparten estructura, nivel de detalle ni formato. Un
+ingrediente puede estar asociado a nombres alternativos, identificadores
+CAS o EC, funciones cosméticas, restricciones, advertencias o
+referencias regulatorias.
+
+El proyecto se plantea como una herramienta informática de apoyo a la
+interpretación. La aplicación desarrollada no pretende sustituir una
+evaluación médica, dermatológica, toxicológica ni regulatoria oficial.
+Su objetivo es ofrecer una valoración orientativa y comprensible a
+partir de un flujo controlado de captura, identificación, revisión y
+síntesis.
+\newpage
+\section{Motivación}\label{motivaciuxf3n}
+
+La motivación de este proyecto nace de una necesidad personal. Al hacer
+la compra, me resulta relativamente fácil comparar dos alimentos mirando
+sus ingredientes: puedo distinguir si un producto lleva más azúcar, más
+aditivos o una composición que me convence menos. Sin embargo, cuando
+intento hacer lo mismo con un champú, una pasta de dientes o una crema
+facial, la situación cambia por completo. En esos productos, la mayoría
+de ingredientes aparecen con nombres INCI que no son fáciles de
+reconocer ni de relacionar con su función dentro del cosmético.
+
+Esta dificultad no es solo personal, sino que puede afectar a muchos
+usuarios. Existe mucha información técnica sobre ingredientes
+cosméticos, pero no siempre está presentada de forma clara ni reunida en
+un mismo lugar. Por eso, muchas personas terminan buscando ingrediente
+por ingrediente en internet, consultando blogs o usando aplicaciones
+comerciales, con resultados que no siempre son fáciles de comprobar. A
+partir de esta necesidad surge la idea de desarrollar una herramienta
+que ayude a interpretar la composición de un cosmético de una forma más
+sencilla, ordenada y prudente.
+
+Desde el punto de vista de la Ingeniería de la Salud, el problema
+resulta relevante porque combina información técnica, regulación,
+procesamiento de imagen, normalización terminológica, diseño de software
+y tratamiento de la incertidumbre. La salud se aborda aquí desde una
+perspectiva de apoyo informativo y prevención de malentendidos, no desde
+el diagnóstico ni la recomendación clínica.
+
+Otra motivación importante fue la posibilidad de que la aplicación no
+ofreciera exactamente la misma respuesta a todos los usuarios. No todas
+las personas se fijan en lo mismo cuando miran un cosmético: algunas
+pueden estar más preocupadas por alérgenos, otras por irritación, otras
+por ciertos ingredientes controvertidos o por posibles riesgos a largo
+plazo. La idea inicial era que la aplicación pudiera tener en cuenta
+esos intereses y adaptar la explicación final a cada perfil de usuario.
+
+Esta parte no se llegó a implementar en el prototipo final por
+limitaciones de tiempo y alcance, pero sí influyó en la forma de
+plantear el proyecto. Desde el principio, la intención no era solo
+construir una herramienta que leyera ingredientes, sino una base sobre
+la que en el futuro pudiera desarrollarse una interpretación más
+personalizada. Por eso, la personalización se mantiene como una línea de
+trabajo futura especialmente interesante.
+\newpage
+\section{Problema que se pretende
+resolver}\label{problema-que-se-pretende-resolver}
+
+Una frase que se escucha con frecuencia es que ``la información es
+poder''. Sin embargo, esta afirmación no siempre se cumple por sí sola.
+Tener mucha información disponible no significa necesariamente poder
+utilizarla bien. Para que la información sea realmente útil, tiene que
+estar ordenada, ser comprensible y poder relacionarse con el problema
+concreto que se quiere resolver. En este trabajo, esa idea es
+especialmente importante: no se trata solo de encontrar datos sobre
+ingredientes cosméticos, sino de organizarlos para que puedan ayudar al
+usuario.
+
+El problema que se pretende resolver puede entenderse como la
+transformación de una entrada incompleta o imperfecta en una salida
+estructurada, trazable y comprensible. En el flujo final de la
+aplicación, la entrada comienza por el escaneo de un código de barras. A
+partir de él, el sistema intenta recuperar la lista de ingredientes
+desde una caché local o desde una fuente externa abierta. Cuando esa
+información no existe o no es suficiente, la aplicación solicita una
+fotografía de la etiqueta de ingredientes para completar el producto.
+
+A partir de ese punto aparecen nuevos problemas. La imagen puede no
+tener buena iluminación, la etiqueta puede estar curvada o el texto
+puede ser muy pequeño. Incluso cuando el OCR consigue extraer texto,
+pueden aparecer errores de lectura, ingredientes partidos, comas
+perdidas o caracteres confundidos. Por tanto, el reto no consiste solo
+en obtener información, sino en limpiarla, ordenarla, comprobarla y
+convertirla en una explicación que el usuario pueda interpretar con
+confianza.
+
+Además, existe un problema previo: la información que necesita el
+sistema no está lista para usarse directamente. Está repartida en varias
+fuentes, con formatos distintos y con nombres que pueden repetirse,
+variar o aparecer con información regulatoria asociada. Por ello, una
+parte importante del trabajo consiste en reunir esas fuentes y construir
+un catálogo local coherente que permita identificar ingredientes y
+recuperar su información de forma ordenada.
+
+La salida esperada debe incluir ingredientes reconocidos, posibles
+dudas, contexto técnico y una valoración final orientativa. Esta
+valoración debe ser prudente: no puede inventar información, no puede
+afirmar concentraciones no disponibles, no debe convertir
+automáticamente un ingrediente regulado en peligroso y debe reconocer
+las limitaciones de trabajar con etiquetas INCI.
+
+\newpage
+
+En términos de ingeniería, el problema se puede dividir en varios retos:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  La información sobre ingredientes cosméticos está repartida entre
+  distintas fuentes y no siempre tiene el mismo formato.
+\item
+  Los nombres INCI son técnicos, largos y poco intuitivos para un
+  usuario sin formación específica.
+\item
+  Un mismo ingrediente puede aparecer escrito de formas distintas, con
+  variantes, alias o errores de lectura.
+\item
+  Las etiquetas físicas pueden ser difíciles de capturar correctamente
+  por iluminación, curvatura, reflejos o tamaño del texto.
+\item
+  El texto extraído mediante OCR puede contener errores, caracteres
+  confundidos, palabras partidas o ingredientes mal separados.
+\item
+  La coincidencia entre un ingrediente leído y su registro real puede no
+  ser exacta, por lo que deben gestionarse dudas y ambigüedades.
+\item
+  La información regulatoria puede ser compleja y no debe simplificarse
+  de forma incorrecta.
+\item
+  La valoración final debe ser clara para el usuario, pero también
+  prudente y limitada a la información disponible.
+\item
+  El sistema debe evitar presentar como seguros datos que proceden de
+  una lectura dudosa o incompleta.
+\item
+  El prototipo debe integrar todo lo anterior en una experiencia móvil
+  sencilla, sin convertir la complejidad interna en una carga para el
+  usuario.
+\end{enumerate}
+
+\section{Solución propuesta}\label{soluciuxf3n-propuesta}
+
+La solución desarrollada consiste en un prototipo funcional con dos
+partes principales: un frontend móvil y un backend. El frontend,
+implementado en HTML, CSS y JavaScript y empaquetado mediante Capacitor,
+guía al usuario a través del escaneo del código de barras, el fallback a
+fotografía cuando no hay ingredientes, el recorte de la zona INCI, la
+revisión de ingredientes dudosos y la visualización del resultado final.
+
+El backend, desarrollado en Python con FastAPI, coordina la consulta por
+código de barras, la caché SQLite, el OCR, el preprocesado de imagen, la
+resolución de ingredientes, el almacenamiento de ingredientes asociados
+al código, la revisión humana y el scoring final. Cuando el usuario
+completa ingredientes mediante fotografía, la lista resuelta puede
+guardarse asociada al código de barras para evitar repetir el mismo
+proceso en futuras consultas.
+
+La arquitectura se apoya en una base de datos final de ingredientes.
+Esta base integra el glosario, los anexos regulatorios cosméticos y una
+base ampliada de registros CosIng obtenida mediante extracción
+automatizada. El motor no se limita a buscar documentos relacionados:
+identifica cada ingrediente, recupera su registro completo y pasa a la
+IA únicamente los registros correspondientes a la lista del producto.
+
+\section{Objetivos del proyecto}\label{objetivos-del-proyecto}
+
+\subsection{Objetivo general}\label{objetivo-general}
+
+A partir del problema y de la solución planteada en los apartados
+anteriores, el objetivo general del proyecto es desarrollar un prototipo
+funcional de aplicación móvil que ayude a interpretar ingredientes
+cosméticos. Para ello, el sistema debe partir del escaneo de código de
+barras, recurrir al OCR cuando sea necesario, identificar ingredientes
+mediante bases de datos propias y generar una valoración final
+orientativa usando inteligencia artificial.
+
+\subsection{Objetivos específicos}\label{objetivo-general}
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.13}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.87}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} &
+{\color{tableHeaderText}\bfseries Objetivo específico} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+OE-01 & Recopilar y limpiar fuentes de datos cosméticas y regulatorias relevantes. \\
+\hline
+OE-02 & Obtener una base ampliada de registros CosIng mediante extracción automatizada cuando no exista descarga directa completa. \\
+\hline
+\rowcolor{tableRow}
+OE-03 & Construir una base de datos final que integre glosario, anexos regulatorios y registros cosméticos ampliados. \\
+\hline
+OE-04 & Implementar un flujo de consulta por código de barras con caché local SQLite. \\
+\hline
+\rowcolor{tableRow}
+OE-05 & Integrar Open Beauty Facts como fuente externa abierta para recuperar productos por código de barras. \\
+\hline
+OE-06 & Incorporar un flujo alternativo de fotografía cuando el código de barras no proporcione ingredientes. \\
+\hline
+\rowcolor{tableRow}
+OE-07 & Implementar OCR sobre imágenes recortadas de etiquetas INCI. \\
+\hline
+OE-08 & Diseñar un motor de ingredientes que segmente, normalice y resuelva nombres contra el catálogo local. \\
+\hline
+\rowcolor{tableRow}
+OE-09 & Incorporar búsqueda aproximada con RapidFuzz para tratar errores de OCR. \\
+\hline
+OE-10 & Diseñar un sistema de revisión humana para ingredientes dudosos. \\
+\hline
+\rowcolor{tableRow}
+OE-11 & Permitir introducción manual de texto solo como mecanismo de corrección durante la revisión de ingredientes. \\
+\hline
+OE-12 & Recuperar los registros completos de los ingredientes validados y construir un JSON compacto para IA. \\
+\hline
+\rowcolor{tableRow}
+OE-13 & Generar una salida estructurada mediante la API de Gemini con puntuaciones, advertencias y limitaciones. \\
+\hline
+OE-14 & Desarrollar un frontend móvil con Capacitor y un backend modular con FastAPI. \\
+\hline
+\rowcolor{tableRow}
+OE-15 & Validar el prototipo mediante pruebas de datos, OCR, motor de ingredientes, backend, frontend e integración. \\
+\hline
+\caption{Objetivos específicos del proyecto.}
+\label{tab:objetivos-especificos}\\
+\end{longtable}
+
+\newpage
+
+\section{Alcance}\label{alcance}
+
+El alcance del trabajo es el de un prototipo académico funcional. El
+sistema permite analizar productos cosméticos desde el flujo principal
+de código de barras y, cuando no se dispone de ingredientes, mediante
+fotografía de la etiqueta. No implementa registro de usuarios, perfiles
+personalizados, recomendaciones médicas ni diagnóstico. Tampoco
+certifica la legalidad de un producto ni sustituye el criterio de
+profesionales sanitarios, dermatológicos, toxicológicos o regulatorios.
+
+El prototipo no dispone de concentraciones exactas de los ingredientes,
+por lo que sus valoraciones son orientativas. Además, algunas
+restricciones regulatorias dependen de condiciones concretas, como la
+concentración permitida, el tipo de producto, la zona de aplicación o el
+modo de uso. Por ello, la fiabilidad del resultado depende de la calidad
+del OCR, de la cobertura de la base de datos, de la información
+disponible por código de barras y de la correcta revisión de los
+ingredientes dudosos.
+
+\section{Estructura de la memoria}\label{estructura-de-la-memoria}
+
+La memoria se ha organizado siguiendo el recorrido natural del proyecto:
+primero se explica por qué nace la idea, después se estudia el contexto,
+se define qué debe hacer el sistema y, finalmente, se muestra cómo se ha
+diseñado, implementado y probado. De esta forma, cada capítulo prepara
+el terreno para el siguiente y evita presentar la parte técnica sin
+haber entendido antes la necesidad que la motiva.
+
+El capítulo 1 introduce el contexto, la motivación, el problema, la
+solución propuesta y los objetivos del trabajo. El capítulo 2 recoge la
+planificación y gestión del proyecto, incluyendo fases, recursos,
+costes, riesgos y desviaciones respecto a la idea inicial. El capítulo 3
+presenta el contexto y el estado del arte necesario para entender el
+proyecto: ingredientes INCI, regulación cosmética, glosarios, OCR,
+búsqueda aproximada, RAG, aplicaciones similares, tecnologías móviles y
+salidas estructuradas con modelos generativos.
+
+A partir de esa base, el capítulo 4 define los requisitos, casos de uso,
+prioridades y trazabilidad. El capítulo 5 describe el diseño lógico del
+sistema, mientras que el capítulo 6 entra en la implementación real del
+prototipo. Después, el capítulo 7 recoge las pruebas realizadas y las
+principales limitaciones de validación. El capítulo 8 resume los
+resultados obtenidos y el capítulo 9 cierra la memoria con las
+conclusiones, las dificultades encontradas y las líneas de trabajo
+futuro.
+
+Finalmente, se incluyen un glosario de términos y acrónimos, la
+bibliografía y varios anexos con material de apoyo. En ellos se recoge
+información más detallada sobre la estructura del código, los scripts de
+preparación de bases de datos, ejemplos de registros, endpoints de la
+API y casos de prueba completos.

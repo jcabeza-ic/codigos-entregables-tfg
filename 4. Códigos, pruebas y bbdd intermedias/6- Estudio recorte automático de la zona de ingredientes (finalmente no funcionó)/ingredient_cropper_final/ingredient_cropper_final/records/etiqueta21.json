@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta21.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "raw",
+  "quality": "OK",
+  "score": 729.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    152,
+    289,
+    454,
+    428
+  ],
+  "full_box": [
+    347,
+    661,
+    1038,
+    978
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 9,
+  "words": 29,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.054,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "al INGREDIENTS Alcohol Denat. Butane lcbuiara Baan Carene Amy Cinnamal Citral Citronellol Citrus Auratiee PeeiOl Citrus Limon Peel Oil Cournarin LavanduaGimt tain eee ean Sewnzees Tt 90081 25 10",
+  "orientation_details": "{\"0\": {\"score\": 134.96, \"mode\": \"raw\", \"n\": 30, \"mean\": 43.981321533333336, \"anchor\": 0, \"ing\": 2, \"sep\": 5, \"txt\": \"Met 0008 EE Ent rey er eee nomena wo sae ae et Ra Am) Cinnamal, Cal, Cee Limon Peel Oi, Coumarn, Lara LUnaly| Acetate, Prene Pagans ISTO UME (270) sa\"}, \"90\": {\"score\": 14.34, \"mode\": \"raw\", \"n\": 5, \"mean\": 43.008358799999996, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"AAA Fell His \\\\tex if\"}, \"180\": {\"score\": 77.44, \"mode\": \"raw\", \"n\": 30, \"mean\": 38.71874293333334, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"0152 19006 td HUT HORA 10 od eA LEU Vy am sare pe mse LTD ssa ID 0s pany 29 ous on eS reo hd 00 al ay AO HINO\"}, \"270\": {\"score\": 32.52, \"mode\": \"clahe\", \"n\": 13, \"mean\": 37.52864684615385, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Ay HA ff il 9. fly iH ‘1. eI Wail cue Bee iy\"}}"
+}

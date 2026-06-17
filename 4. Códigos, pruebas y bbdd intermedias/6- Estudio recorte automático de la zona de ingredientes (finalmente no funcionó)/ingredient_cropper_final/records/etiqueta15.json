@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta15.png",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 1313.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    53,
+    149,
+    470,
+    257
+  ],
+  "full_box": [
+    53,
+    149,
+    470,
+    257
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 12,
+  "words": 19,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.035,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "XGEERTENUSD Aqua WATER kAo- LIN C7789 TITANIUM DIOXIDE GLYCERIN CETEARYL ALCOHOL DECYL OLEATE By- TYLENE GLYCOL CETYL ALCOHOL CETEA-",
+  "orientation_details": "{\"0\": {\"score\": 918.21, \"mode\": \"raw\", \"n\": 77, \"mean\": 74.84661132467532, \"anchor\": 0, \"ing\": 30, \"sep\": 18, \"txt\": \"fe res a'e ee tomes per weet. oF orm truce layer On Bry OF BOND van we for 10 ther ms tow rap the areas with firm een AQUA (WATER), KAO. LIN, CI77891 (TITANIUM DIOXIDE), GLYCERIN, CETEARYL ALCOHOL, DECYL OLEATE, By- TYLENE GLYCOL, CETYL ALCOHOL, CETEA- RYL GLUCOSIDE, PROPANEDIOL, CAFFEINE, PARFUM (FRAGRANCE), XANTHAN Gy CAPRYLYL GLYCOL, ETHYLHEXYLGLYCcE- RIN, CITRIC ACID, TETRASODIUM GLUTA. MATE D\"}, \"90\": {\"score\": 149.04, \"mode\": \"raw\", \"n\": 50, \"mean\": 44.71343206, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"Sse 35 Sea S= reSa on me pags Zemay aoer Io $¢ oad Obok ro zs ems Mg at CSp oz fake) KF) «4 m> Broge 3% me oF 2s ior <X (we OLZO oto 8s Ax<c ariog O= om 6a52 gre ae) it mo BS seg Orns road ee\"}, \"180\": {\"score\": 133.24, \"mode\": \"clahe\", \"n\": 57, \"mean\": 34.274757508771934, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"OSL \\\"3qIXOUGAH WAIOS “Oveixa OBWNTAN ‘GOV SINVXOUGAH"
+}

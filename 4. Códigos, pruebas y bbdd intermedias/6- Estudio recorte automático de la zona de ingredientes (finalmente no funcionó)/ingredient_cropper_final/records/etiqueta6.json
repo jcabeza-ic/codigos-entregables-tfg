@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta6.jpg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 833.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    34,
+    368,
+    458,
+    500
+  ],
+  "full_box": [
+    34,
+    368,
+    458,
+    500
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 2,
+  "words": 35,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.029,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "ENED YY PBA LAOVG HS ee en Recommended for dry skin and dehydratation processes Prevents the apperance of stretchmarks Aolcer sobre la piel seca tantas veces como 89 necesa Ingredients Prunus dulcis 100 fp sar",
+  "orientation_details": "{\"0\": {\"score\": 512.32, \"mode\": \"clahe\", \"n\": 56, \"mean\": 72.67485705357143, \"anchor\": 1, \"ing\": 6, \"sep\": 5, \"txt\": \"ACEITE DE ALMENDRAS Du! ALMOND OIL Prunus dulcis Aceite 100% natural, hidrata, suaviza aporta tersura ‘a0 la piel, indicado para pieles seces, de ratacién para prevenir ia de Recommended for cry skin and dehydration processes Prevents ‘the apperance of stretchmarks. Fear sobre fa pal seca, tantas veces como £68 85? Ingredients: Prunus dulcis (100%). ia sie\"}, \"90\": {\"score\": 43.6, \"mode\": \"raw\", \"n\": 12, \"mean\": 54.496580083333335, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ir oO os gz 38 Be ao o6 “§ Bax il Hi\"}, \"180\": {\"score\": 86.3, \"mode\": \"clahe\", \"n\": 27, \"mean\": 44.61174096296296, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"868 00 SEE \\\"E88 4S ogy eouRIedde oy), LORBIEIPAYOP PUB Aap 105 ‘sae ep Bred ep ‘gees Bred ‘jaid pe; eyode %OO| ayeoy snunig 110 GNOW1V Sc\"}, \"270\": {\"score\": 37.56, \"mode\": \"raw\", \"n\": 12, \"mean\": 46.94697316666667, \"anchor\": 0, \"ing\": 0, \"sep\": 0"
+}

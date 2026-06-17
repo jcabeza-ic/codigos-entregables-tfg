@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta17.webp",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "REVIEW",
+  "score": 57.0,
+  "source": "ocr_all_ing_lines",
+  "small_box": [
+    130,
+    326,
+    191,
+    372
+  ],
+  "full_box": [
+    130,
+    326,
+    191,
+    372
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 0,
+  "words": 4,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.167,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "AFM 24 va Seuch",
+  "orientation_details": "{\"0\": {\"score\": 174.6, \"mode\": \"clahe\", \"n\": 79, \"mean\": 32.01324267088607, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"—— arrest Reta oy 25 Ru ow anu re ano me sr at enn sean ba op Deere chit EES Sa Gn ones mer rhe et tn et oy ‘Weert Sense bat mens cert coe beter canara foal Eee Ets at pp te fer rie erga ees ahem ae ig ie na agua oa ‘cases aS rae ays se oe far oa fone et Sy 2m ay a0 Se NC igen co, na acute &, on faeries? buses S0@ii\"}, \"90\": {\"score\": 74.04, \"mode\": \"raw\", \"n\": 27, \"mean\": 41.133862888888885, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ay ft FH] gl atta Tae 1H iff Me fie ie iy iF Ha Hii is el Fee Se: wD ae il jl ie altel Hu! Bad\"}, \"180\": {\"score\": 185.58, \"mode\": \"clahe\", \"n\": 83, \"mean\": 32.99588724096385, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"1009 ees ane ended att ‘Tivos can ak Shave cro) at aes is 269 mag ne an ta eine ey Clea es ee Bane eS Sebel a) Taser na oy Ete, eee ne te pe tometer ee ake pay Sater aur se are tac seas re sa ot cee oes soe So Teeny ‘ae pelea ig "
+}

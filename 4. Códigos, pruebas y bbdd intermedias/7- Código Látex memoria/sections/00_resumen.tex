@@ -1,0 +1,40 @@
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+Cuando una persona lee la etiqueta de un alimento, normalmente puede
+reconocer al menos parte de sus ingredientes y hacerse una idea general
+de su composición. En cambio, al observar la lista de ingredientes de un
+cosmético, esa intuición suele desaparecer. Salvo términos muy comunes
+como \emph{Aqua}, muchos nombres INCI resultan difíciles de interpretar
+para un usuario sin conocimientos técnicos: conservantes, colorantes,
+fragancias, filtros o compuestos químicos aparecen en una nomenclatura
+normalizada, pero poco cercana. A esto se añade que la información útil
+sobre cada ingrediente no se encuentra en un único lugar, sino repartida
+entre glosarios, bases cosméticas y anexos regulatorios.
+
+Este Trabajo de Fin de Grado presenta el desarrollo de un prototipo de
+aplicación móvil orientado a ayudar al usuario a interpretar
+ingredientes cosméticos de forma clara y prudente. La aplicación parte
+del escaneo del código de barras del producto y contempla métodos
+alternativos para completar la información cuando no existe una lista de
+ingredientes disponible. Para ello, se ha desarrollado un frontend móvil
+con HTML, CSS, JavaScript y Capacitor, y un backend en Python con
+FastAPI que integra consulta de productos, caché local en SQLite,
+reconocimiento óptico de caracteres con Tesseract, preprocesado de
+imagen, resolución de ingredientes mediante un catálogo propio, búsqueda
+aproximada con RapidFuzz y revisión humana de ingredientes dudosos.
+
+La solución puede entenderse como un sistema de recuperación de
+información y generación de respuesta apoyado en inteligencia
+artificial. Durante el desarrollo se exploró un enfoque RAG basado en
+Qdrant y modelos de embeddings, pero finalmente se priorizó una
+recuperación más controlada mediante catálogo local, ya que los errores
+de OCR podían afectar a la búsqueda vectorial. De este modo, el sistema
+primero intenta identificar y estructurar correctamente los
+ingredientes, y después utiliza Gemini para generar una valoración final
+orientativa a partir de esa información. El resultado es un prototipo
+funcional que combina bases de datos, OCR, desarrollo móvil e
+inteligencia artificial, sin pretender sustituir una evaluación médica,
+dermatológica ni regulatoria oficial.
+
+\textbf{Palabras clave:} cosmética, INCI, OCR, Tesseract, FastAPI,
+Capacitor, RapidFuzz, Gemini, bases de datos, CosIng, Open Beauty Facts.

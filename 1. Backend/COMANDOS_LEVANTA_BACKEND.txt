@@ -1,0 +1,3 @@
+Primera consola: python -m uvicorn backend_api:app --host 0.0.0.0 --port 8000 --reload
+
+Segunda consola: ngrok http --url=altitude-vintage-grudging.ngrok-free.dev 8000

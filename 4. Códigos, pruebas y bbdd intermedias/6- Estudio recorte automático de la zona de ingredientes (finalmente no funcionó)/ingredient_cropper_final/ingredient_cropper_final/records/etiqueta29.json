@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta29.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "OK",
+  "score": 1434.0,
+  "source": "ocr_anchor+ocr_inci_window",
+  "small_box": [
+    37,
+    377,
+    743,
+    612
+  ],
+  "full_box": [
+    54,
+    548,
+    1081,
+    890
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 10,
+  "words": 74,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.008,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "Seonk--n.. et INSTRUGOES DE USO Escomeg eet EDA axahouBers rec nord. OY tPou. OE Escovar minuciosamente menos S2espor dia ou como indicadowehe os dentstaoupek ermine oe ir Sn tn echt ingredients Aqua Sorbitol ase Gam noe Calum Prophosphate edu au He Res crn Cum Sdn ee eS Myra Resin Extract Mentha Pi",
+  "orientation_details": "{\"0\": {\"score\": 758.24, \"mode\": \"raw\", \"n\": 78, \"mean\": 65.43108746153845, \"anchor\": 1, \"ing\": 15, \"sep\": 16, \"txt\": \"INST ma ep icado pelo seu di \\\"RUCOES DE Use co vo jent lentista Médico, Nepiéyex: OBop1 100 /orure de sodium /Conti vatpio/Contém: Fi lene: Fluoruro de sodio /Bevat: Naty mfluoride ingredients: Aqua, Sorbitol, Hydrated Sil ‘luoreto de. 1450 ppm F) Sulfate, Aroma, 4, Glycerin, Calci ium tesin PEG-12, Cellulose ‘Gum, Sodium Fluoride, Sod; Pyrophosphate, Sodium Louryt lium Saccharin, Commiphy ‘Mentha\"}, \"90\": {\"score\": 170.92, \"mode\": \"raw\", \"n\": 53, \"mean\": 48.37303496226415, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"b> Saw en WOH ee >: $§ AN ny 83 oe \\\\) oi a> we AR RNY Os se S& as <8 28 o3 8o $< 83 Ros os Si =5 gz FF as se 5. ws 22 #o se 38 Qe os as za Re 33 a8 BS Po eo a2. iii\"}, \"180\": {\"score\": 165.33, \"mode\": \"clahe\", \"n\": 56, \"mean\": 44.283713178571425, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"ae we Oe Ef £4 aa P92 SED) 52. 3001 SUI Si 29010 “092% 1D ‘auauor LSE} ‘"
+}

@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta14.png",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "raw",
+  "quality": "OK",
+  "score": 1318.0,
+  "source": "ocr_anchor",
+  "small_box": [
+    0,
+    0,
+    417,
+    400
+  ],
+  "full_box": [
+    0,
+    0,
+    417,
+    400
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 23,
+  "words": 62,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.02,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "09613 37 INGREDIENTS GLYCERIN TE ORANE BG ANATED POLYSORUTEE HONE ISOPROPYL LAUROYL NERCOSINATE Wer AMMONIUM OLY ACRYL DIMETHYLTAURANI AMMONIUM POLYAORYLOYLONETHVL TAIRKTE SILICA METHYL METHACRYLATE CROSSPOLYMER SODIUM HYDROXIDE Bw SALICYLIC ACID NYLON-12 ZINCPCA LINOLEIC ACID PENI AERYIHRINL TETRAD",
+  "orientation_details": "{\"0\": {\"score\": 416.71, \"mode\": \"raw\", \"n\": 48, \"mean\": 58.66055033333333, \"anchor\": 1, \"ing\": 6, \"sep\": 1, \"txt\": \"9613.37 INGREDIENTS AQU CYCLOHEXA ANI GLYCERIN )BUTENE NN NAM ROP |SOPRO AURANIDE iy \\\\4 ane AMMO! NUM POLY ACRYLATE SILIC Ae art ss OLYMER MM HYDROXIDE eZINCPCA® NYLON AERYTHRITNYL SALICYLIC LINOLE 1D “4 CAPRYLOYL GLYONE. POTISSUM ACID CAP ATES OLAMINE TE GLY CERYL ST LPH Fi, saben parabve'\"}, \"90\": {\"score\": 223.45, \"mode\": \"raw\", \"n\": 70, \"mean\": 47.23995418571428, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"SE 22 272 eo as cs eo es os SoRES So Do ere) ale ree aS os BOO oom bes} sz (ie BoB Ss om eee as mee AR ces Coal aoe ro oe B= =A ae ee <a om 2e=e ne Se Sa28 oD m= mas Sane me Ss ZEDES no ons 2a Baz Bas ez see x) 25 Bae ae Bs, =} mae 2a eZ me oo (te\"}, \"180\": {\"score\": 104.09, \"mode\": \"clahe\", \"n\": 35, \"mean\": 42.03711131428572, \"anchor\": 0, \"ing\": 0, \"sep\": 2, \"txt\": \"—_— VEE se Wa (uM goed \\\\S WK apne aes lov ode av NOLIOY \\\\d¢ 109, ow LN OWN oOo ON VOLS one TWAKWOVHL"
+}

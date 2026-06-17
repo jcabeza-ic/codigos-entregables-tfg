@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta19.webp",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 927.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    37,
+    102,
+    640,
+    293
+  ],
+  "full_box": [
+    37,
+    102,
+    640,
+    293
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 10,
+  "words": 45,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.0,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "ICIS TR ae ri SEHPERFUME NAOCOMEDOGENICO HIPOALERGENICO Formulado pare minimizar de alergia. fic Eanmolaocoon uma enidade que identifica produtosadequados pele sense cn lundénca eczema Pon CETYLALOOHOL GREDENTS AQUAYWATER TRIGLYCERIDE Loner Patan tole SeenON pay CERaADE Ne ce TLSUICERIN SODIUM LAURO",
+  "orientation_details": "{\"0\": {\"score\": 632.95, \"mode\": \"clahe\", \"n\": 63, \"mean\": 67.36994377777778, \"anchor\": 0, \"ing\": 20, \"sep\": 10, \"txt\": \"seca muito seca. ree! com ceramidas essenciais firma \\\\cido hialurénico, hidrata e: barreira cutanea protetora do rosto do corpo. tier: Aplicar generosamente sempre que precisar. Adaptado para adultos crancs. SEMPERFUME MADCOMEDOGENICO WIPOALERGENICO “Fermulado para minimizar os riscos de alergia. peers here que -AQUAWATER, GLYCERIN, CETEARYL ALCOHOL, CAPRYLIC/CAPRIC 2a PETROLATUM, DIMETHICONE, MET\"}, \"90\": {\"score\": 35.86, \"mode\": \"clahe\", \"n\": 12, \"mean\": 44.819653499999994, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"jue ty ty if ui Peli if Seach Ea ij jt iil\"}, \"180\": {\"score\": 129.61, \"mode\": \"raw\", \"n\": 42, \"mean\": 46.290960000000005, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"“Tr #909) apa: MNIGOSIO WNIOOS ‘NASON AS WNLY “OHOTTY moo ed ¢Sopenbope anb apepaue eun “eybuaye ap Sa2su So 224 ‘seveuo soynpe exed opeydepy esisaud anb asdwas “ods02 op op es0ja}0N0 eaugina e"
+}

@@ -1,0 +1,664 @@
+\chapter{Análisis de requisitos}\label{anuxe1lisis-de-requisitos}
+
+Una vez explicado el contexto del proyecto, toca concretar qué debe
+hacer realmente el sistema. Este capítulo nos servirá para pasar de la
+idea general a una descripción más ordenada de los requerimientos que
+debe cubrir el prototipo: quién lo utiliza, qué funciones debe ofrecer,
+qué información necesita manejar y qué límites debe respetar.
+
+Todavía no entramos en cómo se ha programado cada parte. Eso llegará en
+los capítulos de diseño e implementación. En este capítulo nuestro
+objetivo es dejar claro qué se espera del sistema antes de explicar cómo
+se construyó.
+
+\section{Actores del sistema}\label{actores-del-sistema}
+
+En este apartado, se consideran actores del sistema aquellas entidades
+externas que interactúan con el prototipo. Esto incluye tanto a personas
+como a servicios externos que envían o reciben información durante el
+análisis. En cambio, elementos como el frontend, el backend, el OCR, la
+caché SQLite o el catálogo local no se consideran actores, ya que forman
+parte interna del sistema desarrollado.
+
+Los actores identificados son los siguientes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Usuario final}: persona que utiliza la aplicación para
+  analizar un producto cosmético. Escanea el código de barras, aporta
+  una fotografía cuando es necesario, revisa ingredientes dudosos y
+  consulta la valoración final.
+\item
+  \textbf{Open Beauty Facts}: fuente externa abierta consultada por el
+  sistema para intentar recuperar información del producto a partir del
+  código de barras.
+\item
+  \textbf{Modelo generativo Gemini}: servicio externo de inteligencia
+  artificial que recibe información ya estructurada sobre los
+  ingredientes y genera una valoración final orientativa.
+\end{enumerate}
+
+\newpage
+
+\section{Requisitos funcionales}\label{requisitos-funcionales}
+
+Los requisitos funcionales describen las acciones que debe poder
+realizar el sistema. En este proyecto se han separado en tres grupos
+para que el análisis sea más claro: requisitos del flujo de usuario,
+requisitos internos de procesamiento y requisitos de revisión y
+resultado final:
+
+\subsection{Requisitos funcionales del flujo de
+usuario}\label{requisitos-funcionales-del-flujo-de-usuario}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.2000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.7800}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} & {\color{tableHeaderText}\bfseries Requisito} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+RF-01 & El sistema debe mostrar una pantalla inicial clara, centrada en
+el análisis mediante código de barras. \\
+\hline
+RF-02 & La pantalla inicial debe mostrar los últimos análisis
+realizados. \\
+\hline
+\rowcolor{tableRow}
+RF-03 & El usuario debe poder abrir el detalle de un análisis anterior
+desde la pantalla inicial. \\
+\hline
+RF-04 & El sistema debe iniciar el flujo principal mediante lectura de
+código de barras. \\
+\hline
+\rowcolor{tableRow}
+RF-05 & El usuario debe poder escanear el código de barras usando la
+cámara del dispositivo. \\
+\hline
+RF-06 & El usuario debe poder introducir manualmente el código de barras
+desde la pantalla de escaneo. \\
+\hline
+\rowcolor{tableRow}
+RF-07 & Si el escaneo falla, la cámara no está disponible o no se
+conceden permisos, el sistema debe permitir continuar mediante entrada
+manual. \\
+\hline
+RF-08 & El escaneo debe integrarse dentro de la propia interfaz de la
+aplicación. \\
+\hline
+\rowcolor{tableRow}
+RF-09 & Tras obtener un código de barras, el frontend debe enviarlo al
+backend para iniciar la consulta del producto. \\
+\hline
+RF-10 & Si no se encuentran ingredientes asociados al producto, el
+sistema debe mostrar una pantalla específica indicando que no se dispone
+de ingredientes. \\
+\hline
+\rowcolor{tableRow}
+RF-11 & En caso de no disponer de ingredientes, el sistema debe ofrecer
+un flujo alternativo para completar el producto mediante fotografía de
+la etiqueta INCI. \\
+\hline
+RF-12 & La cámara o la galería solo deben utilizarse dentro del flujo
+alternativo de OCR, no como entrada principal independiente. \\
+\hline
+\rowcolor{tableRow}
+RF-13 & El usuario debe poder seleccionar una imagen desde la cámara o
+desde la galería cuando se active el flujo OCR. \\
+\hline
+RF-14 & El usuario debe poder recortar manualmente la zona de
+ingredientes antes de enviarla al backend. \\
+\hline
+\rowcolor{tableRow}
+RF-15 & La pantalla de recorte debe permitir acercar la imagen, ajustar
+la zona seleccionada y cancelar la operación. \\
+\hline
+\caption{Requisitos funcionales asociados al flujo de usuario.}
+\label{tab:req-funcionales}\\
+\end{longtable}
+
+\subsection{Requisitos funcionales de procesamiento
+interno}\label{requisitos-funcionales-de-procesamiento-interno}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.2000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.7800}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} & {\color{tableHeaderText}\bfseries Requisito} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+RF-16 & El backend debe consultar primero la caché local antes de acudir
+a fuentes externas. \\
+\hline
+RF-17 & Si el producto no está en la caché local, el backend debe
+consultar Open Beauty Facts mediante el código de barras. \\
+\hline
+\rowcolor{tableRow}
+RF-18 & El backend debe devolver al frontend si el producto tiene
+ingredientes disponibles o si necesita completarse mediante OCR. \\
+\hline
+RF-19 & El backend debe ejecutar OCR sobre la imagen recortada de la
+etiqueta INCI. \\
+\hline
+\rowcolor{tableRow}
+RF-20 & El sistema debe limpiar el texto obtenido por OCR antes de
+intentar identificar ingredientes. \\
+\hline
+RF-21 & El sistema debe segmentar el texto OCR en posibles ingredientes
+individuales. \\
+\hline
+\rowcolor{tableRow}
+RF-22 & El motor de ingredientes debe comparar cada nombre detectado
+contra el catálogo local. \\
+\hline
+RF-23 & La resolución de ingredientes debe contemplar coincidencias
+exactas, alias y búsqueda aproximada. \\
+\hline
+\rowcolor{tableRow}
+RF-24 & El sistema debe asignar un nivel de confianza a cada ingrediente
+resuelto. \\
+\hline
+RF-25 & Los ingredientes con confianza insuficiente o con varias
+coincidencias posibles deben marcarse como dudosos. \\
+\hline
+\rowcolor{tableRow}
+RF-26 & El sistema debe mantener el estado del análisis mientras existan
+ingredientes pendientes de revisión. \\
+\hline
+RF-27 & Cuando la lista de ingredientes esté validada, el backend debe
+recuperar los registros completos de cada ingrediente. \\
+\hline
+\rowcolor{tableRow}
+RF-28 & El sistema debe construir un JSON compacto con la información
+necesaria para el modelo generativo. \\
+\hline
+RF-29 & El sistema debe enviar al modelo generativo solo los
+ingredientes identificados y sus registros asociados, no la base
+completa. \\
+\hline
+\rowcolor{tableRow}
+RF-30 & Si el análisis se completa mediante OCR y existe un código de
+barras asociado, el sistema debe guardar los ingredientes resueltos en
+la caché local. \\
+\hline
+RF-31 & El sistema debe guardar nombres canónicos o ingredientes
+validados, no textos dudosos procedentes directamente del OCR. \\
+\hline
+\caption{Requisitos funcionales asociados al procesamiento interno.}
+\label{tab:req-funcionales}\\
+\end{longtable}
+
+\newpage
+
+\subsection{Requisitos funcionales de revisión y resultado
+final}\label{requisitos-funcionales-de-revisiuxf3n-y-resultado-final}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.2000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.7800}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} & {\color{tableHeaderText}\bfseries Requisito} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+RF-32 & El usuario debe poder revisar los ingredientes dudosos uno a
+uno. \\
+\hline
+RF-33 & El sistema debe mostrar sugerencias cuando un ingrediente no
+pueda resolverse con total seguridad. \\
+\hline
+\rowcolor{tableRow}
+RF-34 & El usuario debe poder seleccionar una sugerencia cuando coincida
+con el ingrediente real. \\
+\hline
+RF-35 & El usuario debe poder marcar un texto detectado como ``no es un
+ingrediente''. \\
+\hline
+\rowcolor{tableRow}
+RF-36 & El usuario debe poder escribir manualmente un ingrediente solo
+cuando ninguna sugerencia sea correcta. \\
+\hline
+RF-37 & El texto introducido manualmente debe volver a pasar por el
+motor de resolución antes de aceptarse. \\
+\hline
+\rowcolor{tableRow}
+RF-38 & El sistema debe generar una valoración final estructurada
+mediante el modelo generativo. \\
+\hline
+RF-39 & La pantalla final debe mostrar que el análisis se ha
+completado. \\
+\hline
+\rowcolor{tableRow}
+RF-40 & La pantalla final debe indicar, cuando corresponda, que el
+producto queda asociado al código de barras. \\
+\hline
+RF-41 & La pantalla final debe mostrar el nivel de riesgo global en una
+zona visible. \\
+\hline
+\rowcolor{tableRow}
+RF-42 & La pantalla final debe mostrar puntuaciones visuales sobre el
+análisis realizado. \\
+\hline
+RF-43 & Al pulsar sobre una puntuación, el sistema debe mostrar una
+explicación breve de lo que representa. \\
+\hline
+\rowcolor{tableRow}
+RF-44 & La pantalla final debe mostrar comentarios, advertencias y
+limitaciones del análisis. \\
+\hline
+RF-45 & La pantalla final debe mostrar la lista de ingredientes
+analizados. \\
+\hline
+\rowcolor{tableRow}
+RF-46 & El usuario debe poder volver a la pantalla inicial desde el
+resultado final. \\
+\hline
+\caption{Requisitos funcionales asociados a la revisión y al resultado final.}
+\label{tab:req-funcionales-revision}\\
+\end{longtable}
+
+\newpage
+
+\section{Requisitos no funcionales}\label{requisitos-no-funcionales}
+
+Los requisitos no funcionales describen cómo debe comportarse el
+sistema. No representan funciones concretas, sino condiciones de calidad
+que deben cumplirse durante el uso del prototipo.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1300}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2200}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.6300}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} & {\color{tableHeaderText}\bfseries Requisito} & {\color{tableHeaderText}\bfseries Descripción} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+RNF-01 & Usabilidad móvil & La aplicación debe ser clara, sencilla y
+estar pensada para su uso en móvil. \\
+\hline
+RNF-02 & Flujo guiado & El sistema debe evitar ofrecer demasiadas
+opciones al inicio y debe guiar al usuario paso a paso. \\
+\hline
+\rowcolor{tableRow}
+RNF-03 & Robustez & El sistema debe ofrecer alternativas cuando fallen
+el escaneo, la consulta por código de barras, el OCR o la resolución
+automática. \\
+\hline
+RNF-04 & Trazabilidad & Cada ingrediente debe conservar información
+sobre su origen, estado, confianza y nombre resuelto. \\
+\hline
+\rowcolor{tableRow}
+RNF-05 & Prudencia & La valoración final debe ser orientativa y no debe
+presentar conclusiones médicas o regulatorias absolutas. \\
+\hline
+RNF-06 & Control de la IA & El modelo generativo no debe trabajar sobre
+texto libre sin validar, sino sobre registros ya recuperados de
+ingredientes identificados. \\
+\hline
+\rowcolor{tableRow}
+RNF-07 & Mantenibilidad & El backend debe separar sus responsabilidades
+en módulos diferenciados: API, OCR, preprocesado, motor de ingredientes,
+caché y scoring. \\
+\hline
+RNF-08 & Rendimiento & El sistema debe reducir la información enviada a
+la IA para evitar pasar datos innecesarios. \\
+\hline
+\rowcolor{tableRow}
+RNF-09 & Seguridad básica & Las claves y credenciales externas deben
+gestionarse fuera del código fuente. \\
+\hline
+RNF-10 & Configuración controlada & La conexión entre móvil y backend
+debe estar configurada de forma sencilla para pruebas, sin depender de
+que el usuario escriba manualmente la URL de conexión con el backend. \\
+\hline
+\rowcolor{tableRow}
+RNF-11 & Consistencia de datos & Los ingredientes guardados deben
+corresponderse con nombres resueltos o validados, no con lecturas OCR
+sin revisar. \\
+\hline
+RNF-12 & Extensibilidad & El sistema debe dejar abierta la posibilidad
+de incorporar perfiles personalizados en el futuro. \\
+\hline
+\caption{Requisitos no funcionales del sistema.}
+\label{tab:req-no-funcionales}\\
+\end{longtable}
+
+Los requisitos de seguridad y privacidad se plantean a nivel básico
+porque el sistema es un prototipo. Una versión de producción debería
+incorporar autenticación, gestión segura de imágenes, políticas de
+retención de datos, control de permisos, consentimiento informado,
+despliegue seguro y auditoría de acceso.
+
+\section{Requisitos de información}\label{requisitos-de-informaciuxf3n}
+
+Estos requisitos recogen los datos que usa el sistema: entradas del usuario, fuentes externas, catálogos locales y resultados.
+
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2600}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.6700}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Código} & {\color{tableHeaderText}\bfseries Dato} & {\color{tableHeaderText}\bfseries Uso} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+RI-01 & Código de barras & Identificar el producto y consultar caché
+local u Open Beauty Facts. \\
+\hline
+RI-02 & Información básica del producto & Mostrar nombre, marca, imagen
+o fuente cuando estén disponibles. \\
+\hline
+\rowcolor{tableRow}
+RI-03 & Lista de ingredientes del producto & Punto de partida del
+análisis cuando se obtiene desde caché u Open Beauty Facts. \\
+\hline
+RI-04 & Imagen de etiqueta INCI & Entrada para el flujo OCR cuando no
+hay ingredientes disponibles por código de barras. \\
+\hline
+\rowcolor{tableRow}
+RI-05 & Imagen recortada & Zona concreta enviada al backend para mejorar
+la lectura OCR. \\
+\hline
+RI-06 & Texto OCR bruto & Resultado inicial de la lectura automática de
+la etiqueta. \\
+\hline
+\rowcolor{tableRow}
+RI-07 & Ingredientes segmentados & Posibles ingredientes separados a
+partir del texto OCR. \\
+\hline
+RI-08 & Ingredientes canónicos & Ingredientes ya resueltos contra el
+catálogo local. \\
+\hline
+\rowcolor{tableRow}
+RI-09 & Nivel de confianza & Valor usado para decidir si un ingrediente
+se acepta automáticamente o pasa a revisión. \\
+\hline
+RI-10 & Estado de revisión & Indica si un ingrediente está aceptado,
+dudoso, omitido o corregido manualmente. \\
+\hline
+\rowcolor{tableRow}
+RI-11 & Decisiones del usuario & Selecciones realizadas durante la
+revisión de ingredientes dudosos. \\
+\hline
+RI-12 & Glosario INCI & Fuente de nombres de referencia para
+normalización e identificación. \\
+\hline
+\rowcolor{tableRow}
+RI-13 & Anexos regulatorios & Información regulatoria asociada a
+sustancias cosméticas. \\
+\hline
+RI-14 & Base CosIng ampliada & Registros cosméticos utilizados para
+aumentar la cobertura del catálogo. \\
+\hline
+\rowcolor{tableRow}
+RI-15 & Catálogo local unificado & Base interna usada para resolver
+ingredientes y recuperar registros completos. \\
+\hline
+RI-16 & Contexto para IA & Conjunto reducido de datos enviado
+al modelo generativo. \\
+\hline
+\rowcolor{tableRow}
+RI-17 & Caché SQLite & Almacenar productos consultados e ingredientes
+asociados a códigos de barras. \\
+\hline
+RI-18 & Estado temporal del análisis & Permitir continuar una revisión
+cuando existen ingredientes pendientes. \\
+\hline
+\rowcolor{tableRow}
+RI-19 & Salida estructurada de Gemini & Resultado final con
+puntuaciones, comentarios, advertencias y limitaciones. \\
+\hline
+RI-20 & Historial de últimos análisis & Mostrar en la pantalla inicial
+los análisis recientes y permitir volver a abrirlos. \\
+\hline
+\caption{Requisitos de información utilizados por el sistema.}
+\label{tab:req-informacion}\\
+\end{longtable}
+
+\section{Casos de uso}\label{casos-de-uso}
+
+Los casos de uso describen las principales interacciones entre los
+actores y el sistema. En este proyecto se han definido a partir del
+flujo real de la aplicación final, desde la pantalla inicial hasta la
+valoración generada al terminar el análisis.
+\begin{usecasegroup}
+\begin{usecase}{CU-01. Consultar pantalla inicial e historial reciente}{cu-01.-consultar-pantalla-inicial-e-historial-reciente}
+
+\usecaseactorone{Actor principal}{usuario}
+
+El usuario abre la aplicación y accede a la pantalla inicial. Desde ella
+puede iniciar un nuevo análisis mediante código de barras o consultar
+los últimos análisis realizados. Si pulsa sobre un análisis anterior, la
+aplicación debe abrir de nuevo la pantalla de detalle correspondiente.
+
+Este caso de uso permite que la aplicación no funcione solo como una
+herramienta de consulta puntual, sino también como un pequeño historial
+de productos ya analizados.
+
+\end{usecase}
+
+\begin{usecase}{CU-02. Analizar producto mediante código de barras}{cu-02.-analizar-producto-mediante-codigo-de-barras}
+
+\usecaseactortwo{Actor principal}{usuario}{Actor secundario}{Open Beauty Facts}
+
+El usuario inicia el análisis escaneando el código de barras del
+producto. La aplicación abre la cámara dentro de la propia interfaz y
+permite leer el código. Si el usuario prefiere introducirlo manualmente,
+o si la cámara falla, puede escribir el número del código de barras.
+
+Una vez obtenido el código, el frontend lo envía al backend. El backend
+consulta primero la caché local y, si el producto no está almacenado,
+consulta Open Beauty Facts. Si se encuentran ingredientes, el análisis
+puede continuar directamente. Si no se obtienen ingredientes, el sistema
+informa al usuario y ofrece completar el producto mediante fotografía de
+la etiqueta INCI.
+
+\end{usecase}
+
+\begin{usecase}{CU-03. Completar producto mediante fotografía de la etiqueta INCI}{cu-03.-completar-producto-mediante-fotografia-de-la-etiqueta-inci}
+
+\usecaseactorone{Actor principal}{usuario}
+
+Este caso de uso se activa cuando el producto no tiene ingredientes asociados al código de barras. La aplicación informa de que no se han encontrado y permite completarlos mediante una imagen de la etiqueta.
+
+El usuario puede hacer una foto o seleccionar una imagen de la galería. Después, recorta manualmente la zona donde aparece la lista INCI, para enviar al backend solo la parte relevante y reducir errores en el OCR.
+
+Una vez recibida la imagen recortada, el backend aplica OCR, limpia el texto obtenido y lo divide en posibles ingredientes.
+
+
+\end{usecase}
+
+\begin{usecase}{CU-04. Revisar ingredientes dudosos}{cu-04.-revisar-ingredientes-dudosos}
+
+\usecaseactorone{Actor principal}{usuario}
+
+Después del OCR o de la lectura de una lista de ingredientes, el motor
+intenta resolver cada nombre contra el catálogo local. Los ingredientes
+con coincidencia clara se aceptan automáticamente. En cambio, los
+ingredientes con baja confianza, varias coincidencias posibles o errores
+de lectura pasan a revisión.
+
+La aplicación muestra al usuario el ingrediente detectado y las
+sugerencias encontradas. El usuario puede aceptar una sugerencia, marcar
+que el texto no es un ingrediente o escribir manualmente el nombre
+correcto si ninguna opción coincide. En este último caso, el texto
+introducido no se acepta directamente, sino que vuelve a pasar por el
+motor de resolución para intentar asociarlo a un ingrediente real del
+catálogo.
+
+Este caso de uso es importante porque evita que el sistema trate como
+correctos ingredientes que proceden de una lectura dudosa.
+
+\end{usecase}
+
+\begin{usecase}{CU-05. Obtener valoración final}{cu-05.-obtener-valoracion-final}
+
+\usecaseactortwo{Actor principal}{usuario}{Actor secundario}{modelo generativo Gemini}
+
+Cuando no quedan ingredientes pendientes de revisión, el backend
+recupera los registros completos de los ingredientes validados de la
+base de datos de ingredientes. A partir de esa información construye un
+JSON compacto, que contiene únicamente los datos relevantes para el
+análisis.
+
+Ese JSON se envía al modelo generativo, que devuelve una valoración
+estructurada con puntuaciones, comentarios, advertencias y limitaciones.
+La IA no trabaja sobre la base completa ni sobre texto OCR sin validar,
+sino sobre ingredientes previamente identificados y revisados.
+
+\end{usecase}
+
+\begin{usecase}{CU-06. Consultar resultado del análisis}{cu-06.-consultar-resultado-del-analisis}
+
+\usecaseactorone{Actor principal}{usuario}
+
+Una vez terminado el análisis, la aplicación muestra la pantalla final.
+En ella se presenta el resultado de forma visual, con el nivel de riesgo
+global, puntuaciones del análisis, comentarios, advertencias y la lista
+de ingredientes analizados.
+
+El usuario puede pulsar sobre las puntuaciones para ver una explicación
+breve de lo que representa cada una. Además, puede volver a la pantalla
+inicial para iniciar otro análisis o consultar otro producto del
+historial.
+
+\end{usecase}
+\end{usecasegroup}
+\vspace{-0.4em}
+\captionof{table}{Casos de uso principales de la aplicación.}
+\label{tab:casos-uso}
+\vspace{1em}
+
+\section{Priorización de
+requisitos}\label{priorizaciuxf3n-de-requisitos}
+
+Los requisitos se priorizaron según su importancia para que el prototipo
+pudiera funcionar bien. No todos los requisitos tienen el mismo peso:
+algunos son imprescindibles para que exista el flujo básico, mientras
+que otros mejoran la experiencia, la claridad o la posibilidad de
+ampliar el sistema en el futuro.
+\begin{prioritygroup}
+
+\begin{prioritybox}{Imprescindibles}
+\prioritycontent
+{\rflist{RF-04, RF-05, RF-06, RF-07, RF-09, RF-10, RF-11, RF-16, RF-17, RF-18, RF-19, RF-20, RF-21, RF-22, RF-23, RF-25, RF-27, RF-28, RF-30, RF-31, RF-32, RF-33, RF-34, RF-35, RF-36, RF-37, RF-38, RF-41, RF-44, RF-45}}
+{Sin estos requisitos no se puede completar el análisis del producto: obtener el código, recuperar o completar ingredientes, resolverlos, revisarlos y generar la valoración final.}
+\end{prioritybox}
+
+\begin{prioritybox}{Importantes}
+\prioritycontent
+{\rflist{RF-01, RF-02, RF-03, RF-08, RF-12, RF-13, RF-14, RF-15, RF-24, RF-26, RF-29, RF-39, RF-40, RF-42, RF-43, RF-46}}
+{Mejoran la experiencia real de uso, la trazabilidad, la robustez del flujo y la presentación del resultado. No todos son estrictamente necesarios para que el análisis exista, pero sí para que el prototipo sea usable y coherente.}
+\end{prioritybox}
+
+\begin{prioritybox}{Deseables}
+\prioritycontent
+{Mejoras visuales avanzadas, animaciones en las gráficas, histórico más completo, consulta detallada de cada ingrediente, edición avanzada de ingredientes desde la pantalla final y automatización de actualizaciones de datos.}
+{Aportan valor al producto, pero pueden posponerse sin impedir el funcionamiento del prototipo.}
+\end{prioritybox}
+
+\begin{prioritybox}{Fuera de alcance}
+\prioritycontent
+{Registro de usuarios, perfiles personalizados, almacenamiento seguro de imágenes, despliegue productivo, panel de administración y validación clínica o dermatológica.}
+{Requieren más desarrollo, medidas de privacidad, seguridad, mantenimiento y validación adicional. Se consideran líneas futuras.}
+\end{prioritybox}
+
+\end{prioritygroup}
+\vspace{-0.4em}
+\captionof{table}{Priorización de requisitos del proyecto.}
+\label{tab:priorizacion-requisitos}
+\vspace{1em}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.60\textheight,keepaspectratio]{figures/diagramaCU.png}
+  \caption{Diagrama de casos de uso.}
+  \label{fig:diagrama-casos-uso}
+  \end{figure}
+
+\newpage
+
+\section{Trazabilidad entre objetivos, requisitos y casos de
+uso}\label{trazabilidad-entre-objetivos-requisitos-y-casos-de-uso}
+
+Se ha incluido este apartado porque la trazabilidad permite comprobar que los objetivos iniciales se concretan en requisitos, casos de uso y pruebas, evitando que las partes del prototipo queden aisladas.
+
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3700}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2800}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3200}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Objetivo del proyecto} & {\color{tableHeaderText}\bfseries Requisitos relacionados} & {\color{tableHeaderText}\bfseries Casos de uso} & {\color{tableHeaderText}\bfseries Pruebas asociadas} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Recopilar, limpiar e integrar fuentes de datos cosméticas y
+regulatorias. & RF-22, RF-23, RF-27, RI-12 a RI-15, RNF-07
+& CU-04, CU-05 & Pruebas del catálogo y comprobación de registros
+recuperados. \\
+\hline
+Construir una base local capaz de resolver ingredientes frente a nombres
+de referencia. & RF-20 a RF-25, RI-07 a RI-09, RNF-04 & CU-03, CU-04 & Pruebas del motor de ingredientes y
+búsqueda aproximada. \\
+\hline
+\rowcolor{tableRow}
+Implementar un flujo principal basado en código de barras. & RF-04 a RF-07, RF-09, RF-16 a RF-18, RI-01 a RI-03,
+RI-17 & CU-02 & Pruebas de backend, consulta por código de barras e
+integración móvil-backend. \\
+\hline
+Permitir completar productos sin ingredientes mediante fotografía de
+etiqueta INCI. & RF-10 a RF-15, RF-19, RI-04 a RI-06 & CU-03 & Pruebas de OCR, recorte de imagen y flujo
+frontend-backend. \\
+\hline
+\rowcolor{tableRow}
+Gestionar errores de OCR e ingredientes dudosos mediante revisión
+humana. & RF-25, RF-26, RF-32 a RF-37, RI-09 a RI-11, RNF-03, RNF-04 & CU-04 & Pruebas de revisión de
+ingredientes, casos dudosos y corrección manual controlada. \\
+\hline
+Guardar ingredientes resueltos asociados al código de barras para
+reutilizarlos. & RF-16, RF-30, RF-31, RI-01, RI-08, RI-17, RNF-11 &
+CU-02, CU-03, CU-05 & Pruebas de caché SQLite y reutilización de
+productos completados. \\
+\hline
+\rowcolor{tableRow}
+Generar una valoración final mediante inteligencia artificial sobre
+datos validados. & RF-27 a RF-29, RF-38, RF-41, RF-44, RI-16,
+RI-19, RNF-05, RNF-06, RNF-08 & CU-05, CU-06 & Pruebas del scorer,
+estructura JSON y salida generada. \\
+\hline
+Presentar una interfaz móvil clara y guiada. & RF-01 a RF-03,
+RF-08, RF-39, RF-40, RF-42, RF-43, RF-45, RF-46, RNF-01, RNF-02 & CU-01,
+CU-02, CU-06 & Pruebas de frontend, navegación, historial y pantalla de
+resultado. \\
+\hline
+\rowcolor{tableRow}
+Validar el prototipo mediante pruebas de datos, OCR, backend, frontend e
+integración. & Conjunto completo de RF, RNF y RI & CU-01 a CU-06 &
+Pruebas unitarias, pruebas manuales, pruebas de integración y casos
+completos de análisis. \\
+\hline
+\caption{Trazabilidad entre objetivos, requisitos, casos de uso y pruebas asociadas.}
+\label{tab:riesgos-mitigaciones}\\
+\end{longtable}
+
+Con esto mostramos que el sistema no se limita a llamar a una IA. Antes debe obtener el producto, completar ingredientes, resolver nombres, gestionar errores y validar la información. Solo entonces la valoración final tiene sentido.
+

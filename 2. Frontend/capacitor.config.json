@@ -1,0 +1,18 @@
+{
+  "appId": "com.tfgversion2.app",
+  "appName": "TFG-V2",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true,
+    "allowNavigation": [
+      "altitude-vintage-grudging.ngrok-free.dev",
+      "192.168.0.16",
+      "192.168.0.16:8000"
+    ]
+  }
+}

@@ -1,0 +1,926 @@
+\chapter[Planificación y gestión del proyecto]{Planificación y gestión del\\proyecto}
+\label{planificaciuxf3n-y-gestiuxf3n-del-proyecto}
+
+Después de presentar la idea general del trabajo, necesitamos explicar
+cómo se organizó su desarrollo. Este capítulo no entra todavía en los
+detalles técnicos del prototipo, sino que se centra en el recorrido
+seguido para llegar hasta él: las fases planteadas, los recursos
+utilizados, la estimación de costes, los riesgos previstos y los cambios
+que fueron apareciendo durante el proyecto.
+
+La planificación es especialmente importante en este TFG porque el
+desarrollo no siguió un camino completamente lineal. Algunas decisiones
+iniciales tuvieron que ajustarse, se exploraron alternativas que
+finalmente no llegaron al prototipo final y fue necesario adaptar el
+alcance al tiempo disponible. Por eso, este capítulo ayuda a entender no
+solo cómo se pensó organizar el trabajo, sino también cómo fue
+evolucionando hasta convertirse en la solución que se describe en los
+capítulos posteriores.
+
+\section{Metodología de trabajo}\label{metodologuxeda-de-trabajo}
+
+La metodología seguida fue iterativa e incremental. No se aplicó una
+metodología formal estricta, como Scrum, sino una forma de trabajo
+práctica basada en avanzar por versiones pequeñas, probar cada idea y
+ajustar el diseño según los resultados obtenidos. Este enfoque se
+relaciona con los modelos iterativos e incrementales de desarrollo
+software, en los que el sistema se construye mediante ciclos sucesivos
+de mejora y validación
+\autocite{sebok_incremental,ibm_iterative_development}.
+
+Este planteamiento resultó adecuado porque el proyecto combinaba varias
+partes con incertidumbre: integración de datos, OCR sobre imágenes
+reales, desarrollo móvil, backend e inteligencia artificial. En lugar de
+cerrar una arquitectura definitiva desde el principio, se fueron
+construyendo partes pequeñas, probándolas con ejemplos reales y
+corrigiendo el camino según los resultados obtenidos.
+
+El trabajo se desarrolló por capas. Primero se recopilaron y limpiaron
+fuentes de datos. Después se prepararon bases intermedias y se
+exploraron mecanismos de recuperación de información. Más adelante se
+priorizó la identificación fiable de ingredientes mediante catálogo
+local y búsqueda aproximada. Finalmente se integraron el backend, el
+frontend, el flujo por código de barras, el OCR y la generación de la
+valoración final.
+
+En la práctica, la metodología se apoyó en una dinámica sencilla:
+plantear una hipótesis técnica, construir una prueba, comprobar si
+funcionaba con datos reales y decidir si mantenerla, corregirla o
+descartarla. Esta forma de trabajo permitió reducir incertidumbre poco a
+poco y explica algunas decisiones importantes del proyecto, como el
+abandono del RAG como núcleo del sistema o el descarte del recorte
+automático como mecanismo principal.
+
+\section{Fases del proyecto}\label{fases-del-proyecto}
+
+Las fases del proyecto no fueron completamente lineales. Aunque al
+principio se planteó una idea general basada en una aplicación con
+inteligencia artificial y recuperación de información, el desarrollo fue
+cambiando a medida que se construían pruebas reales. Por ello, en este
+apartado se describen las fases que finalmente marcaron el trabajo
+realizado. La planificación inicial se recoge en el apartado 2.3, y las
+diferencias entre lo previsto y lo que realmente ocurrió se analizan
+posteriormente en el apartado 2.7.
+
+\begin{phasegroup}
+\begin{phasebox}{1. Definición inicial del proyecto}{Noviembre 2025}
+\phasecontent
+{Plantear la idea de una aplicación para interpretar cosméticos mediante bases de datos e IA.}
+{Primera definición del problema, alcance inicial y fuentes necesarias.}
+\end{phasebox}
+
+\begin{phasebox}{2. Estudio de anexos y estructura de datos}{Noviembre 2025 -- febrero 2026}
+\phasecontent
+{Comprender las columnas de los anexos cosméticos y decidir qué información conservar.}
+{Primeros scripts de lectura, limpieza y homogeneización de ficheros.}
+\end{phasebox}
+
+\begin{phasebox}{3. Limpieza y normalización regulatoria}{Febrero -- marzo 2026}
+\phasecontent
+{Resolver problemas de formato, nombres, CAS, EC, nulos, listas y referencias internas.}
+{Bases regulatorias intermedias más limpias y preparadas para integración.}
+\end{phasebox}
+
+\begin{phasebox}{4. Extracción y limpieza de CosIng ampliado}{Marzo -- abril 2026}
+\phasecontent
+{Obtener una base cosmética amplia cuando no existía una descarga directa única.}
+{Base ampliada cercana a 36.000 registros y procesos de limpieza asociados.}
+\end{phasebox}
+
+\begin{phasebox}{5. Construcción de documentos para RAG}{Abril -- mayo 2026}
+\phasecontent
+{Convertir los registros en documentos consultables y probar recuperación semántica.}
+{Documentos vectorizables y primeras pruebas con embeddings y Qdrant.}
+\end{phasebox}
+
+\begin{phasebox}{6. Cambio de enfoque hacia catálogo local}{Mayo 2026}
+\phasecontent
+{Priorizar la identificación fiable de ingredientes frente a la recuperación semántica directa.}
+{Catálogo local de ingredientes y motor de resolución basado en coincidencias.}
+\end{phasebox}
+
+\begin{phasebox}{7. OCR y tratamiento de etiquetas reales}{Mayo -- junio 2026}
+\phasecontent
+{Extraer ingredientes desde fotografías de etiquetas INCI reales.}
+{Preprocesado de imagen, pruebas con Tesseract y descarte del recorte automático como solución principal.}
+\end{phasebox}
+
+\begin{phasebox}{8. Motor fuzzy y revisión humana}{Mayo -- junio 2026}
+\phasecontent
+{Corregir errores de OCR y gestionar ingredientes dudosos.}
+{Uso de RapidFuzz, umbrales de confianza y flujo de revisión ingrediente a ingrediente.}
+\end{phasebox}
+
+\begin{phasebox}{9. Backend y scoring con IA}{Mayo -- junio 2026}
+\phasecontent
+{Integrar OCR, catálogo, revisión, caché y valoración final.}
+{Backend FastAPI funcional con pipeline de análisis y generación de salida estructurada mediante Gemini.}
+\end{phasebox}
+
+\begin{phasebox}{10. Frontend móvil y flujo de usuario}{Junio 2026}
+\phasecontent
+{Crear una interfaz móvil sencilla para usar el sistema completo.}
+{Frontend HTML/CSS/JavaScript empaquetable con Capacitor.}
+\end{phasebox}
+
+\begin{phasebox}{11. Integración final y pruebas}{Junio 2026}
+\phasecontent
+{Unir frontend, backend, código de barras, OCR, revisión e IA.}
+{Prototipo funcional validado con pruebas limitadas y documentación de limitaciones.}
+\end{phasebox}
+\end{phasegroup}
+\vspace{-0.4em}
+\captionof{table}{Relación entre fases del proyecto y resultados obtenidos.}
+\label{tab:fases-proyecto}
+\vspace{1em}
+La primera fase consistió en convertir la idea inicial en un problema técnico abordable: crear una aplicación capaz de valorar cosméticos a partir de sus ingredientes. Aunque al principio no estaban cerrados el flujo de usuario ni la arquitectura, sí se tomaron decisiones clave: usar información cosmética oficial, crear una base propia y recurrir a IA solo con suficiente contexto.
+
+Después, el trabajo se centró en los datos regulatorios. Fue necesario entender qué información contenían los anexos, qué columnas eran útiles y cómo unificar estructuras no preparadas para un sistema automático. Esta fase incluyó limpiar nulos, normalizar listas, tratar campos CAS y EC, revisar nombres químicos y resolver filas con varias sustancias o referencias internas.
+
+También se trabajó en la obtención y limpieza de registros CosIng. Se automatizó la extracción de la base completa de ingredientes cosméticos, lo que amplió la cobertura, pero obligó a tratar campos vacíos, separadores HTML, valores repetidos y restricciones fragmentadas. El resultado fue una base más completa, integrada con el glosario y los anexos.
+
+Más adelante se probó la recuperación documental. Se prepararon documentos para RAG, se generaron embeddings y se hicieron pruebas con Qdrant. Aunque permitía recuperar información relevante con consultas de texto, mostró una limitación importante: si el texto venía de OCR con errores, el contexto podía ser poco fiable. Por eso, el proyecto cambió de enfoque.
+
+Desde entonces se priorizó un catálogo local y un motor de resolución más controlado. En lugar de buscar documentos similares, el sistema identifica primero el ingrediente leído. Para ello, se creó un catálogo unificado capaz de segmentar texto, normalizar nombres, buscar coincidencias exactas, aplicar búsqueda aproximada y marcar ingredientes dudosos cuando la confianza era baja.
+
+La fase de OCR se desarrolló en paralelo. Se probaron técnicas de preprocesado, configuraciones de Tesseract y el recorte automático de la zona de ingredientes. Sin embargo, esta última opción se descartó por no ser robusta. Finalmente, se decidió que el usuario seleccionara manualmente la zona, dejando al backend la extracción y resolución del texto.
+
+Con los datos, el OCR y el motor definidos, se desarrolló el backend. Este flujo recibe una imagen o información del producto, aplica OCR si hace falta, resuelve ingredientes, gestiona dudas, construye un JSON compacto y genera una valoración mediante la API de Gemini. Además, se añadió consulta por código de barras, caché local con SQLite y almacenamiento de productos procesados.
+
+Por último, se desarrolló el frontend móvil con HTML, CSS y JavaScript, empaquetado con Capacitor. La interfaz cubre el flujo real de uso: escanear un código de barras, recurrir a una fotografía si no hay ingredientes, recortar la etiqueta, revisar dudas y visualizar el resultado. También se resolvieron problemas de comunicación entre móvil y backend con Capacitor y ngrok.
+
+En conjunto, el proyecto evolucionó desde una idea centrada en RAG hacia un prototipo más controlado, basado en identificar ingredientes, aplicar búsqueda aproximada, incorporar revisión humana y usar IA solo en la valoración final. Este cambio permitió adaptar mejor el sistema a los errores reales del OCR, a la calidad de los datos y al tiempo disponible.
+
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=7mm and 7mm]
+\tikzset{
+  fase/.style={
+    draw,
+    rounded corners=3pt,
+    fill=blue!6,
+    align=center,
+    minimum height=10mm,
+    text width=28mm,
+    font=\footnotesize
+  },
+  enlace/.style={-Latex, thick, draw=gray!70}
+}
+\node[fase] (n1) {Idea inicial};
+\node[fase, right=of n1] (n2) {Fuentes y anexos};
+\node[fase, right=of n2] (n3) {Limpieza};
+\node[fase, right=of n3] (n4) {CosIng ampliado};
+\node[fase, right=of n4] (n5) {Pruebas RAG};
+\node[fase, below=12mm of n5] (n6) {Catálogo local};
+\node[fase, left=of n6] (n7) {OCR y revisión};
+\node[fase, left=of n7] (n8) {Backend};
+\node[fase, left=of n8] (n9) {Frontend móvil};
+\node[fase, left=of n9] (n10) {Integración final};
+\draw[enlace] (n1) -- (n2);
+\draw[enlace] (n2) -- (n3);
+\draw[enlace] (n3) -- (n4);
+\draw[enlace] (n4) -- (n5);
+\draw[enlace] (n5) -- (n6);
+\draw[enlace] (n6) -- (n7);
+\draw[enlace] (n7) -- (n8);
+\draw[enlace] (n8) -- (n9);
+\draw[enlace] (n9) -- (n10);
+\end{tikzpicture}%
+}
+\caption{Evolución del proyecto desde la idea inicial hasta la integración final.}
+\label{fig:evolucion-proyecto}
+\end{figure}
+
+\newpage
+
+\section{Planificación temporal
+inicial}\label{planificaciuxf3n-temporal-inicial}
+
+La planificación temporal inicial se planteó con una idea clara:
+antes de construir una aplicación completa, era necesario crear una base
+de conocimiento sólida sobre ingredientes cosméticos. En ese momento, el
+proyecto estaba más centrado en los datos que en la interfaz final. La
+prioridad era recopilar fuentes fiables, limpiarlas, estructurarlas y
+probar si un sistema RAG podía servir como núcleo del análisis.
+
+La intención inicial era avanzar desde la base de datos hacia la IA: preparar las fuentes regulatorias, convertirlas en documentos para recuperación semántica, vectorizarlas con embeddings y almacenarlas en Qdrant. El backend y el frontend quedaban para una fase posterior, como apoyo para demostrar el funcionamiento.
+
+
+La siguiente tabla resume esa planificación inicial, antes de conocer los
+problemas prácticos que aparecerían después con la normalización de datos,
+el OCR, la búsqueda aproximada y la revisión humana.
+
+
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.22}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.20}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.58}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Fase prevista} &
+{\color{tableHeaderText}\bfseries Periodo estimado} &
+{\color{tableHeaderText}\bfseries Planteamiento inicial} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+Análisis inicial &
+nov. 2025 &
+Estudiar el problema, revisar las fuentes disponibles y definir una primera idea de aplicación para fijar el alcance inicial del TFG. \\
+\hline
+
+Recopilación de fuentes &
+dic. 2025 &
+Reunir los anexos regulatorios, el glosario de ingredientes y otras fuentes cosméticas útiles para empezar a construir la base de datos. \\
+\hline
+
+\rowcolor{tableRow}
+Limpieza y normalización &
+dic. 2025 -- feb. 2026 &
+Preparar y limpiar los datos para que pudieran ser útiles, dejando bases intermedias en formatos JSON y JSONL. \\
+\hline
+
+Construcción de documentos &
+feb. -- mar. 2026 &
+Convertir los registros en documentos textuales preparados para ser consultados por el sistema RAG. \\
+\hline
+
+\rowcolor{tableRow}
+Vectorización y base vectorial &
+mar. -- abr. 2026 &
+Generar embeddings y probar una base vectorial para recuperar información relacionada con cada consulta. \\
+\hline
+
+Prototipo RAG &
+abr. 2026 &
+Unir la recuperación de documentos con inteligencia artificial para obtener una primera versión capaz de responder usando la información recuperada. \\
+\hline
+
+\rowcolor{tableRow}
+Backend básico &
+may. 2026 &
+Crear una API inicial para que una aplicación externa pudiera consultar el sistema. \\
+\hline
+
+Interfaz demostrativa &
+may. -- jun. 2026 &
+Construir una interfaz móvil o web sencilla para probar el flujo completo de uso. \\
+\hline
+
+\rowcolor{tableRow}
+Pruebas y memoria &
+jun. 2026 &
+Probar el funcionamiento del prototipo, documentar las decisiones tomadas y preparar la entrega final. \\
+\hline
+\caption{Planificación temporal inicial.}
+\label{tab:planificacion-inicial}\\
+\end{longtable}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/EDT.png}
+  \caption{Estructura de Desglose del Trabajo del proyecto.}
+  \label{fig:edt-proyecto}
+  \end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Gantt.png}
+  \caption{Diagrama de Gantt.}
+  \label{fig:gantt-proyecto}
+  \end{figure}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.28}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.57}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.15}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Bloque de trabajo} &
+{\color{tableHeaderText}\bfseries Descripción resumida} &
+{\color{tableHeaderText}\bfseries Horas estimadas} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+Gestión y planificación &
+Definición del alcance, organización inicial, revisión de objetivos y reajustes del proyecto. &
+12 h \\
+\hline
+
+Estudio de fuentes cosméticas y regulatorias &
+Análisis inicial de INCI, CosIng, anexos regulatorios y estructura de las fuentes disponibles. &
+14 h \\
+\hline
+
+\rowcolor{tableRow}
+Limpieza de anexos y generación de JSONL &
+Procesamiento de anexos, selección de columnas, normalización de campos, limpieza de nulos y generación de salidas estructuradas. &
+28 h \\
+\hline
+
+Glosario, CosIng ampliado y catálogo local &
+Preparación del glosario INCI, extracción de registros CosIng ampliados y construcción del catálogo local unificado. &
+28 h \\
+\hline
+
+\rowcolor{tableRow}
+Normalización avanzada de registros &
+Tratamiento de identificadores CAS/EC, registros con varias sustancias, estructuras indexadas y restricciones regulatorias complejas. &
+18 h \\
+\hline
+
+Exploración RAG con embeddings y Qdrant &
+Preparación de documentos para recuperación, vectorización, pruebas con Qdrant, embeddings y primeras consultas con IA. &
+28 h \\
+\hline
+
+\rowcolor{tableRow}
+Motor de ingredientes y búsqueda aproximada &
+Segmentación de listas INCI, normalización de nombres, alias, variantes OCR, RapidFuzz y gestión de ingredientes dudosos. &
+26 h \\
+\hline
+
+OCR, preprocesado y revisión visual &
+Pruebas con Tesseract, mejora de imagen, problemas de orden de lectura, recorte, resaltado y apoyo a la revisión humana. &
+30 h \\
+\hline
+
+\rowcolor{tableRow}
+Backend FastAPI y pipeline de análisis &
+Integración de OCR, motor de ingredientes, revisión humana, estados pendientes, JSON compacto y scoring con Gemini. &
+30 h \\
+\hline
+
+Código de barras, Open Beauty Facts y caché &
+Consulta por código de barras, almacenamiento en SQLite, recuperación externa y asociación de ingredientes al producto. &
+10 h \\
+\hline
+
+\rowcolor{tableRow}
+Frontend móvil con Capacitor &
+Desarrollo de pantallas, escaneo, fallback OCR, recorte, revisión de ingredientes y visualización del resultado final. &
+24 h \\
+\hline
+
+Integración y comunicación móvil-backend &
+Conexión entre frontend y backend, pruebas en dispositivo, configuración de entorno y uso de ngrok. &
+8 h \\
+\hline
+
+\rowcolor{tableRow}
+Pruebas y depuración &
+Validación de datos, OCR, motor fuzzy, backend, frontend, código de barras, IA e integración extremo a extremo. &
+18 h \\
+\hline
+
+Redacción y revisión de la memoria &
+Redacción, reestructuración, revisión de capítulos, tablas, figuras, anexos y ajustes finales del documento. &
+45 h \\
+\hline
+
+\textbf{Total estimado} &
+ &
+\textbf{319 h} \\
+\hline
+\caption{Estimación de horas invertidas por bloque de trabajo.}
+\label{tab:estimacion-horas}
+\end{longtable}
+
+
+Esta planificación era razonable como punto de partida, pero todavía
+asumía que el principal reto sería recuperar buena información desde una
+base documental. Con el avance del proyecto se comprobó que el problema
+era más complejo: no bastaba con tener documentos bien preparados, sino
+que antes había que identificar correctamente cada ingrediente,
+especialmente cuando procedía de una fotografía y podía contener errores
+de OCR. Por ello, la planificación inicial sirvió como guía, pero tuvo
+que adaptarse a una solución más controlada basada en catálogo local,
+búsqueda aproximada y revisión humana.
+
+\newpage
+
+\section{Recursos utilizados}\label{recursos-utilizados}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1800}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2400}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.6300}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Categoría} & {\color{tableHeaderText}\bfseries Recurso} & {\color{tableHeaderText}\bfseries Uso en el proyecto} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Lenguaje principal & Python & Fue el lenguaje principal del backend y de
+los scripts de limpieza, procesamiento de datos, OCR, motor de
+ingredientes, caché y scoring. \\
+\hline
+Procesamiento de datos & pandas, JSON, JSONL & Se utilizaron para leer,
+transformar y guardar las bases intermedias durante la preparación del
+catálogo de ingredientes. \\
+\hline
+\rowcolor{tableRow}
+API backend & FastAPI \autocite{fastapi_docs} & Permitió construir los
+endpoints del backend y conectar de forma ordenada los distintos módulos
+del sistema. \\
+\hline
+Servidor local & Uvicorn \autocite{uvicorn_docs} & Se empleó para
+ejecutar el backend en local durante el desarrollo y las pruebas. \\
+\hline
+\rowcolor{tableRow}
+Frontend & HTML, CSS, JavaScript & Sirvieron para desarrollar la
+interfaz de usuario, incluyendo el recorte de imagen, la revisión de
+ingredientes y la visualización de resultados. \\
+\hline
+Empaquetado móvil & Capacitor \autocite{capacitor_docs} & Se utilizó
+para adaptar el frontend web y poder probarlo como aplicación móvil
+híbrida. \\
+\hline
+\rowcolor{tableRow}
+OCR & Tesseract, pytesseract \autocite{tesseract_docs,pytesseract_docs}
+& Permitieron extraer texto desde fotografías de etiquetas INCI. \\
+\hline
+Procesamiento de imagen & OpenCV, Pillow
+\autocite{opencv_docs,pillow_docs} & Se usaron para preparar las
+imágenes antes del OCR y mejorar la lectura del texto. \\
+\hline
+\rowcolor{tableRow}
+Búsqueda aproximada & RapidFuzz \autocite{rapidfuzz_docs} & Se incorporó
+para comparar ingredientes aunque hubiera errores de OCR, variantes de
+escritura o pequeñas diferencias en los nombres. \\
+\hline
+Base de datos local & SQLite & Se utilizó como caché de productos
+consultados y para guardar ingredientes asociados a códigos de
+barras. \\
+\hline
+\rowcolor{tableRow}
+Fuente externa & Open Beauty Facts \autocite{openbeautyfacts_database} &
+Se consultó como fuente abierta para recuperar productos cosméticos a
+partir del código de barras. \\
+\hline
+Recuperación vectorial exploratoria & Qdrant, embeddings
+\autocite{qdrant_docs} & Se emplearon en las pruebas iniciales de
+recuperación semántica y enfoque RAG, aunque no quedaron como núcleo
+final del sistema. \\
+\hline
+\rowcolor{tableRow}
+IA generativa & Gemini \autocite{gemini_structured_output} & Se utilizó
+para generar una valoración final estructurada a partir de los
+ingredientes ya identificados y validados. \\
+\hline
+Exposición temporal del backend & ngrok \autocite{ngrok_docs} & Permitió
+acceder al backend local desde el móvil durante las pruebas sin depender
+únicamente de la red local. \\
+\hline
+\rowcolor{tableRow}
+Pruebas y depuración & Swagger UI, navegador, herramientas de desarrollo
+& Ayudaron a comprobar endpoints, revisar respuestas del backend y
+depurar el flujo completo de la aplicación. \\
+\hline
+\caption{Recursos utilizados durante el desarrollo del proyecto.}
+\label{tab:recursos-utilizados}\\
+\end{longtable}
+
+\section{Estimación de costes}\label{estimaciuxf3n-de-costes}
+
+Después de definir la planificación y los recursos utilizados, se
+realiza una estimación económica del proyecto. La intención de este
+apartado es valorar cuánto podría costar un desarrollo de este tipo si
+se trasladara a un entorno profesional.
+
+Para ello, se han separado los costes en cuatro bloques: personal,
+hardware, software y servicios, y costes indirectos. Los costes de
+personal se han estimado a partir de perfiles habituales del sector
+tecnológico en España, tomando como referencia guías salariales y
+comparadores del ámbito IT
+\autocite{tecnoempleo_salary_it,hays_it_2026,manfred_salary_tech_2026,michaelpage_tech_salary_2025}.
+
+\subsection{Costes de personal}\label{costes-de-personal}
+
+Aunque el proyecto se ha desarrollado dentro de un TFG, el trabajo
+realizado combina tareas que en una empresa podrían repartirse entre
+varios perfiles. Por eso, la estimación separa los roles principales que
+habrían intervenido en el desarrollo.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.4366}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2113}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1972}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1549}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Rol} & {\color{tableHeaderText}\bfseries Horas estimadas} & {\color{tableHeaderText}\bfseries Coste por hora} & {\color{tableHeaderText}\bfseries Coste total} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Responsable de proyecto & 25 h & 35 €/h & 875 € \\
+\hline
+Analista & 35 h & 30 €/h & 1.050 € \\
+\hline
+\rowcolor{tableRow}
+Especialista en datos, OCR e IA & 100 h & 32 €/h & 3.200 € \\
+\hline
+Desarrollador backend & 55 h & 28 €/h & 1.540 € \\
+\hline
+\rowcolor{tableRow}
+Desarrollador frontend & 45 h & 25 €/h & 1.125 € \\
+\hline
+Tester / QA & 40 h & 22 €/h & 880 € \\
+\hline
+\rowcolor{tableRow}
+\textbf{Subtotal personal} & \textbf{300 h} & & \textbf{8.670 €} \\
+\hline
+\caption{Estimación de costes de personal del proyecto.}
+\label{tab:costes-personal}\\
+\end{longtable}
+
+Como se puede observar, el coste principal del proyecto está en las
+horas de trabajo. Esto tiene sentido en un desarrollo software, ya que
+la mayor parte del esfuerzo se concentra en analizar el problema,
+preparar los datos, programar, probar y corregir errores.
+
+
+\subsection{Costes de hardware}\label{costes-de-hardware}
+
+Para el desarrollo se han considerado dos equipos principales: un
+ordenador portátil y un smartphone Android para pruebas. Al tratarse de
+equipos ya disponibles, no se imputa su precio completo, sino una parte
+proporcional según el tiempo de uso durante el proyecto.
+
+La fórmula usada es la siguiente:
+
+\begin{equation}
+\text{coste imputado} = \frac{\text{precio estimado} \times \text{meses de uso del proyecto}}{\text{vida útil estimada en meses}}
+\end{equation}
+\begin{small}
+\newpage
+\begin{longtable}{|
+  >{\raggedright\arraybackslash}p{0.18\textwidth}|
+  >{\raggedright\arraybackslash}p{0.38\textwidth}|
+  >{\centering\arraybackslash}p{0.10\textwidth}|
+  >{\centering\arraybackslash}p{0.10\textwidth}|
+  >{\centering\arraybackslash}p{0.10\textwidth}|
+  >{\centering\arraybackslash}p{0.10\textwidth}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Recurso} &
+{\color{tableHeaderText}\bfseries Uso en el proyecto} &
+{\color{tableHeaderText}\bfseries Precio} &
+{\color{tableHeaderText}\bfseries Vida útil} &
+{\color{tableHeaderText}\bfseries Periodo} &
+{\color{tableHeaderText}\bfseries Coste} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+Ordenador portátil &
+Equipo principal de desarrollo, ejecución del backend, procesamiento de datos y pruebas. &
+480 € &
+48 meses &
+8 meses &
+80 € \\
+\hline
+
+Smartphone Android &
+Pruebas del flujo móvil, escaneo de código de barras, carga de imagen y conexión con el backend. &
+250 € &
+36 meses &
+8 meses &
+56 € \\
+\hline
+
+\rowcolor{tableRow}
+\multicolumn{5}{|r|}{\textbf{Subtotal hardware}} &
+\textbf{136 €} \\
+\hline
+\caption{Estimación de costes de hardware imputados al proyecto.}
+\label{tab:costes-hardware}\\
+\end{longtable}
+\end{small}
+
+
+\subsection{Costes de software y
+servicios}\label{costes-de-software-y-servicios}
+
+La mayor parte de herramientas utilizadas durante el desarrollo fueron
+gratuitas, de código abierto o se usaron dentro de planes gratuitos. Por
+eso, no se imputan costes a tecnologías como Python, FastAPI, SQLite,
+Tesseract, RapidFuzz, OpenCV o el propio entorno de desarrollo. En
+cambio, sí se recogen aquellos servicios que podrían tener coste en un
+escenario profesional o con mayor volumen de uso.
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 12\tabcolsep) * \real{0.20}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 12\tabcolsep) * \real{0.45}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 12\tabcolsep) * \real{0.14}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 12\tabcolsep) * \real{0.10}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 12\tabcolsep) * \real{0.11}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Servicio} &
+{\color{tableHeaderText}\bfseries Uso previsto} &
+{\color{tableHeaderText}\bfseries Coste unitario} &
+{\color{tableHeaderText}\bfseries Meses} &
+{\color{tableHeaderText}\bfseries Total} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+Open Beauty Facts & Fuente abierta utilizada para consultar productos
+por código de barras. & 0 € & 8 & 0 € \\
+\hline
+Qdrant / recuperación vectorial & Uso exploratorio durante las pruebas
+de RAG y embeddings. & 0 € & 2 & 0 € \\
+\hline
+\rowcolor{tableRow}
+Modelos de embeddings & Uso de modelos en entorno de pruebas para
+generar representaciones vectoriales. & 0 € & 2 & 0 € \\
+\hline
+Gemini API & Uso limitado para generar la valoración final estructurada.
+& 0 € & 2 & 0 € \\
+\hline
+\rowcolor{tableRow}
+ngrok & Plan gratuito usado para exponer temporalmente el backend local
+durante pruebas con móvil. & 0 € & 1 & 0 € \\
+\hline
+\textbf{Subtotal software y servicios} & & & & \textbf{0 €} \\
+\hline
+\caption{Estimación de costes de software y servicios utilizados.}
+\label{tab:costes-software}\\
+\end{longtable}
+
+En esta estimación no se han incluido costes de despliegue estable,
+dominio, servidor, almacenamiento en la nube ni monitorización, ya que
+el prototipo se ha probado en local. En una versión real, estos
+conceptos sí deberían presupuestarse.
+
+\subsection{Costes indirectos}\label{costes-indirectos}
+
+También se incluyen algunos costes generales asociados al desarrollo,
+como electricidad, conexión a Internet y pequeños gastos menores. Son
+valores aproximados, pero ayudan a representar mejor el coste global del
+trabajo.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3846}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2821}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1923}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1410}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Concepto} & {\color{tableHeaderText}\bfseries Coste mensual estimado} & {\color{tableHeaderText}\bfseries Meses imputados} & {\color{tableHeaderText}\bfseries Coste total} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Electricidad & 12 €/mes & 8 & 96 € \\
+\hline
+Conexión a Internet & 15 €/mes & 8 & 120 € \\
+\hline
+\rowcolor{tableRow}
+Consumibles y gastos menores & 5 €/mes & 8 & 40 € \\
+\hline
+\textbf{Subtotal costes indirectos} & & & \textbf{256 €} \\
+\hline
+\caption{Estimación de costes indirectos del proyecto.}
+\label{tab:costes-indirectos}\\
+\end{longtable}
+
+
+\subsection{Resumen del presupuesto}\label{resumen-del-presupuesto}
+
+\begin{longtable}[]{|
+  l|
+  l|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Partida} & {\color{tableHeaderText}\bfseries Coste total} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Costes de personal & 8.670 € \\
+\hline
+Costes de hardware & 136 € \\
+\hline
+\rowcolor{tableRow}
+Costes de software y servicios & 0 € \\
+\hline
+Costes indirectos & 256 € \\
+\hline
+\rowcolor{tableRow}
+\textbf{Total estimado del proyecto} & \textbf{9.062 €} \\
+\hline
+\caption{Resumen del presupuesto estimado del proyecto.}
+\label{tab:costes-resumen}\\
+\end{longtable}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/GráficasResumenCostes.png}
+  \caption{Distribución del presupuesto final estimado del proyecto.}
+  \label{fig:presupuesto-final}
+  \end{figure}
+
+El coste total estimado del proyecto es de \textbf{9.062 €}. La cifra
+muestra que el peso principal está en el trabajo técnico, no en
+herramientas o licencias. Analizándolo, vemos que esto encaja con la
+naturaleza del proyecto, donde lo más costoso ha sido preparar datos,
+construir el pipeline, resolver errores, integrar componentes y validar
+el prototipo.
+\newline
+\newline
+
+\section{Riesgos y mitigaciones}\label{riesgos-y-mitigaciones}
+
+Durante el desarrollo aparecieron varios riesgos técnicos que podían
+afectar al funcionamiento. La mayoría estaban relacionados con la
+obtención de los ingredientes y la integración entre móvil y backend. La
+siguiente tabla resume los principales riesgos identificados y la forma
+en la que se intentaron reducir:
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.38}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.14}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.48}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Riesgo} & {\color{tableHeaderText}\bfseries Impacto} & {\color{tableHeaderText}\bfseries Mitigación aplicada} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Producto no encontrado por código de barras & Alto & Fallback a
+fotografía de ingredientes. \\
+\hline
+Producto encontrado sin ingredientes & Alto & Estado
+\passthrough{\lstinline!needs\_ocr!} y banner para completar con
+foto. \\
+\hline
+\rowcolor{tableRow}
+OCR incorrecto & Alto & Recorte manual, preprocesado, variantes OCR y
+revisión humana. \\
+\hline
+Ingrediente mal resuelto & Alto & Umbrales fuzzy estrictos y
+confirmación de dudas. \\
+\hline
+\rowcolor{tableRow}
+Falsos positivos en ingredientes cortos & Alto & Umbral más exigente
+para nombres cortos y colorantes CI. \\
+\hline
+Dependencia excesiva de IA & Alto & IA limitada a scoring sobre
+registros ya recuperados. \\
+\hline
+\rowcolor{tableRow}
+Conexión móvil-backend inestable & Medio & Uso de ngrok durante
+pruebas. \\
+\hline
+Exposición de claves & Alto & Uso de variables de entorno y limpieza de
+ficheros sensibles. \\
+\hline
+\rowcolor{tableRow}
+Falta de personalización & Bajo & Se delimita como trabajo futuro. \\
+\hline
+\caption{Riesgos identificados y medidas de mitigación aplicadas.}
+\label{tab:riesgos-mitigaciones}\\
+\end{longtable}
+
+\newpage
+
+\section{Desviación respecto a la planificación
+inicial}\label{desviaciuxf3n-respecto-a-la-planificaciuxf3n-inicial}
+
+La principal desviación de la planificación inicial se produjo en la
+recuperación de documentos. Al principio, el proyecto estaba muy
+orientado a construir una base vectorizada y a utilizar un enfoque RAG.
+La idea consistía en procesar los documentos, generar sus
+correspondientes embeddings, recuperar los fragmentos más relevantes y
+apoyarse en un modelo de IA para redactar la respuesta final.
+
+Sin embargo, las pruebas demostraron que el verdadero problema no era
+recuperar información, sino identificar con suficiente precisión los
+ingredientes de una etiqueta real. Como una consulta mal digitalizada
+por el OCR podía recuperar un contexto totalmente erróneo, se decidió
+cambiar el núcleo del sistema hacia una base de datos local de
+ingredientes, apoyada en algoritmos de búsqueda aproximada (RapidFuzz) y
+revisión por parte del usuario. Este ajuste supuso el cambio más
+importante de toda la planificación.
+
+También se modificó la estrategia en la captura de los ingredientes.
+Inicialmente, se planteó una entrada directa mediante fotografía o texto
+manual; sin embargo, el flujo final se rediseñó para comenzar siempre
+escaneando el código de barras. Esta decisión permite asociar de
+inmediato los ingredientes confirmados a un producto concreto y
+reutilizarlos en próximas consultas. De este modo, la fotografía se
+mantiene solo como un mecanismo de rescate cuando la caché local y Open
+Beauty Facts no disponen de los ingredientes del cosmético.
+
+El recorte automático de la zona de ingredientes fue otra línea de
+trabajo que tuvo que ajustarse. Aunque se investigó como una mejora para
+la experiencia de usuario, no ofreció la robustez ni la precisión
+necesarias al enfrentarse a etiquetas reales. Por ello, se optó por un
+sistema de recorte manual asistido, una solución más simple pero mucho
+más fiable y adecuada para el alcance de este prototipo.
+
+Por otra parte, la personalización según el perfil de usuario también se
+reajustó. La visión inicial contemplaba que el sistema adaptara las
+explicaciones a los intereses de cada persona, como alertas de
+alérgenos, componentes irritantes o ingredientes específicos. No
+obstante, esta funcionalidad requería implementar registros de usuario,
+almacenamiento de preferencias, un diseño estricto de privacidad y
+validaciones adicionales, por lo que se prefirió excluirla del alcance
+actual y posponerla como trabajo futuro.
+
+Por último, la integración entre la aplicación móvil y el backend
+requirió una solución práctica imprevista. El uso de ngrok permitió
+exponer el servidor local a través de una URL HTTPS accesible desde el
+dispositivo móvil, evitando la limitación de que ambos tuvieran que
+compartir la misma red local. Aunque esta decisión no formaba parte del
+planteamiento inicial, resultó indispensable para evaluar y probar el
+flujo de la aplicación móvil de manera estable.
+
+La siguiente tabla resume la diferencia entre la planificación inicial
+descrita en el apartado 2.3 y las fases reales del proyecto descritas en
+el apartado 2.2.
+\newpage
+\begingroup
+\renewcommand{\tfgTableStretch}{1.5}
+\setlength{\tfgExtraRowHeight}{0.8pt}
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.28}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.72}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Bloque del proyecto} &
+{\color{tableHeaderText}\bfseries Desviación respecto a lo previsto} \\
+\hline
+\endhead
+
+\rowcolor{tableRow}
+Enfoque general &
+El proyecto pasó de estar centrado en RAG a priorizar la identificación fiable de ingredientes mediante catálogo local, búsqueda aproximada y revisión humana. \\
+\hline
+
+Preparación de datos &
+Se preprocesaron los datos con éxito, pero requirió más trabajo del previsto por la complejidad de anexos, campos repetidos, restricciones y múltiples registros en una sola fila. \\
+\hline
+
+\rowcolor{tableRow}
+CosIng ampliado &
+Fue necesario añadir una fase no prevista de extracción automatizada registro a registro para construir una base ampliada cercana a 36.000 registros. \\
+\hline
+
+Recuperación de información &
+La recuperación vectorial con embeddings y Qdrant se probó, pero dejó de ser el núcleo final del sistema. \\
+\hline
+
+\rowcolor{tableRow}
+Identificación de ingredientes &
+La identificación de ingredientes ganó mucho peso y acabó requiriendo normalización, coincidencias exactas, RapidFuzz, umbrales de confianza y revisión de dudas. \\
+\hline
+
+Entrada del usuario &
+El flujo se reorganizó para empezar por código de barras y usar fotografía solo cuando no hubiera ingredientes disponibles. \\
+\hline
+
+\rowcolor{tableRow}
+OCR &
+El OCR generó más incertidumbre de la esperada, por lo que se añadieron preprocesado, recorte manual, variantes OCR y revisión humana. \\
+\hline
+
+Recorte de imagen &
+El recorte automático se descartó como mecanismo principal y se sustituyó por un recorte manual asistido más robusto. \\
+\hline
+
+\rowcolor{tableRow}
+Inteligencia artificial &
+Inicialmente usaríamos la IA para el rescate y procesado de los ingredientes. Sin embargo, pasó a utilizarse solo al final, sobre ingredientes ya identificados, para evitar respuestas basadas en entradas dudosas. \\
+\hline
+
+Personalización &
+La personalización por perfil de usuario se trasladó a trabajo futuro por limitaciones de alcance, privacidad y tiempo. \\
+\hline
+
+\rowcolor{tableRow}
+Frontend &
+La interfaz terminó teniendo más importancia de la prevista y se desarrolló como frontend móvil funcional con código de barras, fotografía, recorte, revisión y resultado final. \\
+\hline
+
+Comunicación móvil-backend &
+Fue necesario incorporar ngrok para probar el flujo real desde el móvil mediante HTTPS. \\
+\hline
+\caption{Desviación del desarrollo real respecto a la planificación inicial.}
+\label{tab:desviacion-desarrollo}\\
+\end{longtable}
+\endgroup

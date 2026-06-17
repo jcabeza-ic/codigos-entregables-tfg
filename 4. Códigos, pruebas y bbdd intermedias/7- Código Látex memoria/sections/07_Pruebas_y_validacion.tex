@@ -1,0 +1,630 @@
+\chapter{Pruebas y validación}\label{pruebas-y-validaciuxf3n}
+
+Después de explicar cómo se ha implementado el sistema, en este capítulo
+recogemos las pruebas realizadas durante el desarrollo. No se trata de
+una validación clínica, toxicológica ni regulatoria del resultado, sino
+de una validación técnica del prototipo: comprobar que las piezas
+principales funcionan, que se comunican entre sí y que el flujo completo
+puede ejecutarse de principio a fin.
+
+En este proyecto las pruebas no se plantearon como una fase formal
+cerrada desde el inicio. Más bien fueron apareciendo de forma iterativa,
+según avanzaba el desarrollo. Se probaba una parte, se encontraba un
+fallo, se corregía, se volvía a probar y se seguía con la siguiente
+pieza.
+
+Por tanto, en este capítulo intentamos ordenar esas pruebas y explicar
+qué se validó en cada bloque. Algunas comprobaciones fueron sencillas,
+como confirmar que un fichero cargaba correctamente. Otras fueron más
+prácticas, como usar una etiqueta real, revisar ingredientes dudosos o
+comprobar que la aplicación móvil podía comunicarse con el backend
+mediante ngrok.
+
+\section{Enfoque general de las
+pruebas}\label{enfoque-general-de-las-pruebas}
+
+El enfoque de pruebas fue principalmente funcional e incremental. Es
+decir, no se partió de una batería completa de tests automatizados, sino
+que cada parte del sistema se fue comprobando conforme se construía.
+Esto encaja con la forma real en la que avanzó el proyecto: muchas
+decisiones nacieron después de probar una idea y ver que no funcionaba
+lo bastante bien.
+
+Podemos agrupar las pruebas realizadas en varios niveles:
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1500}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.4492}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.3908}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Nivel} & {\color{tableHeaderText}\bfseries Qué se quería comprobar} & {\color{tableHeaderText}\bfseries Cómo se comprobó} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Datos y catálogos & Que las bases se cargaran, tuvieran volúmenes
+coherentes y conservaran campos útiles. & Conteos, registros de ejemplo
+y revisión de estructuras JSON. \\
+\hline
+Motor de ingredientes & Que el sistema resolviera nombres exactos,
+errores OCR y casos dudosos. & Entradas de prueba, nombre resuelto,
+confianza y estado final. \\
+\hline
+\rowcolor{tableRow}
+OCR & Que una etiqueta real pudiera transformarse en texto útil. & Texto
+OCR, errores detectados y necesidad de revisión humana. \\
+\hline
+Backend & Que los endpoints respondieran correctamente y mantuvieran los
+estados del análisis. & Respuestas JSON y pruebas desde navegador o
+Swagger. \\
+\hline
+\rowcolor{tableRow}
+Frontend & Que el usuario pudiera recorrer el flujo real en móvil. &
+Pruebas manuales sobre pantallas y navegación. \\
+\hline
+Integración & Que el flujo completo funcionara desde código de barras
+hasta resultado final. & Caso extremo a extremo con código, fallback
+OCR, revisión y scoring. \\
+\hline
+\caption{Enfoque general de validación del prototipo.}
+\label{tab:general-pruebas}\\
+\end{longtable}
+
+Esta forma de probar no sustituye a una validación profesional completa,
+pero sí permitió comprobar que el prototipo era funcional. Sobre todo,
+ayudó a detectar problemas que no se veían en la teoría: errores de OCR,
+dudas en ingredientes parecidos, fallos de navegación, conexión
+móvil-backend y persistencia parcial de ingredientes corregidos.
+
+\section{Comprobaciones de datos y
+catálogo}\label{comprobaciones-de-datos-y-catuxe1logo}
+
+La primera parte que se comprobó fue la preparación de los datos. Antes
+de poder trabajar con OCR, fuzzy matching o IA, era necesario tener las
+fuentes en un formato manejable. En esta fase no se realizaron pruebas
+formales como tal, sino comprobaciones iterativas durante la extracción,
+transformación y limpieza de las bases.
+
+El caso más claro fue la base ampliada CosIng. Durante su extracción se
+revisó el número de registros obtenidos y el número de entradas únicas,
+para comprobar que el proceso no estaba generando pérdidas extrañas ni
+duplicados fuera de lo esperado. Estas comprobaciones ayudaron a
+confirmar que la extracción automatizada había producido una base
+suficientemente amplia para continuar el proyecto.
+
+Con los anexos regulatorios el trabajo fue distinto. Al venir en formato
+XLSX, primero fue necesario transformarlos a estructuras JSON/JSONL
+sobre las que se pudiera trabajar con código. En esa fase se hicieron
+pruebas iterativas: convertir, revisar, detectar campos mal leídos,
+corregir el script y volver a ejecutar. Después, una vez que los datos
+ya estaban digitalizados de forma más estable, comenzó la limpieza
+propiamente dicha.
+
+El glosario tuvo otro tipo de dificultad. Al proceder de contenido HTML,
+la limpieza se centró en eliminar marcas de página, ruido del formato y
+fragmentos que no correspondían directamente a nombres de ingredientes.
+De nuevo, la comprobación fue principalmente visual: revisar muestras de
+registros, detectar patrones sucios y ajustar los scripts.
+
+En general, las comprobaciones de limpieza se hicieron en dos pasos.
+Primero, revisión personal de los ficheros generados para detectar
+errores evidentes: columnas sobrantes, campos vacíos, símbolos raros,
+estructuras mal diseñadas\ldots{} Después, cuando ya no aparecían
+problemas claros a simple vista, se usó apoyo de IA para revisar
+muestras y localizar posibles inconsistencias menos visibles. No fue una
+validación automática completa, pero sí ayudó a encontrar casos que se
+podían escapar en una revisión manual rápida.
+
+También se hicieron comprobaciones de conteo en las uniones. Por
+ejemplo, al juntar anexos se revisaba que el número final de registros
+fuera coherente con la suma de los ficheros de origen. Lo mismo ocurrió
+al generar ficheros intermedios como
+\passthrough{\lstinline!anexos\_unificado\_con\_XL.jsonl!}, donde era
+importante entender que el volumen mayor se debía a que todavía se
+estaban conservando registros en una fase más cercana al dato original.
+
+Estas comprobaciones fueron importantes porque permitieron llegar a una
+base local utilizable. No garantizan que todos los registros sean
+perfectos, pero sí que las fuentes principales quedaron en un formato
+coherente para el resto del sistema. En la práctica, sin esta fase de
+revisión y limpieza, el motor de ingredientes no habría tenido una base
+fiable contra la que comparar los nombres leídos por OCR.
+
+\section{Pruebas del motor de
+ingredientes}\label{pruebas-del-motor-de-ingredientes}
+
+El motor de ingredientes se probó desde consola con nombres correctos y
+con errores típicos de OCR. La intención era ver cuándo el sistema
+resolvía automáticamente, cuándo pedía revisión y cuándo debía ser más
+prudente.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2017}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.2017}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.1800}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 6\tabcolsep) * \real{0.3966}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Entrada} & {\color{tableHeaderText}\bfseries Salida esperada} & {\color{tableHeaderText}\bfseries Estado esperado} & {\color{tableHeaderText}\bfseries Observación} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+\passthrough{\lstinline!Aqua!} & \passthrough{\lstinline!AQUA!} &
+Resuelto & Coincidencia exacta. \\
+\hline
+\passthrough{\lstinline!Glycerin!} & \passthrough{\lstinline!GLYCERIN!}
+& Resuelto & Coincidencia exacta. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Glycerln!} & \passthrough{\lstinline!GLYCERIN!}
+& Resuelto o revisión & Error habitual por confusión entre
+\passthrough{\lstinline!i!} y \passthrough{\lstinline!l!}. \\
+\hline
+\passthrough{\lstinline!TETRASODIUM EDTA!} &
+\passthrough{\lstinline!TETRASODIUM EDTA!} & Resuelto & Supera el umbral
+general. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Alpha Isomethyl lonone!} &
+\passthrough{\lstinline!ALPHA-ISOMETHYL IONONE!} & Revisión & Pérdida de
+guion y confusión entre \passthrough{\lstinline!I!} y
+\passthrough{\lstinline!l!}. \\
+\hline
+\passthrough{\lstinline!Cl 19140!} & \passthrough{\lstinline!CI 19140!}
+& Corrección controlada & Caso frecuente en colorantes. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Sodium Hicroxyce!} & Opciones candidatas &
+Revisión & Error demasiado ambiguo para aceptar directamente. \\
+\hline
+\caption{Pruebas del motor de resolución de ingredientes.}
+\label{tab:pruebas-resolucion-ings}\\
+\end{longtable}
+
+Estas pruebas ayudaron a ajustar los umbrales de RapidFuzz. Para
+ingredientes generales se aceptaban coincidencias con confianza alta,
+mientras que para nombres cortos o colorantes
+\passthrough{\lstinline!CI!} se exigía más. Esto se hizo porque en
+cadenas cortas una letra puede cambiar mucho más el significado.
+
+También se comprobó la corrección específica de
+\passthrough{\lstinline!Cl número!} a
+\passthrough{\lstinline!CI número!}. Esta regla se añadió porque el OCR
+confundía muchas veces la \passthrough{\lstinline!I!} de los colorantes
+con una \passthrough{\lstinline!l!}.
+
+\vspace{0.5em}
+
+\section{Pruebas OCR sobre etiqueta
+real}\label{pruebas-ocr-sobre-etiqueta-real}
+
+El OCR se probó con imágenes reales de etiquetas cosméticas. Esta parte
+fue de las más problemáticas, porque una etiqueta real no se comporta
+como una imagen limpia de laboratorio. Puede tener reflejos, texto
+pequeño, curvatura, fondos con color o ingredientes partidos en varias
+líneas.
+
+Para estas pruebas se reunió un pequeño conjunto de imágenes de
+etiquetas INCI. Algunas se obtuvieron buscando fotografías de productos
+cosméticos en internet, seleccionando ejemplos con distinta calidad:
+imágenes nítidas, borrosas, con fondos claros, fondos oscuros,
+inclinación o peor iluminación. Además, se hicieron fotos propias a
+cosméticos disponibles en casa, para comprobar también el comportamiento
+con imágenes tomadas por un usuario normal.
+
+\newpage
+
+En total se trabajó con unas 35 imágenes aproximadamente. No es un
+conjunto grande ni permite sacar métricas estadísticas fuertes, pero sí
+fue suficiente para detectar problemas habituales y ajustar el
+preprocesado, el OCR y la revisión humana. La idea no era demostrar que
+el OCR funciona siempre, sino probarlo con casos bastante variados para
+que el prototipo no dependiera solo de una etiqueta perfecta.
+
+Un resultado real de OCR produjo el siguiente texto:
+
+\begin{lstlisting}[caption={Texto real obtenido mediante OCR}, label={lst:auto-2555847}]
+Aqua, Cyclopentasiloxane, Dimethicone,
+Polyacrylamide, Guar Hydroxypropyltrimonium
+Chloride, C13-14 Isoparaffin, Laureth-7, Sodium
+Hydroxyde, Citric Acid, PEG-33, PEG-8 Dimethicone,
+PEG-14, Glycerin, Tetrasodium EDTA, BHT, Propylene
+Glycol, Diazolidinyl Urea, Iodopropynyl
+Butylcarbamate, Polysorbate 20, Bambusa
+Arundinacea Leaf Extrect, Glycerin, Hydrolyzed Pearl,
+Xanthan Gum, Cl 19140, Cl 42090, Parfum,
+Butylphenyl Methylpropional, Alpha Isomethyl
+lonone, Citronellol, Coumarin, Linalool.
+\end{lstlisting}
+
+Encontramos que el texto contiene muchos ingredientes reconocibles, pero
+también errores claros. Algunos son pequeños, pero suficientes para
+afectar a la identificación automática.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2553}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2553}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.4694}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Lectura OCR} & {\color{tableHeaderText}\bfseries Interpretación probable} & {\color{tableHeaderText}\bfseries Incidencia} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+\passthrough{\lstinline!Sodium Hydroxyde!} &
+\passthrough{\lstinline!SODIUM HYDROXIDE!} & Error ortográfico. \\
+\hline
+\passthrough{\lstinline!Cl 19140!} & \passthrough{\lstinline!CI 19140!}
+& Confusión entre \passthrough{\lstinline!I!} mayúscula y
+\passthrough{\lstinline!l!} minúscula. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Cl 42090!} & \passthrough{\lstinline!CI 42090!}
+& Mismo problema en colorantes. \\
+\hline
+\passthrough{\lstinline!Alpha Isomethyl lonone!} &
+\passthrough{\lstinline!ALPHA-ISOMETHYL IONONE!} & Confusión
+\passthrough{\lstinline!I/l!} y pérdida de guion. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!Extrect!} & \passthrough{\lstinline!EXTRACT!} &
+Sustitución de vocal. \\
+\hline
+\passthrough{\lstinline!Diazolidiny| Urea!} &
+\passthrough{\lstinline!DIAZOLIDINYL UREA!} & Símbolo vertical en lugar
+de letra \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!lodopropynyl!} &
+\passthrough{\lstinline!IODOPROPYNYL!} & \passthrough{\lstinline!I!}
+inicial leída como \passthrough{\lstinline!l!}. \\
+\hline
+\caption{Resultados de OCR sobre una etiqueta real.}
+\label{tab:resultados-etiqueta}\\
+\end{longtable}
+
+Estas pruebas confirmaron una idea importante del proyecto: el OCR no
+podía conectarse directamente al scorer. Antes había que limpiar,
+segmentar, normalizar, aplicar búsqueda fuzzy y pedir revisión humana
+cuando existieran dudas. Si no, la IA podía acabar valorando
+ingredientes mal leídos.
+
+\section{Pruebas del backend}\label{pruebas-del-backend}
+
+El backend se probó comprobando los endpoints principales y los
+distintos estados posibles del análisis. La idea era verificar que el
+sistema respondía correctamente tanto cuando todo iba bien como cuando
+faltaban ingredientes o aparecían dudas.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.2605}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.3025}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.4170}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Endpoint} & {\color{tableHeaderText}\bfseries Entrada probada} & {\color{tableHeaderText}\bfseries Salida esperada} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+\passthrough{\lstinline!GET /health!} & Sin cuerpo & Estado del backend
+y comprobación de ficheros clave. \\
+\hline
+\passthrough{\lstinline!GET /barcode/\{barcode\}!} & Código EAN/UPC &
+Producto encontrado o estado \passthrough{\lstinline!needs\_ocr!}. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!POST /analyze-barcode!} & Código de barras &
+Análisis desde ingredientes disponibles o fallback. \\
+\hline
+\passthrough{\lstinline!POST /analyze!} & Imagen recortada con código
+asociado & Estado \passthrough{\lstinline!completed!} o
+\passthrough{\lstinline!needs\_review!}. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!POST /confirm-ingredient!} & Decisión del
+usuario sobre una duda & Nueva duda pendiente o resultado final. \\
+\hline
+\passthrough{\lstinline!GET /pending/\{analysis\_id\}!} & Identificador
+de análisis pendiente & Estado actual de la revisión. \\
+\hline
+\rowcolor{tableRow}
+\passthrough{\lstinline!DELETE /pending/\{analysis\_id\}!} &
+Identificador de análisis pendiente & Eliminación del análisis
+pendiente. \\
+\hline
+\passthrough{\lstinline!POST /score!} & JSON compacto & Respuesta
+estructurada de scoring. \\
+\hline
+\caption{Pruebas realizadas sobre los endpoints del backend.}
+\label{tab:pruebas-backend}\\
+\end{longtable}
+
+Estas pruebas fueron útiles para comprobar que el backend mantenía
+correctamente el estado del análisis. Esto era necesario porque la
+revisión humana no ocurre en una única llamada: el sistema puede
+detectar una duda, esperar la decisión del usuario y después continuar.
+
+También se detectó una limitación en la caché. Los ingredientes
+resueltos automáticamente podían guardarse y reutilizarse, pero las
+correcciones realizadas durante la revisión humana no siempre quedaban
+consolidadas correctamente. Por tanto, el guardado asociado al código de
+barras quedó funcional de forma parcial y se deja como mejora futura.
+
+\newpage
+
+\section{Pruebas del frontend}\label{pruebas-del-frontend}
+
+Las pruebas del frontend fueron manuales, usando la aplicación como la
+usaría un usuario. Se revisaron pantallas, navegación, mensajes,
+botones, estados del flujo y conexión con el backend.
+
+Una ventaja importante fue que gran parte del frontend podía probarse
+directamente desde el navegador del portátil. Al estar desarrollado en
+HTML, CSS y JavaScript, y después, cuando la versión web estuviera
+lista, se empaquetaría con Capacitor, no era necesario generar una APK e
+instalarla en el móvil para cada cambio visual o de navegación. Esto
+ahorró bastante tiempo y también recursos del ordenador, ya que no hacía
+falta usar continuamente Android Studio ni un emulador Android.
+
+Las pruebas más relacionadas con la interfaz, como textos, botones,
+distribución de pantallas o mensajes de error, se podían revisar de
+forma rápida en navegador. En cambio, las partes que dependían del
+dispositivo real, como la cámara, el escaneo de código de barras, la
+galería o la conexión con el backend mediante ngrok, sí se comprobaron
+desde el móvil.
+
+Las comprobaciones principales fueron:
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.3000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 2\tabcolsep) * \real{0.6800}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Pantalla o flujo} & {\color{tableHeaderText}\bfseries Comprobación realizada} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+Inicio & Mostrar acción principal de escaneo y últimos análisis. \\
+\hline
+Escáner & Abrir cámara integrada y permitir introducir código
+manualmente. \\
+\hline
+\rowcolor{tableRow}
+Código manual & Continuar el flujo aunque falle el escaneo. \\
+\hline
+Fallback OCR & Mostrar pantalla cuando no hay ingredientes
+disponibles. \\
+\hline
+\rowcolor{tableRow}
+Selección de imagen & Permitir cámara o galería solo dentro del flujo
+OCR. \\
+\hline
+Recorte & Permitir ajustar la zona INCI y cancelar. \\
+\hline
+\rowcolor{tableRow}
+Revisión & Mostrar ingredientes dudosos con sugerencias y opción
+manual. \\
+\hline
+Resultado & Mostrar puntuaciones, comentarios, limitaciones y vuelta al
+inicio. \\
+\hline
+\caption{Pruebas manuales del flujo de frontend.}
+\label{tab:pruebas-frontend}\\
+\end{longtable}
+
+Durante estas pruebas también se ajustó la experiencia de usuario. Se
+eliminaron textos poco claros, se quitó la fotografía como camino
+inicial independiente y se simplificó la pantalla de inicio para que el
+usuario empezara por código de barras. Fue una decisión sencilla, pero
+importante: menos opciones al principio hacía el flujo más comprensible.
+
+También se comprobó la conexión desde móvil usando ngrok. Con IP local
+bastaba cuando el móvil y el ordenador estaban en la misma red, pero no
+cuando estaban en redes distintas. Ngrok permitió probar el backend
+local desde el móvil mediante una URL HTTPS temporal.
+
+\newpage
+
+\section{Prueba de integración extremo a
+extremo}\label{prueba-de-integraciuxf3n-extremo-a-extremo}
+
+La prueba más representativa fue ejecutar el flujo completo: desde que
+el usuario inicia el análisis hasta que ve la valoración final. No era
+una prueba automática, sino una prueba manual completa.
+
+\begin{longtable}[]{|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.1000}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.3317}}|
+  >{\raggedright\arraybackslash}m{(\columnwidth - 4\tabcolsep) * \real{0.5483}}|
+}
+\hline
+\rowcolor{tableHeader}
+{\color{tableHeaderText}\bfseries Paso} & {\color{tableHeaderText}\bfseries Acción} & {\color{tableHeaderText}\bfseries Resultado esperado} \\
+\hline
+\endhead
+\rowcolor{tableRow}
+1 & Abrir la app & Pantalla inicial con escaneo de código y últimos
+análisis. \\
+\hline
+2 & Escanear o introducir código & Envío del código al backend. \\
+\hline
+\rowcolor{tableRow}
+3 & Consultar caché local & Producto encontrado o paso a fuente
+externa. \\
+\hline
+4 & Consultar Open Beauty Facts & Ingredientes encontrados o estado
+\passthrough{\lstinline!needs\_ocr!}. \\
+\hline
+\rowcolor{tableRow}
+5 & Activar fallback OCR & Pantalla indicando que faltan
+ingredientes. \\
+\hline
+6 & Tomar foto o elegir imagen & Imagen disponible para recorte. \\
+\hline
+\rowcolor{tableRow}
+7 & Recortar etiqueta INCI & Zona de ingredientes preparada para OCR. \\
+\hline
+8 & Enviar imagen al backend & OCR, limpieza y segmentación. \\
+\hline
+\rowcolor{tableRow}
+9 & Resolver ingredientes & Exactos, fuzzy o revisión humana. \\
+\hline
+10 & Revisar dudas & Confirmar sugerencias, descartar texto o introducir
+manualmente. \\
+\hline
+\rowcolor{tableRow}
+11 & Generar JSON compacto & Registros recuperados solo para
+ingredientes validados. \\
+\hline
+12 & Solicitar scoring & Respuesta estructurada de Gemini. \\
+\hline
+\rowcolor{tableRow}
+13 & Mostrar resultado & Puntuaciones, comentarios, advertencias y
+limitaciones. \\
+\hline
+\caption{Prueba de integración extremo a extremo del sistema.}
+\label{tab:prueba-integracion}\\
+\end{longtable}
+
+Estas pruebas permitieron comprobar que las piezas se conectaban entre
+sí. El interés no estaba solo en que cada módulo funcionara por
+separado, sino en que el usuario pudiera recorrer el flujo entero sin
+quedarse bloqueado.
+
+\newpage
+
+Para facilitar estas pruebas se añadió en el frontend un panel de
+ajustes, accesible desde el icono de engranaje de la parte superior
+derecha. Dentro de ese panel se incluyó el \textbf{modo prueba mock},
+que permite mostrar una respuesta simulada del scorer sin llamar
+realmente a Gemini. Esto fue especialmente útil para probar muchas veces
+la pantalla final, las puntuaciones, los comentarios y la navegación sin
+gastar tokens de la API ni depender de que el modelo respondiera en cada
+ejecución.
+
+\begin{figure}[H]
+  \centering
+
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.20\textheight,keepaspectratio]{figures/18_PantallaInicialEngranaje.jpeg}
+  \end{minipage}
+  \begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[height=0.20\textheight,keepaspectratio]{figures/17_ConfiguracionDesarrollo.jpeg}
+  \end{minipage}
+
+  \caption{Pantallas de configuración para desarrollo.}
+  \label{fig:pantallas-configuracion}
+  \end{figure}
+
+Este modo quedó dentro del prototipo como una herramienta de depuración.
+No forma parte del uso normal pensado para el usuario final, pero ayudó
+bastante durante el desarrollo para revisar la interfaz de resultados de
+forma rápida y repetida.
+
+También, las pruebas dejaron claras algunas limitaciones. Por ejemplo,
+el OCR podía producir errores, la revisión era necesaria en ciertos
+ingredientes y la persistencia de correcciones humanas no quedó cerrada
+del todo. Aun así, el flujo principal del prototipo pudo validarse de
+forma completa.
+
+\newpage
+
+\section{Ejemplo de salida del
+scorer}\label{ejemplo-de-salida-del-scorer}
+
+El scorer devuelve una respuesta JSON para que el frontend pueda mostrar
+el resultado de forma estructurada. La salida incluye puntuaciones,
+nivel de riesgo, resumen, comentarios por ingrediente, advertencias y
+limitaciones.
+
+Un ejemplo de salida es el siguiente:
+
+\begin{lstlisting}[caption={Ejemplo de salida JSON del scorer}, label={lst:auto-9441390}]
+{
+  "overall_score": 10,
+  "safety_score": 15,
+  "irritation_risk_score": 10,
+  "allergen_risk_score": 40,
+  "regulatory_risk_score": 100,
+  "confidence_score": 50,
+  "risk_level": "high",
+  "summary": "La fórmula presenta un riesgo regulatorio alto debido a la presencia confirmada de Butylphenyl Methylpropional. Además, contiene múltiples alérgenos de fragancia declarables y conservantes con restricciones de uso y concentración. La confianza en la identificación de algunos ingredientes es moderada debido a la baja resolución del OCR.",
+  "detected_ingredients_count": 30,
+  "review_required": true,
+  "ingredient_comments": [
+    {
+      "ingredient": "BUTYLPHENYL METHYLPROPIONAL",
+      "severity": "high",
+      "category": "regulatory",
+      "title": "Ingrediente prohibido",
+      "comment": "Este ingrediente aparece clasificado como prohibido en el contexto regulatorio disponible para el sistema.",
+      "score_impact": -30,
+      "evidence": [
+        "regulatory.regulation_class: PROHIBITED"
+      ]
+    }
+  ],
+  "warnings": [
+    "Existen ingredientes con resolución OCR dudosa.",
+    "La evaluación no dispone de concentraciones exactas."
+  ],
+  "limitations": [
+    "La evaluación es orientativa y no sustituye una evaluación clínica o regulatoria completa.",
+    "La lista INCI no proporciona porcentajes exactos.",
+    "La calidad del OCR puede introducir incertidumbre."
+  ]
+}
+\end{lstlisting}
+
+\newpage
+
+\section{Limitaciones de
+validación}\label{limitaciones-de-validaciuxf3n}
+
+Las pruebas realizadas permiten afirmar que el prototipo funciona
+técnicamente, pero no que esté validado para uso profesional o
+sanitario. La aplicación puede leer ingredientes, resolver muchos
+nombres, pedir revisión cuando hay dudas y generar una valoración final.
+Eso es lo que se ha validado.
+
+Lo que no se ha validado es más importante todavía decirlo. No se ha
+realizado una evaluación clínica, dermatológica, toxicológica ni
+regulatoria completa. Tampoco se ha probado con una muestra grande de
+productos ni se han calculado métricas formales como precisión OCR,
+porcentaje exacto de ingredientes resueltos automáticamente o tiempo
+medio de uso.
+
+Para una versión posterior sería necesario ampliar el conjunto de
+productos probados, construir listas de referencia revisadas manualmente
+y medir resultados con más rigor. Algunas métricas útiles serían:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Porcentaje de ingredientes leídos correctamente por OCR.
+\item
+  Porcentaje de ingredientes resueltos automáticamente.
+\item
+  Número medio de ingredientes enviados a revisión.
+\item
+  Tiempo necesario para completar un análisis.
+\item
+  Porcentaje de productos recuperados por código de barras.
+\item
+  Porcentaje de productos completados mediante OCR.
+\item
+  Número de correcciones humanas reutilizadas correctamente en caché.
+\end{enumerate}
+
+Por tanto, la validación realizada debe entenderse como una validación
+técnica de prototipo. Nos sirve para demostrar que la idea es viable y
+que el flujo completo puede funcionar, pero no sustituye una evaluación
+más amplia con datos controlados y usuarios reales.

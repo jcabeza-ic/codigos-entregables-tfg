@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta32.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "norm",
+  "quality": "CHECK",
+  "score": 727.0,
+  "source": "ocr_anchor+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    44,
+    152,
+    495,
+    700
+  ],
+  "full_box": [
+    101,
+    347,
+    1131,
+    1600
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 2,
+  "words": 113,
+  "separators": 0,
+  "negative_hits": 1,
+  "digit_ratio": 0.051,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "saanwnizing el Oe COSEETOOD UW MONG JU SeCONden spoeler YORE Wee ger db volwassenen. Buin hel berek van knderenhouten Ne Pa ace Tosa tj cal varnooons rae dete San mae rare eal ety tome Ss oer let os ee rat to Mu eon. Tel sto cle eee fas eae of aa aide paca cere Rtas epee aca Sami oN feet caegcecea t",
+  "orientation_details": "{\"0\": {\"score\": 631.23, \"mode\": \"raw\", \"n\": 178, \"mean\": 46.87296678089887, \"anchor\": 0, \"ing\": 3, \"sep\": 9, \"txt\": \"te Ml 08 coe mn efiacamat tae ett Ferns eres canes Mode de ent hed ‘eons pus eater Prcauton amp Pa es Nes ge, \\\"Get te es vies cat aad se ade te Sa fet nts Me en voont carts. Hob gong eat, UN mand 30 scten tine petro vase. Buen he Derk an een TOES OH ape oe ta Mut action, “Teta ajo conta, ut. Net en aj aed a, yee ae ne: es nus de emp: yt ean scat, sae eer laa sa Precaucies de oat tala Mtl action “T\"}, \"90\": {\"score\": 59.47, \"mode\": \"raw\", \"n\": 21, \"mean\": 42.47803080952381, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"7) zz Hie aie ge aS ba BE age 3) ii ae ig ia va au \\\\\\\\ 6203 ai Hy ~~\"}, \"180\": {\"score\": 369.62, \"mode\": \"raw\", \"n\": 143, \"mean\": 36.46402327272727, \"anchor\": 0, \"ing\": 1, \"sep\": 2, \"txt\": \"PBI RAL ny fw Z3d0H ‘L134 2D) FA y+ 12:00 04€208 ng 61 50 ies olay on Uh 105 e129 EE aed eR) st nay aT ut BED) am ong af M0 NE) DO 0. Souk YH SOT MATS DALY ORES eS ny ap Bu"
+}

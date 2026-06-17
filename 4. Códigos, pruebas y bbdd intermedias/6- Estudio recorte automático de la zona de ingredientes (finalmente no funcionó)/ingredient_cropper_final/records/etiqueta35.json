@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta35.jpeg",
+  "rotation_deg": 0,
+  "rotation_reason": "original_close_to_best",
+  "ocr_variant": "clahe",
+  "quality": "OK",
+  "score": 950.0,
+  "source": "ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    76,
+    293,
+    310,
+    367
+  ],
+  "full_box": [
+    174,
+    670,
+    709,
+    839
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 1,
+  "inci_hits": 12,
+  "words": 16,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.015,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "INGREDIENTS ALCOHOL DENAT. ISOBUTANE PROPANE PARFUM FRAGRANCE ISOPROPYL MYRISTATE 2-METHYL 5-CYCLOHEXYLPENTANOL RI ITANE BENZYL SALICYLATE LINALOOL",
+  "orientation_details": "{\"0\": {\"score\": 312.28, \"mode\": \"clahe\", \"n\": 30, \"mean\": 52.6415262, \"anchor\": 0, \"ing\": 12, \"sep\": 5, \"txt\": \"5, ee Bi: Ae. oe <= £t ty oe ‘ISOBUTANE: PROPANE: PARFUM EDF ‘DENAT: ai (FRAGRANCE); ISOPROPYL MYRISTATE: 2.METHYL TANOL BUTANE; BENZYL SALICYL INALOOL zee LIMONENE; GERANIOL; COUMARIN. sb Fr\"}, \"90\": {\"score\": 96.74, \"mode\": \"clahe\", \"n\": 42, \"mean\": 34.5482705, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"im LN i) A> B55 cee WN) $34 be c= Rese ete] 220 peas == 33 532 233 —= |W 00% haces note wy er ft OO rave meee fy ree wet bi oe tA ome mao C108 era Te piney FRR\"}, \"180\": {\"score\": 74.15, \"mode\": \"clahe\", \"n\": 23, \"mean\": 46.40420639130435, \"anchor\": 0, \"ing\": 0, \"sep\": 1, \"txt\": \"a3 45. 73 ag aNaNOWN ay 1007 \\\"OF o's AHL aH 1AdOUdOS! i385 4. 334. os. =, ay <a Ze ai ewe “le\"}, \"270\": {\"score\": 57.51, \"mode\": \"clahe\", \"n\": 20, \"mean\": 43.13101935, \"anchor\": 0, \"ing\": 0, \"sep\": 0, \"txt\": \"so 80 80 are at Steep AK of fd 200 mi 6. #5 Ha 22 og 222 G26 Cone uA\"}}"
+}

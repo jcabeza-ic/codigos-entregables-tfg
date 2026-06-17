@@ -1,0 +1,33 @@
+{
+  "file": "etiqueta16.webp",
+  "rotation_deg": 270,
+  "rotation_reason": "ocr_best_raw",
+  "ocr_variant": "norm",
+  "quality": "REVIEW",
+  "score": 334.0,
+  "source": "ocr_inci_window+ocr_inci_window",
+  "small_box": [
+    0,
+    304,
+    442,
+    424
+  ],
+  "full_box": [
+    0,
+    316,
+    460,
+    441
+  ],
+  "deskew_angle": 0.0,
+  "deskew_conf": 0.0,
+  "anchor_hits": 0,
+  "inci_hits": 1,
+  "words": 34,
+  "separators": 0,
+  "negative_hits": 0,
+  "digit_ratio": 0.114,
+  "barcode_penalty": 0,
+  "visual_lines": 0,
+  "preview_text": "O59. 2e 20.65 SX ov OG CWC GOI AE DOS eee teen eoue Oe. peg SAGA SS SS OX eS Le ise COGEY oe COE E200 ESOC RECO IIAP OO eS AEN 0-0 LOFGUIT",
+  "orientation_details": "{\"0\": {\"score\": 273.88, \"mode\": \"raw\", \"n\": 108, \"mean\": 36.788358333333335, \"anchor\": 0, \"ing\": 0, \"sep\": 3, \"txt\": \"0d CNN ee aM wwe yy? ye? Oy oo AN rom <« DID 6? 0! BON TN weet Wo \\\"x co) AD (0 Ly ‘> aX Wee aN oR AN SS OM eet oS xe Ks oe \\\\e Res As We, oF AO RAN Gy x) ot Soe Yon ror Be Daa Ow SE we yo Pa? Ko Ow Pao Lan AP ate 0%, ox (ja re RS rl Oey SAYS) et Ase \\\\. x62 O° ae S28 <9 et SO wey Bye CUS eree ae Nea OKC (oe oa PANO! Ne Pee of) OX ts we a. SX) ees Ks Ke) oe, AS) re et mS Sy\"}, \"90\": {\"score\": 315.42, \"mode\": \"raw\", \"n\": 106, \"mean\": 41.23822186792453, \"anchor\": 0, \"ing\": 0, \"sep\": 8, \"txt\": \"ae et uy wy ~~ eS i) o> ae a8 Fy wx ee CF, Ooms XK ee OC: xe) i) Oe ZOSAN eee} Ot On 4B ay CX\\\" we oN CVAD cs eo OF 209 Sig 2. C4. OS GS. eS; ‘2. AS XA BC Lp OO OPS DG Or LEG: CO DES AX Ce 2,0. pies We Boaz SD oxy Sane Be. Za ORO, SY. at WO Oe LSS ty 0.0.9, Oo ke} PQS. Le COCK eo “oO AA aces Cay Ce) OY ste} ve (Xe) Ze AE 2,8, SOO QS 2% OE Oz we Yo Xe BS 20 OE, CR We. Ze) on he\"}, \"1"
+}
